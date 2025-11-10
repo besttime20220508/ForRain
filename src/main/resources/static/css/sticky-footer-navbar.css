@@ -1,0 +1,42 @@
+/* Sticky footer styles
+-------------------------------------------------- */
+html {
+  position: relative;
+  min-height: 100%;
+}
+@media (max-width: 575.98px) { 
+body {
+  margin-bottom: 323px!important;
+}
+}
+@media (min-width: 576px) and (max-width: 767.98px) {
+  body {
+  margin-bottom: 234px!important;
+} 
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) { 
+  body {
+  margin-bottom: 210px!important;
+} 
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  body {
+  margin-bottom: 210px!important;
+}
+}
+
+@media (min-width: 1200px) { 
+  body {
+  margin-bottom:144px!important;
+} 
+}
+.footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+}
+/* Custom page CSS
+-------------------------------------------------- */
+/* Not required for template or sticky footer method. */

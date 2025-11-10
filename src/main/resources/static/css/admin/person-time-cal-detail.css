@@ -1,0 +1,50 @@
+p {
+    margin-bottom: 0 !important;
+}
+
+.date-header {
+    background-color: #6c757d;
+    color: white;
+    padding: 8px;
+}
+
+.date-section {
+    border-bottom: 1px solid #ccc;
+    padding: 10px 0;
+}
+
+.date-section-title {
+    color: orangered;
+    font-weight: bold;
+}
+
+.person-container {
+    display: flex;
+    justify-content: center; /* 整體區塊置中 */
+    margin-top: 20px;
+}
+
+.person-section {
+    display: flex;
+    flex-wrap: wrap; /* 允許換行 */
+    gap: 10px; /* 每個長者區塊的間距 */
+    max-width: 1000px; /* 或你估算的一排 5 個卡片總寬度 */
+    width: 100%;
+    margin: 0 auto;
+}
+
+.activity-person-section {
+    width: 18%; /* 每行五個，大約佔18%，含gap */
+    border: 1px solid #ccc; /* 可選：加框 */
+    padding: 5px; /* 可選：內距 */
+    box-sizing: border-box; /* 確保 padding 不影響寬度計算 */
+    background-color: #0F9E5E;
+}
+
+.meal-person-section {
+    width: 18%; /* 每行五個，大約佔18%，含gap */
+    border: 1px solid #ccc; /* 可選：加框 */
+    padding: 5px; /* 可選：內距 */
+    box-sizing: border-box; /* 確保 padding 不影響寬度計算 */
+    background-color: #7e9ecb;
+}

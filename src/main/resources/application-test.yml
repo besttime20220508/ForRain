@@ -1,0 +1,64 @@
+spring:
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    url: jdbc:sqlserver://10.111.1.206:1433;databaseName=taipei_silver_generation
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+    username: silverusr
+    password: '@Tist24231451'
+    maximum-pool-size: 5
+  # 另一個DB
+  #  datasource:
+  #    type: com.zaxxer.hikari.HikariDataSource
+  #    url: jdbc:sqlserver://10.111.1.206:1433;databaseName=taipei_silver_generation_import
+  #    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+  #    username: silverimportusr
+  #    password: '@Tist24231451'
+  #    maximum-pool-size: 5
+  jpa:
+    generate-ddl: true
+    show-sql: false
+  mail:
+    host: mail.systex.tw
+    port: 25
+    #    username: online
+    #    password: KEqwp#5283ws
+    username:
+    password:
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: false
+  data:
+    jpa:
+      repositories:
+        bootstrap-mode: lazy
+tist:
+  admin:
+    debug: false
+    mail-from: online@tist.com.tw
+    upload: /webapps/upload/hsinchu-child-subsidy #test.yml請使用Linux路徑，如要本地windows啟動請改用dev.yml
+    system-url: https://mobileteam.tist.com.tw/hsinchu-child-subsidy
+    #TODO 待測試機確定路徑，記得修改操作手冊路徑
+    download:
+      instructions: D:\文件\台灣資服\長青\操作手冊.pdf
+      communityInstructions: D:\文件\台灣資服\長青\操作手冊.pdf
+      elderSiteInstructions: D:\文件\台灣資服\長青\操作手冊.pdf
+      doswSetup: D:\文件\台灣資服\長青\DoswSetup.exe
+      # ↓ Domain Name記得調整成當前機器的Domain name，可參考${system-url}，且每個"/"前要補上"\"
+      doswSetupUrl: https:\/\/mobileteam.tist.com.tw\/home\/card-api
+    active-kaptcha: true
+    libre-office: C:\\Program Files\\LibreOffice\\program\\soffice.exe
+    cgss-url: 'https://cgsstest.dgbas.gov.tw'
+    cgss-account: '379120000J-joy7752'
+    cgss-password: 'Zz123456!!!'
+    ccare-url: 'https://cccare.tist.com.tw'
+    ccare-key: '2c90e4e56b881624016b88b0d9b700d6'
+    lottery-url: ''
+    wealfare-url: 'https://sw.gov.taipei:82/z90_webservice/wealfare_search.asmx'
+    wealfare-unit: ''
+    taipeipass-url: 'https://test-id.gov.taipei/tpcd'
+    taipeipass-unit: '24231451'
+    taipeipass-token: '1fc84581-b1b4-4794-8586-00cda0ad00dee8788c7e-03ec-4c58-add2-997db46f944a'
+debug: false

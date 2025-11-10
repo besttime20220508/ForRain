@@ -1,0 +1,39 @@
+spring:
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    url: jdbc:postgresql://10.111.1.128/hsinchu_child_subsidy
+    driver-class-name: org.postgresql.Driver
+    username: childcareusr
+    password: Tist24231451
+    maximum-pool-size: 5
+  jpa:
+    generate-ddl: true
+    show-sql: false
+  mail:
+    host: 163.29.37.56
+    port: 25
+    username:
+    password:
+    properties:
+      mail:
+        #        測試看log用
+        #        debug: true
+        smtp:
+          #不用帳號密碼，改為false
+          auth: false
+          starttls:
+            enable: false
+  data:
+    jpa:
+      repositories:
+        bootstrap-mode: lazy
+tist:
+  admin:
+    debug: false
+    #    mail-from: online@tist.com.tw
+    #    等有正式mail再做修改
+    mail-from: online@tist.com.tw
+    upload: D:\upload
+    system-url: 
+    libre-office: C:\\Program Files\\LibreOffice\\program\\soffice.exe
+debug: false

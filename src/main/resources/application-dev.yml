@@ -1,0 +1,41 @@
+spring:
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    url: jdbc:postgresql://localhost/hsinchu_child_subsidy2
+    driver-class-name: org.postgresql.Driver
+    username: postgres
+    password: 123123
+    maximum-pool-size: 5
+  jpa:
+    generate-ddl: true
+    show-sql: false
+    hibernate:
+      ddl-auto: update
+  mail:
+    # host: mail.systex.tw
+    # port: 25
+    # username: online
+    # password: KEqwp#5283ws
+    host: smtp.gmail.com
+    port: 587
+    username: ted15945@gmail.com
+    password: 'vnrh ppqd jnyb cxfv'
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+  data:
+    jpa:
+      repositories:
+        bootstrap-mode: lazy
+tist:
+  admin:
+    debug: true
+    active-kaptcha: false
+    mail-from: online@tist.com.tw
+    upload: D:\upload
+    system-url: http://localhost
+    libre-office: C:\\Program Files\\LibreOffice\\program\\soffice.exe
+debug: true

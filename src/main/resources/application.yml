@@ -1,0 +1,86 @@
+tist:
+  admin:
+    system-name: 育兒津貼加碼補助平台
+    system-id: child-subsidy
+    theme: child-subsidy
+    max-depart-level: 5
+city-code:
+  taipei: 6300000000
+spring:
+  jpa:
+    generate-ddl: false
+    show-sql: false
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    properties:
+      javax:
+        persistence:
+          validation:
+            mode: none
+  freemarker:
+    enabled: true
+    cache: true
+    prefix: ${tist.admin.theme}/
+    suffix: .ftl
+    settings:
+      template_exception_handler: ignore
+  jackson:
+    serialization:
+      fail-on-empty-beans: false
+      write-dates-as-timestamps: false
+  profiles:
+    active: dev
+  session:
+    store-type: none
+  servlet:
+    multipart:
+      max-file-size: 40MB
+      max-request-size: 50MB
+  jmx:
+    enabled: false
+  web:
+    resources:
+      cache:
+        period: 86400s
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+server:
+  port: 8090
+  servlet:
+    session:
+      cookie:
+        name: JSESSIONID
+  compression:
+    enabled: true
+  undertow:
+    max-parameters: 100000
+logging:
+  level:
+    org:
+      hibernate: FATAL
+kaptcha:
+  session:
+    key: kaptcha.code
+    #border: no
+    #渲染效果：水纹：WaterRipple；鱼眼：FishEyeGimpy；阴影：ShadowGimpy
+  obscurificator:
+    impl: com.google.code.kaptcha.impl.WaterRipple
+    #不要噪点
+  noise:
+    impl: com.google.code.kaptcha.impl.NoNoise
+  image:
+    width: 200
+    height: 80
+  textproducer:
+    font:
+      size: 50
+      color: black
+    char:
+      length: 4
+      space: 15
+      string: 1234567890
+    #和登录框背景颜色一致
+  background:
+    clear:
+      from: 247,247,247
+      to: 247,247,247
