@@ -36,8 +36,8 @@ public class CountryCodeController extends BaseCountryCodeController {
     private static final String VIEW_IMPORT = "/admin/country-code/country-code-import";
     private static final String REDIRECT_INDEX = "redirect:index";
 
-    @Value("${city-code.taipei}")
-    protected String taipeiCityCode;
+    @Value("${city-code.hsinchu-city}")
+    protected String hsinchuCityCode;
     @Resource
     private CountryCodeImportService countryCodeImportService;
     @Resource
@@ -171,7 +171,7 @@ public class CountryCodeController extends BaseCountryCodeController {
     @ResponseBody
     public List<CountryCode> queryTaipeiCity(@RequestParam(value = "parentId", required = false) String parentId) {
         if (Objects.isNull(parentId)) {
-            return Collections.singletonList(this.countryCodeService.findByCode(taipeiCityCode));
+            return Collections.singletonList(this.countryCodeService.findByCode(hsinchuCityCode));
         }
         return this.countryCodeService.findByParentIdOrderBySort(parentId);
     }
@@ -180,14 +180,13 @@ public class CountryCodeController extends BaseCountryCodeController {
      * 臺北市二階下拉-鄉鎮市區
      */
     @ResponseBody
-    @PostMapping("taipei-towns")
+    @PostMapping("hsinchu-towns")
     public List<CountryCode> getTowns() {
-        List<CountryCode> towns = countryCodeService.findByParentCode(taipeiCityCode);
+        List<CountryCode> towns = countryCodeService.findByParentCode(hsinchuCityCode);
 
         // 自訂排序順序
         List<String> customOrder = Arrays.asList(
-                "中正區", "大同區", "中山區", "松山區", "大安區", "萬華區",
-                "信義區", "士林區", "北投區", "內湖區", "南港區", "文山區"
+            "香山區", "東區", "北區"
         );
 
         // 依 customOrder 進行排序
@@ -203,7 +202,7 @@ public class CountryCodeController extends BaseCountryCodeController {
      * 臺北市二階下拉-村里
      */
     @ResponseBody
-    @PostMapping("taipei-villages")
+    @PostMapping("hsinchu-villages")
     public List<CountryCode> getVillages(@RequestParam(value = "townId") String townId) {
         return countryCodeService.findByParentIdOrderBySort(townId);
     }

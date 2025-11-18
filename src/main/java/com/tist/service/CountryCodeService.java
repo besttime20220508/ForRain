@@ -56,5 +56,5 @@ public interface CountryCodeService extends SimpleAbstractEntityService<CountryC
 
     List<String> findNameByParentCode(String code);
 
-    Map<String, String> getTaipeiTowns();
+    Map<String, String> getHsinchuTowns();
 }

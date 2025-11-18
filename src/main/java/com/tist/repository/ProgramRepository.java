@@ -38,6 +38,19 @@ public interface ProgramRepository extends NodeRepository<Program, String> {
     @Query("SELECT CASE WHEN a IS NULL THEN t.url ELSE CONCAT(t.url,'/',a) END FROM Program t LEFT JOIN t.actions a WHERE (t.disabled = FALSE OR t.disabled IS NULL) AND t.url LIKE '/%'")
     List<String> findActiveUrlPatterns();
 
+//     @Query(value = "select concat(tp.url_, '/', tara.action_) " +
+//             "from tist_access_rule_action tara " +
+//             "inner join tist_access_rule tar on tar.id_ = tara.access_rule_id_ " +
+//             "inner join tist_program tp on tp.id_ = tar.program_id_ " +
+//             "inner join tist_role tr on tr.id_ = tar.role_id_ " +
+//             "inner join tist_user_role tur on tur.role_id_ = tr.id_ " +
+//             "inner join tist_user tu on tu.id_ = tur.user_id_ " +
+//             "where tu.user_id_ = :userId " +
+//             "and tp.id_ = :programId " +
+//             "and tara.enable_ = true " +
+//             "and (tp.disabled_ = false or tp.disabled_ is null) ", nativeQuery = true)
+//     List<String> findActiveUrls(String userId, String programId);
+
     @Query(value = "select concat(tp.url_, '/', tara.action_) " +
             "from tist_access_rule_action tara " +
             "inner join tist_access_rule tar on tar.id_ = tara.access_rule_id_ " +

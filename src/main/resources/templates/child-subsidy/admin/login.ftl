@@ -79,7 +79,6 @@
                             <button class="btn btn-theme" onclick="refreshKaptcha()" type="button" title="重整驗證碼圖示"><i
                                 class="fa-solid fa-rotate fa-fw"></i></button>
                         </div>
-                        <div class="form-text"><i class="fa-solid fa-triangle-exclamation me-1"></i>請輸入驗證碼</div>
                         </div>
 
                         <div id="message" class="text-danger">${(Session.SPRING_SECURITY_LAST_EXCEPTION)!}</div>
@@ -88,15 +87,15 @@
                             id="juanLogin">登入<i
                             class="fa-solid fa-arrow-right-to-bracket fa-fw ms-1"></i></button>
                         </div>
-                        <div class="col-12">
+                        <#--  <div class="col-12">
                         <a href="#" type="button" class="btn btn-secondary btn-lg w-100" role="button"><i
                             class="fa-solid fa-user-plus fa-fw me-1"></i>註冊</a>
-                        </div>
+                        </div>  -->
 
                         <div class="col-12 d-flex justify-content-end">
                         <ul class="list-inline">
-                            <li class="list-inline-item"><a href="#" title="連結至"><i
-                            class="fa-solid fa-download fa-fw"></i>連結專區</a></li>
+                            <#--  <li class="list-inline-item"><a href="#" title="連結至"><i
+                            class="fa-solid fa-download fa-fw"></i>連結專區</a></li>  -->
                             <li class="list-inline-item"><a href="<@spring.url "/security/forgot-password" />" title="連結至"><i
                             class="fa-solid fa-question fa-fw"></i>忘記密碼</a></li>
                         </ul>

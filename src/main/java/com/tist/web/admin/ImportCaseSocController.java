@@ -1,0 +1,181 @@
+package com.tist.web.admin;
+
+import com.tist.annotation.PermissionControl;
+import com.tist.bean.MessageBean;
+import com.tist.bean.QueryContext;
+import com.tist.constant.UrlPattern;
+import com.tist.domain.FileAttach;
+import com.tist.domain.ImportCaseSoc;
+import com.tist.domain.ImportLog;
+import com.tist.service.CountryCodeService;
+import com.tist.service.ImportCaseSocService;
+import com.tist.service.ImportLogService;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.domain.Page;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import com.tist.domain.enum_package.OperationMenu;
+import com.tist.domain.enum_package.ImportStatus;
+import com.tist.domain.enum_package.ImportType;
+import com.tist.domain.enum_package.MonthType;
+import com.tist.domain.enum_package.OperationAction;
+
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+
+import javax.annotation.Resource;
+import javax.servlet.http.HttpServletRequest;
+
+/**
+ * 發放資料匯入(社)
+ *
+ * @author adair
+ */
+@Controller("com.tist.web.admin.ImportCaseSocController")
+@RequestMapping("/admin/import-case-soc")
+@SessionAttributes("queryContext")
+public class ImportCaseSocController extends BaseController {
+
+    private static final String VIEW_INDEX = "/admin/import-case-soc/index";
+    private static final String VIEW_QUERY = "/admin/import-case-soc/query";
+
+    @Value("${tist.admin.download.import-case-soc}")
+    private String template;
+
+    @Resource
+    private ImportCaseSocService service;
+
+    @Resource
+    private ImportLogService logService;
+
+    @Resource
+    protected CountryCodeService codeService;
+
+    /** 首頁列表 */
+    @RequestMapping({ UrlPattern.EMPTY, UrlPattern.INDEX })
+    public String index(@ModelAttribute("queryContext") QueryContext queryContext, Model model,
+            HttpServletRequest request) {
+        addOperationLog(OperationMenu.發放資料匯入社, OperationAction.查詢, "", !queryContext.getConditions().isEmpty());
+        if (request.getMethod().equalsIgnoreCase("GET")) {
+            queryContext = new QueryContext();
+            queryContext.getSorts().put("createTime", "desc");
+        }
+        queryContext.getConditions().put("type", ImportType.發放資料社.name());
+        Page<ImportLog> page = logService.queryAll(queryContext);
+        model.addAttribute("page", page);
+        return VIEW_INDEX;
+    }
+
+    /** 查詢列表 */
+    @RequestMapping({ "query" })
+    public String query(@ModelAttribute("queryContext") QueryContext queryContext, Model model,
+            HttpServletRequest request) {
+        addOperationLog(OperationMenu.發放資料匯入社, OperationAction.查詢, "", !queryContext.getConditions().isEmpty());
+        if (request.getMethod().equalsIgnoreCase("GET")) {
+            queryContext = new QueryContext();
+            queryContext.getSorts().put("createTime", "desc");
+        }
+        Page<ImportCaseSoc> page = service.queryAll(queryContext);
+        model.addAttribute("page", page);
+        return VIEW_QUERY;
+    }
+    
+    /** 匯入 */
+    @PostMapping("/import")
+    public String importData(@ModelAttribute("file") FileAttach file,
+                             @ModelAttribute("queryContext") QueryContext queryContext,
+                             RedirectAttributes redirectAttributes,
+                             BindingResult bindingResult) throws IOException {
+        if (bindingResult.hasErrors()) {
+            return "redirect:/admin/import-case-soc/index";
+        }
+
+        // 檢查有無正在匯檔案
+        MessageBean logResult = checkImportLog();
+        if (logResult.isSuccess()) {
+            redirectAttributes.addFlashAttribute("msg", logResult);
+            return "redirect:/admin/import-case-soc/index";
+        }
+        Integer yyy = Optional.ofNullable(queryContext.getConditions().get("yyy"))
+                .filter(s -> !s.trim().isEmpty())
+                .map(Integer::parseInt)
+                .orElse(0);
+        MonthType month = Optional.ofNullable(queryContext.getConditions().get("month"))
+                .filter(s -> !s.trim().isEmpty())
+                .map(MonthType::fromCode)
+                .orElse(MonthType.一月);
+        service.Import(yyy, month, file);
+        return "redirect:/admin/import-case-soc/index";
+    }
+
+    private MessageBean checkImportLog() {
+        MessageBean msg = new MessageBean(false, "");
+        Map<String, Object> condition = new HashMap<>();
+        condition.put("type", ImportType.發放資料社);
+        ImportLog checkLog = logService.findAll(condition)
+                .stream().max(Comparator.comparing(ImportLog::getCreateTime)).orElse(null);
+        if (Objects.nonNull(checkLog) && checkLog.getStatus().equals(ImportStatus.匯入中)) {
+            msg.setSuccess(true);
+            msg.setMessage("檔案匯入中，請勿重複匯入");
+            return msg;
+        }
+        return msg;
+    }
+
+    /** 範例下載 */
+    @GetMapping({"template"})
+    @PermissionControl
+    public ResponseEntity<byte[]> template() {
+        try {
+            java.io.File file = new java.io.File(template);
+            if (!file.exists()) {
+                throw new IOException("檔案不存在: " + template);
+            }
+            
+            try (FileInputStream fis = new FileInputStream(file)) {
+                byte[] fileBytes = new byte[(int) file.length()];
+                int bytesRead = fis.read(fileBytes);
+                if (bytesRead != fileBytes.length) {
+                    throw new IOException("無法讀取檔案: " + template);
+                }
+
+                String ext = getExtension(template, "xlsx");
+                String encodedFileName = URLEncoder.encode("發放資料(社)." + ext, StandardCharsets.UTF_8.toString());
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                headers.add(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename*=UTF-8''" + encodedFileName);
+                
+                return ResponseEntity
+                    .ok()
+                    .headers(headers)
+                    .body(fileBytes);
+            }
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(e.getMessage().getBytes());
+        }
+    }
+    
+    protected String getExtension(String filename, String orElse) {
+        return Optional.ofNullable(filename)
+            .filter(s -> s.contains("."))
+            .map(s -> s.substring(s.lastIndexOf(".") + 1))
+            .orElse(orElse);
+    }
+}

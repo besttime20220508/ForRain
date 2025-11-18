@@ -20,7 +20,9 @@ public enum OperationAction implements Encodable {
     匯出("匯出"),
     審核("審核"),
     下載("下載"),
-    復原("復原")
+    復原("復原"),
+    補件("補件"),
+    註銷("註銷")
     ;
 
     private String code;

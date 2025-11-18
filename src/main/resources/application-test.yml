@@ -1,19 +1,11 @@
 spring:
   datasource:
     type: com.zaxxer.hikari.HikariDataSource
-    url: jdbc:sqlserver://10.111.1.206:1433;databaseName=taipei_silver_generation
-    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
-    username: silverusr
-    password: '@Tist24231451'
+    url: jdbc:sqlserver://10.111.1.206:1433;databaseName=hsinchu_child_subsidy2
+    driver-class-name: org.postgresql.Driver
+    username: 
+    password: 
     maximum-pool-size: 5
-  # 另一個DB
-  #  datasource:
-  #    type: com.zaxxer.hikari.HikariDataSource
-  #    url: jdbc:sqlserver://10.111.1.206:1433;databaseName=taipei_silver_generation_import
-  #    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
-  #    username: silverimportusr
-  #    password: '@Tist24231451'
-  #    maximum-pool-size: 5
   jpa:
     generate-ddl: true
     show-sql: false

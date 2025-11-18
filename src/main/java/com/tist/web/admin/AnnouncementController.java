@@ -85,7 +85,7 @@ public class AnnouncementController extends BaseController {
         AuthorityHelper helper = new AuthorityHelper(SecurityContext.getUser());
         Announcement main = new Announcement();
         model.addAttribute("main", main);
-        return ControllerUtils.getAdminViewInput(this.getClass());
+        return VIEW_INPUT;
     }
 
     /** 新增儲存 */
@@ -114,7 +114,7 @@ public class AnnouncementController extends BaseController {
     public String edit(@PathVariable("id") String id, Model model) {
         Announcement main = this.announcementService.findOne(id);
         model.addAttribute("main", main);
-        return ControllerUtils.getAdminViewInput(this.getClass());
+        return VIEW_INPUT;
     }
 
     /** 更新處理 */

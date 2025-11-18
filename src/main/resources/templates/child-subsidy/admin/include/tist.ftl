@@ -667,18 +667,21 @@
     </#if>
 </#macro>
 
-<#macro pageSize selectPageSize={"15":"15","25":"25","50":"50","100":"100"}>
-    <div class="col-auto">
-        <ul class="list-inline mb-0">
-            <li class="list-inline-item">顯示</li>
-            <li class="list-inline-item">
+<#macro pageSize page selectPageSize={"15":"15","25":"25","50":"50","100":"100"}>
+    <div class="col-12 col-sm-auto">
+        <div class="table-title">
+            <span class="h4 mb-0 me-2">
+            <i class="fa-solid fa-square-poll-horizontal text-theme fa-fw"></i>查詢結果
+            </span>
+            <div class="table-info">共<span class="text-red mx-1">${page.totalElements}</span>筆，每頁
+            <div class="form-inline mx-1">
                 <@spring.formSingleSelect path="queryContext.size" options=selectPageSize
                 attributes="class=\"page-size form-select\"
                 onchange=\"changePageSize(this.value)\"
                 aria-label=\"每頁顯示筆數下拉選單\" "/>
-            </li>
-            <li class="list-inline-item">筆 / 頁</li>
-        </ul>
+            </div>筆，目前為第${page.number}頁
+            </div>
+        </div>
     </div>
 </#macro>
 
@@ -687,15 +690,8 @@
  *
  * 地址欄位
 -->
-<#macro address cityPath onlyTaipeiCity=false townPath="" villagePath="" linPath=""  addressPath="" attributes="" appendComboClass="">
+<#macro address cityPath townPath="" villagePath="" linPath=""  addressPath="" attributes="" appendComboClass="">
     <#assign tempClass = ""/>
-    <#if onlyTaipeiCity>
-        <#assign tempClass = "-taipei-address"/>
-    <#else>
-        <#if appendComboClass?has_content >
-            <#assign tempClass = appendComboClass/>
-        </#if>
-    </#if>
     <div style="display: flex; flex-wrap: wrap;">
         <@singleSelect path=cityPath options=[] class="tist-city-combo${tempClass} pull-left" attributes=attributes />
         <#if attributes?contains("disabled")>
@@ -717,13 +713,15 @@
             </#if>
         </#if>
         <#if linPath != "">
-            <div class="input-group col-md-2">
-                <@spring.formInput path=linPath attributes=attributes+' class="form-control pull-left tist-lin"' />
-                <#if attributes?contains("disabled")>
-                    <@spring.formHiddenInput path=linPath />
-                </#if>
-                <@spring.showErrors separator="<br/>" classOrStyle="text-danger"/>
-                <span class="input-group-addon">鄰</span>
+            <div class="col-lg-2">
+                <div class="input-group" style="align-items: center;">
+                    <@spring.formInput path=linPath attributes=attributes+' class="form-control pull-left tist-lin"' />
+                    <#if attributes?contains("disabled")>
+                        <@spring.formHiddenInput path=linPath />
+                    </#if>
+                    <@spring.showErrors separator="<br/>" classOrStyle="text-danger"/>
+                    鄰
+                </div>
             </div>
         </#if>
         <#if addressPath!= "">
@@ -801,7 +799,7 @@
         <button type="button" class="btn btn-theme btn-sm"
                 onclick="location.href='<@spring.url updateUrl />'">
             <i class="fa-solid fa-pen-to-square fa-fw me-1"></i>
-            編輯
+            修改
         </button>
     </#if>
     <#if viewUrl != "" && checkUrlMatchRole(viewUrl)>

@@ -1,8 +1,6 @@
 package com.tist.domain;
 
-import com.fasterxml.jackson.annotation.JsonView;
 import com.tist.annotation.Logable;
-import com.tist.bean.json.View;
 import com.tist.domain.enum_package.LogableOperation;
 import lombok.Data;
 import lombok.EqualsAndHashCode;

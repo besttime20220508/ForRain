@@ -69,7 +69,7 @@
   <!-- fontawesome -->
   <script src="fontawesome/js/all.js"></script>
   <!-- theme -->
-  <script src="js/all.js"></script>
+  <script src="js/home/all.js"></script>
 </body>
 
 </html>

@@ -19,8 +19,8 @@ import java.util.*;
 @Service("CountryCodeServiceImpl")
 public class CountryCodeServiceImpl extends GenericCountryCodeServiceImpl<CountryCode, CountryCodeRepository> implements CountryCodeService, ExportAbleService {
 
-    @Value("${city-code.taipei}")
-    protected String taipeiCityCode;
+    @Value("${city-code.hsinchu-city}")
+    protected String hsinchuCityCode;
 
     @Override
     public ResponseEntity<Resource> createExportResponseEntity(QueryContext queryContext) {
@@ -39,10 +39,9 @@ public class CountryCodeServiceImpl extends GenericCountryCodeServiceImpl<Countr
         // 用 repository 拿 parent Entity
         CountryCode parent = getBaseRepository().findById(parentId).orElse(null);
 
-        if (parent != null && taipeiCityCode.equals(parent.getCode())) {
+        if (parent != null && hsinchuCityCode.equals(parent.getCode())) {
             List<String> customOrder = Arrays.asList(
-                    "中正區", "大同區", "中山區", "松山區", "大安區", "萬華區",
-                    "信義區", "士林區", "北投區", "內湖區", "南港區", "文山區"
+                "香山區", "東區", "北區"
             );
 
             list.sort(Comparator.comparing(cc -> {
@@ -54,20 +53,19 @@ public class CountryCodeServiceImpl extends GenericCountryCodeServiceImpl<Countr
     }
 
     /**
-     * 台北市行政區
+     * 新竹市行政區
      */
     @Override
-    @Cacheable(cacheNames = "country-code-service", key = "'taipei-towns'", sync = true)
-    public Map<String, String> getTaipeiTowns() {
+    @Cacheable(cacheNames = "country-code-service", key = "'hsinchu-towns'", sync = true)
+    public Map<String, String> getHsinchuTowns() {
         Map<String, String> map = new LinkedHashMap<>();
-        CountryCode taipei = findByCode(taipeiCityCode);
+        CountryCode hsinchu = findByCode(hsinchuCityCode);
 
-        List<CountryCode> children = new ArrayList<>(taipei.getChildren());
+        List<CountryCode> children = new ArrayList<>(hsinchu.getChildren());
 
         // 自訂排序順序
         List<String> customOrder = Arrays.asList(
-                "中正區", "大同區", "中山區", "松山區", "大安區", "萬華區",
-                "信義區", "士林區", "北投區", "內湖區", "南港區", "文山區"
+            "香山區", "東區", "北區"
         );
 
         // 排序處理

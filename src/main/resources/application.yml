@@ -6,6 +6,7 @@ tist:
     max-depart-level: 5
 city-code:
   taipei: 6300000000
+  hsinchu-city: 1001800000
 spring:
   jpa:
     generate-ddl: false

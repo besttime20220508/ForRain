@@ -33,8 +33,8 @@ public class Announcement extends AbstractEntity {
         private LocalDate date;
 
         /** 類型 */
-        @Enumerated(EnumType.STRING)
         @Column(name = "type_")
+        @Enumerated(EnumType.STRING)
         private AnnouncementType type;
 
         /** 結束日期 */

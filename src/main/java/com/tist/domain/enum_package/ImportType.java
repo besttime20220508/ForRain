@@ -8,18 +8,19 @@ import lombok.RequiredArgsConstructor;
 /**
  * 匯入清冊類型
  *
- * @author Noel_Chen
+ * @author Adair
  */
 @Getter
 @RequiredArgsConstructor
 public enum ImportType implements Encodable {
 
-    長者基本資料("elder-data"),
-    帳號基本資料("user-data"),
-    場勘紀錄("survey-record-data"),
-    據點基本資料("station-data"),
-    財產資料("property-inventory"),
-    長青基本資料("evergreen-data");
+    申請資料社("申請資料社"),
+    托補資料社("托補資料社"),
+    發放資料社("發放資料社"),
+    發放資料教("發放資料教"),
+    戶政資料匯出匯入社("戶政資料匯出匯入社"),
+    戶政資料匯出匯入教("戶政資料匯出匯入教"),
+    監護人清單匯入教("監護人清單匯入教");
 
     @NonNull
     private String code;
