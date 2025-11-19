@@ -72,15 +72,16 @@ public class ImportHouseholdRegistrationEduServiceImpl extends AbstractEntitySer
     }
 
     @Override
-    public void Import(Integer yyy, MonthType month, FileAttach file) {
+    public int Import(Integer yyy, MonthType month, FileAttach file) {
         if (file == null) {
-            return;
+            return 0;
         }
 
         try (BufferedReader br = new BufferedReader(new InputStreamReader(file.getFile().getInputStream(), StandardCharsets.UTF_8))) {
             String line;
+            int rowIndex = 0;
             while ((line = br.readLine()) != null) {
-
+                rowIndex++;
                 // 結束符號 @@ 中止
                 if (line.trim().equals("@@")) break;
 
@@ -106,8 +107,10 @@ public class ImportHouseholdRegistrationEduServiceImpl extends AbstractEntitySer
 
                 save(data);
             }
+            return rowIndex;
         }catch (Exception ex) {
             System.out.println(ex.getMessage());
+            return 0;
         }
     }
 }

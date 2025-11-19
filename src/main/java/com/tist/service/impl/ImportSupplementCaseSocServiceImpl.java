@@ -68,9 +68,9 @@ public class ImportSupplementCaseSocServiceImpl extends AbstractEntityServiceImp
     }
 
     @Override
-    public void Import(Integer yyy, MonthType month, FileAttach file) {
+    public int Import(Integer yyy, MonthType month, FileAttach file) {
         if (file == null) {
-            return;
+            return 0;
         }
 
         try (InputStream inputStream = file.getFile().getInputStream()) {
@@ -105,8 +105,10 @@ public class ImportSupplementCaseSocServiceImpl extends AbstractEntityServiceImp
 
                 save(data);
             }
+            return rowIndex;
         }catch (Exception ex) {
             System.out.println(ex.getMessage());
+            return 0;
         }
     }
 }

@@ -1,5 +1,6 @@
 package com.tist.web.admin;
 
+import com.tist.annotation.EncodableResource;
 import com.tist.annotation.PermissionControl;
 import com.tist.bean.MessageBean;
 import com.tist.bean.QueryContext;
@@ -24,6 +25,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.tist.domain.enum_package.OperationMenu;
+import com.tist.security.SecurityContext;
 import com.tist.domain.enum_package.ImportStatus;
 import com.tist.domain.enum_package.ImportType;
 import com.tist.domain.enum_package.MonthType;
@@ -33,6 +35,7 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.time.LocalDate;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Map;
@@ -67,18 +70,32 @@ public class ImportCaseEduController extends BaseController {
     @Resource
     protected CountryCodeService codeService;
 
+    @EncodableResource(MonthType.class)
+    private Map<String, MonthType> monthType;
+
+    @ModelAttribute("monthTypeMap")
+    public Map<String, MonthType> getMonthTypeMap() {
+        return monthType;
+    }
+
     /** 首頁列表 */
     @RequestMapping({ UrlPattern.EMPTY, UrlPattern.INDEX })
     public String index(@ModelAttribute("queryContext") QueryContext queryContext, Model model,
             HttpServletRequest request) {
-        addOperationLog(OperationMenu.發放資料匯入社, OperationAction.查詢, "", !queryContext.getConditions().isEmpty());
+        addOperationLog(OperationMenu.發放資料匯入教, OperationAction.查詢, "", !queryContext.getConditions().isEmpty());
         if (request.getMethod().equalsIgnoreCase("GET")) {
             queryContext = new QueryContext();
             queryContext.getSorts().put("createTime", "desc");
         }
-        queryContext.getConditions().put("type", ImportType.發放資料社.name());
+        queryContext.getConditions().put("type", ImportType.發放資料教.name());
+        queryContext.getConditions().remove("yyy");
+        queryContext.getConditions().remove("month");
         Page<ImportLog> page = logService.queryAll(queryContext);
+        LocalDate last = LocalDate.now().minusMonths(1);
+        queryContext.getConditions().put("yyy", (last.getYear() - 1911) + "");
+        queryContext.getConditions().put("month", MonthType.getMonthTypeByInt(last.getMonthValue() - 1).name());
         model.addAttribute("page", page);
+        model.addAttribute("file", new FileAttach());
         return VIEW_INDEX;
     }
 
@@ -86,7 +103,7 @@ public class ImportCaseEduController extends BaseController {
     @RequestMapping({ "query" })
     public String query(@ModelAttribute("queryContext") QueryContext queryContext, Model model,
             HttpServletRequest request) {
-        addOperationLog(OperationMenu.發放資料匯入社, OperationAction.查詢, "", !queryContext.getConditions().isEmpty());
+        addOperationLog(OperationMenu.發放資料匯入教, OperationAction.查詢, "", !queryContext.getConditions().isEmpty());
         if (request.getMethod().equalsIgnoreCase("GET")) {
             queryContext = new QueryContext();
             queryContext.getSorts().put("createTime", "desc");
@@ -120,14 +137,21 @@ public class ImportCaseEduController extends BaseController {
                 .filter(s -> !s.trim().isEmpty())
                 .map(MonthType::fromCode)
                 .orElse(MonthType.一月);
-        service.Import(yyy, month, file);
+        int rowIndex = service.Import(yyy, month, file);
+        ImportLog log = new ImportLog();
+        log.setExpectImport(rowIndex);
+        log.setImpUser(SecurityContext.getUser());
+        log.setType(ImportType.發放資料教);
+        log.setStatus(ImportStatus.匯入完成);
+        log.setActualImport(rowIndex);
+        logService.save(log);
         return "redirect:/admin/mport-case-edu/index";
     }
 
     private MessageBean checkImportLog() {
         MessageBean msg = new MessageBean(false, "");
         Map<String, Object> condition = new HashMap<>();
-        condition.put("type", ImportType.發放資料社);
+        condition.put("type", ImportType.發放資料教);
         ImportLog checkLog = logService.findAll(condition)
                 .stream().max(Comparator.comparing(ImportLog::getCreateTime)).orElse(null);
         if (Objects.nonNull(checkLog) && checkLog.getStatus().equals(ImportStatus.匯入中)) {
@@ -156,7 +180,7 @@ public class ImportCaseEduController extends BaseController {
                 }
 
                 String ext = getExtension(template, "xlsx");
-                String encodedFileName = URLEncoder.encode("發放資料(社)." + ext, StandardCharsets.UTF_8.toString());
+                String encodedFileName = URLEncoder.encode("發放資料(教)." + ext, StandardCharsets.UTF_8.toString());
                 HttpHeaders headers = new HttpHeaders();
                 headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
                 headers.add(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename*=UTF-8''" + encodedFileName);

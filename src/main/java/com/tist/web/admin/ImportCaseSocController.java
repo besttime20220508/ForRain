@@ -1,5 +1,6 @@
 package com.tist.web.admin;
 
+import com.tist.annotation.EncodableResource;
 import com.tist.annotation.PermissionControl;
 import com.tist.bean.MessageBean;
 import com.tist.bean.QueryContext;
@@ -24,6 +25,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.tist.domain.enum_package.OperationMenu;
+import com.tist.security.SecurityContext;
 import com.tist.domain.enum_package.ImportStatus;
 import com.tist.domain.enum_package.ImportType;
 import com.tist.domain.enum_package.MonthType;
@@ -33,6 +35,7 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.time.LocalDate;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Map;
@@ -67,6 +70,14 @@ public class ImportCaseSocController extends BaseController {
     @Resource
     protected CountryCodeService codeService;
 
+    @EncodableResource(MonthType.class)
+    private Map<String, MonthType> monthType;
+
+    @ModelAttribute("monthTypeMap")
+    public Map<String, MonthType> getMonthTypeMap() {
+        return monthType;
+    }
+
     /** 首頁列表 */
     @RequestMapping({ UrlPattern.EMPTY, UrlPattern.INDEX })
     public String index(@ModelAttribute("queryContext") QueryContext queryContext, Model model,
@@ -77,8 +88,14 @@ public class ImportCaseSocController extends BaseController {
             queryContext.getSorts().put("createTime", "desc");
         }
         queryContext.getConditions().put("type", ImportType.發放資料社.name());
+        queryContext.getConditions().remove("yyy");
+        queryContext.getConditions().remove("month");
         Page<ImportLog> page = logService.queryAll(queryContext);
+        LocalDate last = LocalDate.now().minusMonths(1);
+        queryContext.getConditions().put("yyy", (last.getYear() - 1911) + "");
+        queryContext.getConditions().put("month", MonthType.getMonthTypeByInt(last.getMonthValue() - 1).name());
         model.addAttribute("page", page);
+        model.addAttribute("file", new FileAttach());
         return VIEW_INDEX;
     }
 
@@ -120,7 +137,14 @@ public class ImportCaseSocController extends BaseController {
                 .filter(s -> !s.trim().isEmpty())
                 .map(MonthType::fromCode)
                 .orElse(MonthType.一月);
-        service.Import(yyy, month, file);
+        int rowIndex = service.Import(yyy, month, file);
+        ImportLog log = new ImportLog();
+        log.setExpectImport(rowIndex);
+        log.setImpUser(SecurityContext.getUser());
+        log.setType(ImportType.發放資料社);
+        log.setStatus(ImportStatus.匯入完成);
+        log.setActualImport(rowIndex);
+        logService.save(log);
         return "redirect:/admin/import-case-soc/index";
     }
 

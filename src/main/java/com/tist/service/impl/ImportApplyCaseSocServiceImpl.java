@@ -4,6 +4,9 @@ import com.tist.config.TistAdminConfig;
 import com.tist.domain.AbstractEntity_;
 import com.tist.domain.FileAttach;
 import com.tist.domain.ImportApplyCaseSoc;
+import com.tist.domain.ImportLog;
+import com.tist.domain.enum_package.ImportStatus;
+import com.tist.domain.enum_package.ImportType;
 import com.tist.domain.enum_package.MonthType;
 import com.tist.repository.ImportApplyCaseSocRepository;
 import com.tist.service.ImportApplyCaseSocService;
@@ -68,9 +71,9 @@ public class ImportApplyCaseSocServiceImpl extends AbstractEntityServiceImpl<Imp
     }
     
     @Override
-    public void Import(Integer yyy, MonthType month, FileAttach file) {
+    public int Import(Integer yyy, MonthType month, FileAttach file) {
         if (file == null) {
-            return;
+            return 0;
         }
 
         try (InputStream inputStream = file.getFile().getInputStream()) {
@@ -119,8 +122,10 @@ public class ImportApplyCaseSocServiceImpl extends AbstractEntityServiceImpl<Imp
                 
                 save(data);
             }
+            return rowIndex;
         }catch (Exception ex) {
             System.out.println(ex.getMessage());
+            return 0;
         }
     }
 }

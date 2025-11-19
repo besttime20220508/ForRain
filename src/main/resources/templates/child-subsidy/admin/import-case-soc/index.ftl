@@ -10,12 +10,15 @@
     <#include "*/include/nav-side.ftl" />
     <div id="layoutSidenav_content">
         <main>
-            <form action="<@spring.url "/admin/import-evergreen-data/import" />" method="POST"
-                  class="tist-validate" enctype="multipart/form-data">
+            <form action="<@spring.url "/admin/import-case-soc/import" />" method="POST" enctype="multipart/form-data">
                 <input type="hidden" name="${(_csrf.parameterName)!}" value="${(_csrf.token)!}"/>
                 <section class="container-fluid">
                     <div class="page-header">
                         <@tist.currentBreadCrumb items = navMenus />
+                        <ul class="list-inline">
+                            <li class="list-inline-item">
+                            </li>
+                        </ul>
                     </div>
                 </section>
                 <section class="container">
@@ -25,6 +28,30 @@
                                 <div id="collapseOne" class="accordion-collapse inquire-main collapse show"
                                      data-bs-parent="#accordionInquire">
                                     <div class="accordion-body">
+                                        <div class="row g-2">
+                                            <div class="col-md-6 col-lg-4">
+                                                <div class="row g-2">
+                                                    <label for="conditionsyyy"
+                                                           class="col-sm-4 col-form-label">
+                                                        匯入年分
+                                                    </label>
+                                                    <div class="col-sm-8">
+                                                        <@tist.text path="queryContext.conditions[yyy]" attributes='placeholder="請輸入..." ' />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 col-lg-4">
+                                                <div class="row g-2">
+                                                    <label for="conditionsmonth"
+                                                           class="col-sm-4 col-form-label">
+                                                        匯入月份
+                                                    </label>
+                                                    <div class="col-sm-8">
+                                                        <@tist.singleSelect path="queryContext.conditions[month]" options=monthTypeMap />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
                                         <div class="row g-2">
                                             <div class="col-md-6 col-lg-4">
                                                 <div class="row g-2">
@@ -40,6 +67,7 @@
                                         </div>
                                         <div class="inquire-footer">
                                             <button type="submit" class="btn btn-primary">匯入</button>
+                                            <a href="<@spring.url "/admin/import-case-soc/template" />" type="button" role="button" class="btn btn-secondary">匯入範例</a>
                                         </div>
                                     </div>
                                 </div>
@@ -47,15 +75,12 @@
                         </div>
                     </div>
                 </section>
-                <section class="container">
+                <section class="container-fluid">
                     <div class="page-main">
                         <#if (page?? && page.totalElements> 0 ) >
                             <table class="table table-rwd table-bordered table-striped">
                                 <thead>
                                 <tr>
-                                    <th>
-                                        匯入時間
-                                    </th>
                                     <th>
                                         完成時間
                                     </th>
@@ -63,20 +88,19 @@
                                         匯入資訊
                                     </th>
                                     <th>
-                                        匯入情形
+                                        匯入時間
                                     </th>
                                     <th>
-                                        匯入人員
+                                        匯入姓名
                                     </th>
                                 </tr>
                                 </thead>
                                 <tbody class="text-center">
                                 <#list page.content as item>
                                     <tr>
-                                        <td>${item.createTime!}</td>
                                         <td>${item.modifyTime!}</td>
                                         <td>${item.importInfo()!}</td>
-                                        <td>${item.status!}</td>
+                                        <td>${item.createTime!}</td>
                                         <td>${item.createUserId!}</td>
                                     </tr>
                                 </#list>

@@ -9,5 +9,5 @@ import com.tist.repository.ImportGuardianEduRepository;
  * @author Adair
  */
 public interface ImportGuardianEduService extends AbstractEntityService<ImportGuardianEdu, ImportGuardianEduRepository> {
-    public void Import(Integer yyy, MonthType month, FileAttach file);
+    public int Import(Integer yyy, MonthType month, FileAttach file);
 }

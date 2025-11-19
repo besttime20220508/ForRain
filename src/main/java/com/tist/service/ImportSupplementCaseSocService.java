@@ -9,5 +9,5 @@ import com.tist.repository.ImportSupplementCaseSocRepository;
  * @author Adair
  */
 public interface ImportSupplementCaseSocService extends AbstractEntityService<ImportSupplementCaseSoc, ImportSupplementCaseSocRepository> {
-    public void Import(Integer yyy, MonthType month, FileAttach file);
+    public int Import(Integer yyy, MonthType month, FileAttach file);
 }

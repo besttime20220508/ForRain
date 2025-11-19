@@ -9,5 +9,5 @@ import com.tist.repository.ImportCaseEduRepository;
  * @author Adair
  */
 public interface ImportCaseEduService extends AbstractEntityService<ImportCaseEdu, ImportCaseEduRepository> {
-    public void Import(Integer yyy, MonthType month, FileAttach file);
+    public int Import(Integer yyy, MonthType month, FileAttach file);
 }

@@ -38,4 +38,12 @@ tist:
     upload: D:\upload
     system-url: http://localhost
     libre-office: C:\\Program Files\\LibreOffice\\program\\soffice.exe
+    download: 
+      import-apply-case-soc: D:\project\github\hsinchu-child-subsidy\src\main\resources\word\申請資料.xlsx
+      import-case-edu: D:\project\github\hsinchu-child-subsidy\src\main\resources\word\發放資料(教).xlsx
+      import-case-soc: D:\project\github\hsinchu-child-subsidy\src\main\resources\word\發放資料(社).xlsx
+      import-guardian-edu: D:\project\github\hsinchu-child-subsidy\src\main\resources\word\FS05.docx
+      import-household-registration-edu: D:\project\github\hsinchu-child-subsidy\src\main\resources\word\FD0207.docx
+      import-household-registration-soc: D:\project\github\hsinchu-child-subsidy\src\main\resources\word\FD0207.docx
+      import-supplement-case-soc: D:\project\github\hsinchu-child-subsidy\src\main\resources\word\托補資料.xlsx
 debug: true
