@@ -7,10 +7,10 @@
   <meta name="copyright" content="本網頁著作權屬台灣資服科技股份有限公司">
   <meta name="description" content="新竹市政府-育兒津貼加碼補助平台網站介紹">
   <title>相關連結｜育兒津貼加碼補助平台-新竹市政府</title>
-  <link rel="shortcut icon" href="img/favicon.ico" />
-  <link rel="bookmark" href="img/favicon.ico" />
+  <link rel="shortcut icon" href="/img/favicon.ico" />
+  <link rel="bookmark" href="/img/favicon.ico" />
   <!-- theme -->
-  <link rel="stylesheet" href="css/all.css">
+  <link rel="stylesheet" href="/css/all.css">
   <noscript>
     『您的瀏覽器不支援JavaScript功能，若網頁功能無法正常使用時，請開啟瀏覽器JavaScript狀態』
   </noscript>

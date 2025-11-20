@@ -26,9 +26,9 @@
       <header class="page-header">
         <ol class="breadcrumb">
           <li class="breadcrumb-item">
-            <a href="/"><i class="fa-regular fa-house-chimney"></i><span class="visually-hidden">首頁</span></a>
+            <a href="/home/"><i class="fa-regular fa-house-chimney"></i><span class="visually-hidden">首頁</span></a>
           </li>
-          <li class="breadcrumb-item"><a href="/makeup_step01">我要查詢</a></li>
+          <li class="breadcrumb-item"><a href="/home/makeup_step01">我要查詢</a></li>
           <li class="breadcrumb-item active">目前頁面：</li>
         </ol>
         <h2 class="text-center text-darkTheme">查詢結果</h2>
@@ -47,12 +47,12 @@
         <footer class="page-footer">
           <div class="row gy-2">
             <div class="col-12 col-sm">
-              <a href="/makeup_step01" class="btn btn-light btn-lg w-100" type="button" title="返回查詢">
+              <a href="/home/makeup_step01" class="btn btn-light btn-lg w-100" type="button" title="返回查詢">
                 <i class="fa-duotone fa-arrow-left-long me-1"></i>回查詢
               </a>
             </div>
             <div class="col-12 col-sm">
-              <a href="/" class="btn btn-paleTheme btn-lg w-100" type="button">
+              <a href="/home/" class="btn btn-paleTheme btn-lg w-100" type="button">
                 <i class="fa-regular fa-house-chimney me-1"></i>首頁
               </a>
             </div>

@@ -59,6 +59,8 @@ public class ImportComparisonServiceImpl extends AbstractEntityServiceImpl<Impor
             _data.setStep3("");
             _data.setStep4("");
             _data.setStep5("");
+            _data.setStep6("");
+            _data.setStep7("");
             save(_data);
             ImportComparison _data2 = new ImportComparison();
             _data2.setYyy(yyy);
@@ -69,6 +71,8 @@ public class ImportComparisonServiceImpl extends AbstractEntityServiceImpl<Impor
             _data2.setStep3("");
             _data2.setStep4("");
             _data2.setStep5("");
+            _data2.setStep6("");
+            _data2.setStep7("");
             save(_data2);
         }
     }

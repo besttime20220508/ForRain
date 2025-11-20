@@ -59,7 +59,7 @@
                                             </div>
                                         </div>
                                         <div class="inquire-footer">
-                                            <@tist.crudButtons prefix="/admin/import-supplement-case-soc" actions=["search"] />
+                                            <@tist.crudButtons prefix="/admin/import-supplement-case-soc-query" actions=["search"] />
                                         </div>
                                     </div>
                                 </div>
@@ -82,85 +82,43 @@
                                         匯入年月
                                     </th>
                                     <th class="text-center">
-                                        鄉鎮市區
+                                        戶籍鄉鎮市區
                                     </th>
                                     <th class="text-center">
-                                        村里
+                                        幼兒姓名 出生日期
                                     </th>
                                     <th class="text-center">
-                                        個案編號
+                                        幼兒身分證字號
                                     </th>
                                     <th class="text-center">
-                                        申請日期
+                                        幼兒父親
                                     </th>
                                     <th class="text-center">
-                                        案件狀態
+                                        幼兒母親
                                     </th>
                                     <th class="text-center">
-                                        兒童姓名
+                                        發放日期
                                     </th>
                                     <th class="text-center">
-                                        兒童ID
+                                        補助年月
                                     </th>
                                     <th class="text-center">
-                                        出生日期
+                                        補助金額
                                     </th>
                                     <th class="text-center">
-                                        核定日期
+                                        補助起訖
                                     </th>
                                     <th class="text-center">
-                                        核定結果
+                                        帳戶身分證號
                                     </th>
                                     <th class="text-center">
-                                        核定不符合原因
+                                        托育天數
                                     </th>
                                     <th class="text-center">
-                                        核定子女 排行序
+                                        領款人姓名 身分證字號
                                     </th>
                                     <th class="text-center">
-                                        申請人1姓名
-                                    </th>
-                                    <th class="text-center">
-                                        申請人1-ID
-                                    </th>
-                                    <th class="text-center">
-                                        申請人1聯絡電話
-                                    </th>
-                                    <th class="text-center">
-                                        申請人2姓名
-                                    </th>
-                                    <th class="text-center">
-                                        申請人2-ID
-                                    </th>
-                                    <th class="text-center">
-                                        申請人2聯絡電話
-                                    </th>
-                                    <th class="text-center">
-                                        金融機構
-                                    </th>
-                                    <th class="text-center">
-                                        局號
-                                    </th>
-                                    <th class="text-center">
-                                        帳號
-                                    </th>
-                                    <th class="text-center">
-                                        領款人姓名
-                                    </th>
-                                    <th class="text-center">
-                                        領款人ID
-                                    </th>
-                                    <th class="text-center">
-                                        核定年月起
-                                    </th>
-                                    <th class="text-center">
-                                        核定年月迄
-                                    </th>
-                                    <th class="text-center">
-                                        核定金額
-                                    </th>
-                                    <th class="text-center">
-                                        核定文號
+                                        局號 帳號
                                     </th>
                                 </tr>
                                 </thead>
@@ -169,35 +127,21 @@
                                     <tr>
                                         <td>
                                             ${(item.yyy)!}<br>
-                                            ${(item.month.value)!}
+                                            ${(item.month.code)!}
                                         </td>
-                                        <td>${(item.city)!}</td>
                                         <td>${(item.village)!}</td>
-                                        <td>${(item.number)!}</td>
-                                        <td>${(item.applyDate)!}</td>
-                                        <td>${(item.status)!}</td>
                                         <td>${(item.name)!}</td>
                                         <td>${(item.idNumber)!}</td>
-                                        <td>${(item.birthday)!}</td>
-                                        <td>${(item.approvalDate)!}</td>
-                                        <td>${(item.approvalResult)!}</td>
-                                        <td>${(item.approvalReason)!}</td>
-                                        <td>${(item.childrenSort)!}</td>
                                         <td>${(item.name1)!}</td>
-                                        <td>${(item.idNumber1)!}</td>
-                                        <td>${(item.phone1)!}</td>
                                         <td>${(item.name2)!}</td>
-                                        <td>${(item.idNumber2)!}</td>
-                                        <td>${(item.phone2)!}</td>
-                                        <td>${(item.organization)!}</td>
-                                        <td>${(item.postOfficeNumber)!}</td>
-                                        <td>${(item.postOfficeAccount)!}</td>
-                                        <td>${(item.paymentName)!}</td>
-                                        <td>${(item.paymentIdNumber)!}</td>
-                                        <td>${(item.approvalDateStart)!}</td>
-                                        <td>${(item.approvalDateEnd)!}</td>
+                                        <td>${(item.releaseDate)!}</td>
+                                        <td>${(item.subsidyYyyMonth)!}</td>
                                         <td>${(item.amount)!}</td>
-                                        <td>${(item.approvalNumber)!}</td>
+                                        <td>${(item.subsidyDate)!}</td>
+                                        <td>${(item.accountIdNumber)!}</td>
+                                        <td>${(item.days)!}</td>
+                                        <td>${(item.paymentName)!}</td>
+                                        <td>${(item.postOfficeAccount)!}</td>
                                     </tr>
                                 </#list>
                                 </tbody>

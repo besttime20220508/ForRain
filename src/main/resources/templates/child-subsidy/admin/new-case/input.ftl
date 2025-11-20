@@ -104,6 +104,7 @@
                   class="tist-validate" enctype="multipart/form-data">
                 <input type="hidden" name="${(_csrf.parameterName)!}" value="${(_csrf.token)!}"/>
                 <@spring.formHiddenInput path="main.id" />
+                <@spring.formHiddenInput path="main.status" />
                 <section class="container">
                     <div class="page-header">
                         <@tist.currentBreadCrumb items = navMenus />

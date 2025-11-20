@@ -18,8 +18,8 @@ import java.util.List;
 @Controller("com.tist.web.home.HomeController")
 @RequestMapping({"/home"})
 public class HomeController {
-// 首頁
-    @GetMapping("/")
+    // 首頁
+    @GetMapping({"", "/", "/index"})
     public String index(Model model) {
         // 傳遞首頁需要的資料
         model.addAttribute("noticeList", java.util.Collections.emptyList());

@@ -94,6 +94,18 @@ public final class DateUtils {
         return LocalDate.of(year, month, day);
     }
 
+    
+    public static LocalDate parseDate(String rocDate) {
+        if (StringUtils.isEmpty(rocDate)) return null;
+
+        String[] parts = rocDate.split("/");
+        int year = Integer.parseInt(parts[0]);
+        int month = Integer.parseInt(parts[1]);
+        int day = Integer.parseInt(parts[2]);
+
+        return LocalDate.of(year, month, day);
+    }
+
     public static LocalDate parseLocalDate(String dateString) {
         LocalDate date = null;
         if (StringUtils.isEmpty(dateString)) {

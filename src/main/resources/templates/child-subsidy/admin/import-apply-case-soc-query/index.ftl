@@ -59,7 +59,7 @@
                                             </div>
                                         </div>
                                         <div class="inquire-footer">
-                                            <@tist.crudButtons prefix="/admin/import-apply-case-soc" actions=["search"] />
+                                            <@tist.crudButtons prefix="/admin/import-apply-case-soc-query" actions=["search"] />
                                         </div>
                                     </div>
                                 </div>
@@ -169,7 +169,7 @@
                                     <tr>
                                         <td>
                                             ${(item.yyy)!}<br>
-                                            ${(item.month.value)!}
+                                            ${(item.month.code)!}
                                         </td>
                                         <td>${(item.city)!}</td>
                                         <td>${(item.village)!}</td>

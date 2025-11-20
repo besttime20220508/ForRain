@@ -150,7 +150,7 @@ public class ImportHouseholdRegistrationSocController extends BaseController {
                 .orElse(0);
         MonthType month = Optional.ofNullable(queryContext.getConditions().get("month"))
                 .filter(s -> !s.trim().isEmpty())
-                .map(MonthType::fromCode)
+                .map(MonthType::valueOf)
                 .orElse(MonthType.一月);
         int rowIndex = service.Import(yyy, month, file);
         ImportLog log = new ImportLog();

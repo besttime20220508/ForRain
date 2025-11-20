@@ -10,7 +10,7 @@
     <#include "*/include/nav-side.ftl" />
     <div id="layoutSidenav_content">
         <main>
-            <form action="<@spring.url "/admin/import-household-registration-soc/import" />" method="POST" enctype="multipart/form-data">
+            <form id="form1" action="<@spring.url "/admin/import-household-registration-soc/import" />" method="POST" enctype="multipart/form-data">
                 <input type="hidden" name="${(_csrf.parameterName)!}" value="${(_csrf.token)!}"/>
                 <section class="container-fluid">
                     <div class="page-header">

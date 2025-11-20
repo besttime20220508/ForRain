@@ -7,7 +7,9 @@ import com.tist.bean.validation.group.Update;
 import com.tist.constant.UrlPattern;
 import com.tist.domain.Gender;
 import com.tist.domain.NewCase;
+import com.tist.domain.Case;
 import com.tist.domain.User;
+import com.tist.service.CaseService;
 import com.tist.service.CountryCodeService;
 import com.tist.service.NewCaseService;
 import com.tist.util.ControllerUtils;
@@ -53,6 +55,9 @@ public class NewCaseController extends BaseController {
 
     @Resource
     private NewCaseService service;
+
+    @Resource
+    private CaseService caseService;
 
     @Resource
     protected CountryCodeService codeService;
@@ -146,7 +151,13 @@ public class NewCaseController extends BaseController {
         boolean exists = list.stream()
             .anyMatch(x -> x.getIdNumber().equals(main.getIdNumber()) && x.getStatus() != NewCaseStatusType.退件);
         if (exists) {
-            result.rejectValue("idNumber", "", "幼兒身分證不得重複");
+            result.rejectValue("idNumber", "", "新案幼兒身分證不得重複");
+        }
+        List<Case> caseList = caseService.findAll();
+        exists = caseList.stream()
+            .anyMatch(x -> x.getIdNumber().equals(main.getIdNumber()));
+        if (exists) {
+            result.rejectValue("idNumber", "", "案件幼兒身分證不得重複");
         }
         if (result.hasErrors()) {
             addOperationLog(OperationMenu.新案管理, OperationAction.新增, "");
@@ -155,16 +166,16 @@ public class NewCaseController extends BaseController {
         main.setType(CaseType.紙本案件);
         main.setUser(user);
         main.setStatus(NewCaseStatusType.申請);
-        Long maxNumber = list.stream()
-            .mapToLong(NewCase::getNumber)
-            .max()
-            .orElse(0L);
-        Long number = ((main.getApplyDate().getYear() - 1911) * 10000000L) + (main.getApplyDate().getMonthValue() * 100000) + (main.getApplyDate().getDayOfMonth() * 1000);
-        if (maxNumber - number > 0) {
-            main.setNumber(number + (maxNumber % 1000) + 1);
-        } else {
-            main.setNumber(number + 1);
-        }
+        // Long maxNumber = list.stream()
+        //     .mapToLong(NewCase::getNumber)
+        //     .max()
+        //     .orElse(0L);
+        // Long number = ((main.getApplyDate().getYear() - 1911) * 10000000L) + (main.getApplyDate().getMonthValue() * 100000) + (main.getApplyDate().getDayOfMonth() * 1000);
+        // if (maxNumber - number > 0) {
+        //     main.setNumber(number + (maxNumber % 1000) + 1);
+        // } else {
+        //     main.setNumber(number + 1);
+        // }
         this.service.save(main);
         addOperationLog(OperationMenu.新案管理, OperationAction.新增, "");
         return "redirect:/admin/new-case/index";
@@ -182,10 +193,14 @@ public class NewCaseController extends BaseController {
     @PostMapping("update")
     public String update(@Validated({ Update.class }) @ModelAttribute("main") NewCase main,
             BindingResult result) {
+        User user = SecurityContext.getUser();
         if (result.hasErrors()) {
             addOperationLog(OperationMenu.新案管理, OperationAction.編輯, "");
             return VIEW_INPUT;
         }
+        main.setType(CaseType.紙本案件);
+        main.setUser(user);
+        main.setStatus(NewCaseStatusType.申請);
         this.service.update(main);
         addOperationLog(OperationMenu.新案管理, OperationAction.編輯, "");
         return "redirect:/admin/new-case/index";

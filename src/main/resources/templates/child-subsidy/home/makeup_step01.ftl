@@ -29,7 +29,7 @@
       <header class="page-header">
         <ol class="breadcrumb">
           <li class="breadcrumb-item">
-            <a href="/"><i class="fa-regular fa-house-chimney"></i><span class="visually-hidden">首頁</span></a>
+            <a href="/home/"><i class="fa-regular fa-house-chimney"></i><span class="visually-hidden">首頁</span></a>
           </li>
           <li class="breadcrumb-item active">目前頁面：</li>
         </ol>

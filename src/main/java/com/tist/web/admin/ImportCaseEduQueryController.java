@@ -5,6 +5,7 @@ import com.tist.annotation.PermissionControl;
 import com.tist.bean.MessageBean;
 import com.tist.bean.QueryContext;
 import com.tist.constant.UrlPattern;
+import com.tist.domain.Case;
 import com.tist.domain.FileAttach;
 import com.tist.domain.ImportCaseEdu;
 import com.tist.domain.ImportCaseSoc;
@@ -62,7 +63,6 @@ import javax.servlet.http.HttpServletRequest;
 public class ImportCaseEduQueryController extends BaseController {
 
     private static final String VIEW_INDEX = "/admin/import-case-edu-query/index";
-    private static final String VIEW_QUERY = "/admin/import-case-edu/query";
 
     @Value("${tist.admin.download.import-case-edu}")
     private String template;
@@ -108,14 +108,14 @@ public class ImportCaseEduQueryController extends BaseController {
                              RedirectAttributes redirectAttributes,
                              BindingResult bindingResult) throws IOException {
         if (bindingResult.hasErrors()) {
-            return "redirect:/admin/mport-case-edu/index";
+            return "redirect:/admin/import-case-edu/index";
         }
 
         // 檢查有無正在匯檔案
         MessageBean logResult = checkImportLog();
         if (logResult.isSuccess()) {
             redirectAttributes.addFlashAttribute("msg", logResult);
-            return "redirect:/admin/mport-case-edu/index";
+            return "redirect:/admin/import-case-edu/index";
         }
         Integer yyy = Optional.ofNullable(queryContext.getConditions().get("yyy"))
                 .filter(s -> !s.trim().isEmpty())
@@ -123,7 +123,7 @@ public class ImportCaseEduQueryController extends BaseController {
                 .orElse(0);
         MonthType month = Optional.ofNullable(queryContext.getConditions().get("month"))
                 .filter(s -> !s.trim().isEmpty())
-                .map(MonthType::fromCode)
+                .map(MonthType::valueOf)
                 .orElse(MonthType.一月);
         int rowIndex = service.Import(yyy, month, file);
         ImportLog log = new ImportLog();
@@ -133,7 +133,7 @@ public class ImportCaseEduQueryController extends BaseController {
         log.setStatus(ImportStatus.匯入完成);
         log.setActualImport(rowIndex);
         logService.save(log);
-        return "redirect:/admin/mport-case-edu/index";
+        return "redirect:/admin/import-case-edu/index";
     }
 
     private MessageBean checkImportLog() {
@@ -192,7 +192,7 @@ public class ImportCaseEduQueryController extends BaseController {
         QueryContext ctx = null != queryContext ? queryContext : new QueryContext();
 
         int yyy = Integer.parseInt(ctx.getConditions().get("yyy"));
-        MonthType month = MonthType.fromCode(ctx.getConditions().get("month"));
+        MonthType month = MonthType.valueOf(ctx.getConditions().get("month"));
         // 轉換查詢條件
         Map<String, Object> _conditions = service.getBaseRepository().convertConditions(ctx.getConditions());
         _conditions.putAll(ctx.getRawConditions());
@@ -201,7 +201,10 @@ public class ImportCaseEduQueryController extends BaseController {
 
         // 轉成一整段文字（每行一個身分證字號）
         StringBuilder sb = new StringBuilder();
-        list.forEach(x -> sb.append(x.getIdNumber()).append("\n"));
+        list.stream()
+            .map(ImportCaseEdu::getIdNumber)
+            .filter(Objects::nonNull)    //過濾掉 null
+            .forEach(id -> sb.append(id).append("\n"));
 
         byte[] bytes = sb.toString().getBytes(StandardCharsets.UTF_8);
         ByteArrayResource resource = new ByteArrayResource(bytes);

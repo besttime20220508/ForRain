@@ -10,8 +10,8 @@
     <li>24小時服務專線：1999（限新竹市境內直撥）、03-5216121轉9</li>
   </ul>
   <ul class="list-inline">
-    <li class="list-inline-item"><a href="/privacy-policy.html">隱私權及安全政策</a></li>
-    <li class="list-inline-item"><a href="/data-open.html">政府網站資料開放宣告</a></li>
+    <li class="list-inline-item"><a href="/home/privacy-policy.html">隱私權及安全政策</a></li>
+    <li class="list-inline-item"><a href="/home/data-open.html">政府網站資料開放宣告</a></li>
     <li class="list-inline-item">
       <ul class="list-unstyled footer-img">
         <li><a href="http://www.gov.tw/" target="_blank" title="[另開新視窗]"><img src="/img/gov.png" alt="我的E政府"></a></li>

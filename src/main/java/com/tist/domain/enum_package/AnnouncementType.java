@@ -13,9 +13,7 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public enum AnnouncementType implements Encodable {
     民眾公告("民眾公告"),
-    後台公告("後台公告"),
-    一般公告("一般公告"),
-    系統訊息("系統訊息");
+    後台公告("後台公告");
 
     @NonNull
     private final String code;

@@ -25,19 +25,19 @@
       <div class="main-function">
         <img src="/img/mascot02.png" class="img-fluid" alt="">
         <div class="btn-index-group" role="group" aria-label="Basic example">
-          <a class="btn-index" href="/apply_step01">
+          <a class="btn-index" href="/home/apply_step01">
             <i class="fa-regular fa-file-pen fa-fw"></i>
             <div class="font">我要申請</div>
           </a>
-<a class="btn-index" href="/makeup_step01">
+<a class="btn-index" href="/home/makeup_step01">
   <i class="fa-regular fa-magnifying-glass fa-fw"></i>
   <div class="font">我要查詢</div>
 </a>
-          <a class="btn-index" href="/revise_step01">
+          <a class="btn-index" href="/home/revise_step01">
             <i class="fa-regular fa-user-pen fa-fw"></i>
             <div class="font">修改個人資料</div>
           </a>
-          <a class="btn-index" href="/inquire_step01">
+          <a class="btn-index" href="/home/inquire_step01">
             <i class="fa-regular fa-file-circle-plus fa-fw"></i>
             <div class="font">我要補件</div>
           </a>
@@ -56,7 +56,7 @@
               </a>
             </#list>
           </div>
-          <a class="more" href="/public-notice">看更多<span class="visually-hidden">系統公告</span></a>
+          <a class="more" href="/home/public-notice">看更多<span class="visually-hidden">系統公告</span></a>
         </div>
       </div>
 
@@ -71,7 +71,7 @@
               </a>
             </#list>
           </div>
-          <a class="more" href="/activity-info">看更多<span class="visually-hidden">活動資訊</span></a>
+          <a class="more" href="/home/activity-info">看更多<span class="visually-hidden">活動資訊</span></a>
         </div>
       </div>
 

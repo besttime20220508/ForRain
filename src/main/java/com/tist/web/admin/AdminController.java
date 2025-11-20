@@ -3,11 +3,25 @@ package com.tist.web.admin;
 import com.tist.bean.QueryContext;
 import com.tist.bean.sso.HeterogeneousSystem;
 import com.tist.config.TistAdminConfig;
+import com.tist.domain.Announcement;
+import com.tist.domain.CaseSubsidyRecord;
 import com.tist.domain.Department;
+import com.tist.domain.ImportComparison;
+import com.tist.domain.NewCase;
 import com.tist.domain.Role;
 import com.tist.domain.User;
+import com.tist.domain.enum_package.AnnouncementType;
+import com.tist.domain.enum_package.CaseStatusType;
+import com.tist.domain.enum_package.CaseSubType;
+import com.tist.domain.enum_package.CaseType;
+import com.tist.domain.enum_package.MonthType;
+import com.tist.domain.enum_package.NewCaseStatusType;
 import com.tist.security.SecurityContext;
+import com.tist.service.AnnouncementService;
+import com.tist.service.CaseSubsidyRecordService;
 import com.tist.service.CountryCodeService;
+import com.tist.service.ImportComparisonService;
+import com.tist.service.NewCaseService;
 import com.tist.util.CryptUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
@@ -39,6 +53,18 @@ public class AdminController {
     @Resource
     private TistAdminConfig config;
 
+    @Resource
+    private AnnouncementService announcementService;
+
+    @Resource
+    private NewCaseService newCaseService;
+
+    @Resource
+    private CaseSubsidyRecordService caseSubsidyRecordService;
+
+    @Resource
+    private ImportComparisonService importComparisonService;
+
     @RequestMapping({"", "/"})
     public String home() {
         return REDIRECT_INDEX;
@@ -46,6 +72,89 @@ public class AdminController {
 
     @RequestMapping({"index"})
     public String index(Model model) {
+        LocalDate last = LocalDate.now().minusMonths(1);
+        int yyy = (last.getYear() - 1911);
+        MonthType month = MonthType.getMonthTypeByInt(last.getMonthValue() - 1);
+        importComparisonService.initData(yyy, month);
+        Map<String, Object> conditions = new HashMap<>();
+        conditions.put("yyy", yyy);
+        conditions.put("month", month);
+        List<ImportComparison> importComparisonList = importComparisonService.findAll(conditions);
+        model.addAttribute("yyy", yyy);
+        model.addAttribute("month", month);
+        model.addAttribute("importComparisonList", importComparisonList);
+
+        conditions = new HashMap<>();
+        conditions.put("type", AnnouncementType.後台公告);
+        List<Announcement> announcementList = announcementService.findAll(conditions);
+        model.addAttribute("announcementList", announcementList);
+        
+        conditions = new HashMap<>();
+        conditions.put("subsidyYyy", yyy);
+        conditions.put("subsidyMonth", month);
+        conditions.put("status", CaseStatusType.第一階段);
+        List<CaseSubsidyRecord> _list = caseSubsidyRecordService.findAll(conditions);
+        long people = _list.stream()
+                .map(CaseSubsidyRecord::getIdNumber)
+                .filter(id -> StringUtils.isBlank(id))
+                .distinct()
+                .count();
+        long peopleTime = _list.size();
+        long amount = _list.stream()
+                .map(CaseSubsidyRecord::getAmount)
+                .filter(Objects::nonNull)
+                .mapToLong(Long::longValue)
+                .sum();
+        model.addAttribute("people", people);
+        model.addAttribute("peopleTime", peopleTime);
+        model.addAttribute("amount", amount);
+        
+        conditions = new HashMap<>();
+        conditions.put("subsidyYyy", yyy);
+        conditions.put("subsidyMonth", month);
+        conditions.put("status", CaseStatusType.第二階段);
+        List<CaseSubsidyRecord> _list1 = caseSubsidyRecordService.findAll(conditions);
+        Long peopleEdu = _list1.stream()
+                .map(CaseSubsidyRecord::getIdNumber)
+                .filter(id -> StringUtils.isBlank(id))
+                .distinct()
+                .count();
+        Long peopleTimeEdu = (long)_list1.size();
+        Long amountEdu = _list1.stream()
+                .map(CaseSubsidyRecord::getAmount)
+                .filter(Objects::nonNull)
+                .mapToLong(Long::longValue)
+                .sum();
+        model.addAttribute("peopleEdu", peopleEdu);
+        model.addAttribute("peopleTimeEdu", peopleTimeEdu);
+        model.addAttribute("amountEdu", amountEdu);
+
+        
+        conditions = new HashMap<>();
+        conditions.put("status", NewCaseStatusType.申請);
+        List<NewCase> _newCaseList = newCaseService.findAll(conditions);
+
+        Long reviewCount = _newCaseList.stream()
+                .filter(x -> x.getSubType() == CaseSubType.一般案件 && x.getType() != CaseType.中央案件)
+                .distinct()
+                .count();
+        Long reviewCount1 = _newCaseList.stream()
+                .filter(x -> x.getSubType() != CaseSubType.一般案件 && x.getType() != CaseType.中央案件)
+                .distinct()
+                .count();
+                
+        conditions = new HashMap<>();
+        conditions.put("status", NewCaseStatusType.完成初審);
+        _newCaseList = newCaseService.findAll(conditions);
+        Long reviewFinalCount = _newCaseList.stream()
+                .filter(x -> x.getSubType() != CaseSubType.一般案件 && x.getType() != CaseType.中央案件)
+                .distinct()
+                .count();
+
+        model.addAttribute("reviewCount", reviewCount);
+        model.addAttribute("reviewCount1", reviewCount1);
+        model.addAttribute("reviewFinalCount", reviewFinalCount);
+        
         return VIEW_INDEX;
     }
 

@@ -140,7 +140,7 @@ public class ImportCaseEduServiceImpl extends AbstractEntityServiceImpl<ImportCa
                     _data.setIsCancel(false);
                     _data.setName(data.getName());
                     _data.setIdNumber(data.getIdNumber());
-                    _data.setBirthday(DateUtils.parseRocDate(data.getBirthday()));
+                    _data.setBirthday(DateUtils.parseDate(data.getBirthday()));
                     _data.setPaymentName(data.getPaymentName());
                     _data.setPaymentIdNumber(data.getPaymentIdNumber());
                     // _data.setPostOfficeNumber(data.getPostOfficeNumber());

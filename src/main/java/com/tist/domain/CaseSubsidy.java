@@ -29,6 +29,11 @@ public class CaseSubsidy extends AbstractEntity {
 
     private static final long serialVersionUID = 1L;
     
+    /** 案件 */
+    @ManyToOne
+    @JoinColumn(name = "case_id_")
+    private Case caseData;
+
     /** 補助狀態 */
     @Column(name = "subsidy_status_")
     @Enumerated(EnumType.STRING)

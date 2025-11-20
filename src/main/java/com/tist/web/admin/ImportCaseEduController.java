@@ -120,14 +120,14 @@ public class ImportCaseEduController extends BaseController {
                              RedirectAttributes redirectAttributes,
                              BindingResult bindingResult) throws IOException {
         if (bindingResult.hasErrors()) {
-            return "redirect:/admin/mport-case-edu/index";
+            return "redirect:/admin/import-case-edu/index";
         }
 
         // 檢查有無正在匯檔案
         MessageBean logResult = checkImportLog();
         if (logResult.isSuccess()) {
             redirectAttributes.addFlashAttribute("msg", logResult);
-            return "redirect:/admin/mport-case-edu/index";
+            return "redirect:/admin/import-case-edu/index";
         }
         Integer yyy = Optional.ofNullable(queryContext.getConditions().get("yyy"))
                 .filter(s -> !s.trim().isEmpty())
@@ -135,7 +135,7 @@ public class ImportCaseEduController extends BaseController {
                 .orElse(0);
         MonthType month = Optional.ofNullable(queryContext.getConditions().get("month"))
                 .filter(s -> !s.trim().isEmpty())
-                .map(MonthType::fromCode)
+                .map(MonthType::valueOf)
                 .orElse(MonthType.一月);
         int rowIndex = service.Import(yyy, month, file);
         ImportLog log = new ImportLog();
@@ -145,7 +145,7 @@ public class ImportCaseEduController extends BaseController {
         log.setStatus(ImportStatus.匯入完成);
         log.setActualImport(rowIndex);
         logService.save(log);
-        return "redirect:/admin/mport-case-edu/index";
+        return "redirect:/admin/import-case-edu/index";
     }
 
     private MessageBean checkImportLog() {

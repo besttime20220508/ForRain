@@ -56,7 +56,6 @@ import javax.servlet.http.HttpServletRequest;
 public class ImportGuardianEduQueryController extends BaseController {
 
     private static final String VIEW_INDEX = "/admin/import-guardian-edu-query/index";
-    private static final String VIEW_QUERY = "/admin/import-guardian-edu/query";
 
     @Value("${tist.admin.download.import-guardian-edu}")
     private String template;
@@ -114,7 +113,7 @@ public class ImportGuardianEduQueryController extends BaseController {
                 .orElse(0);
         MonthType month = Optional.ofNullable(queryContext.getConditions().get("month"))
                 .filter(s -> !s.trim().isEmpty())
-                .map(MonthType::fromCode)
+                .map(MonthType::valueOf)
                 .orElse(MonthType.一月);
         int rowIndex = service.Import(yyy, month, file);
         ImportLog log = new ImportLog();

@@ -66,4 +66,16 @@ public class ImportComparison extends AbstractEntity {
      */
     @Column(name = "step5_")
     private String step5 = "";
+
+    /**
+     * 匯入資料比對
+     */
+    @Column(name = "step6_")
+    private String step6 = "";
+
+    /**
+     * 發放作業
+     */
+    @Column(name = "step7_")
+    private String step7 = "";
 }
