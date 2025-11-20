@@ -2,12 +2,21 @@ package com.tist.service.impl;
 
 import com.tist.config.TistAdminConfig;
 import com.tist.domain.AbstractEntity_;
+import com.tist.domain.Case;
 import com.tist.domain.FileAttach;
 import com.tist.domain.ImportCaseSoc;
+import com.tist.domain.ImportComparison;
+import com.tist.domain.NewCase;
+import com.tist.domain.enum_package.CaseStatusType;
+import com.tist.domain.enum_package.CaseType;
+import com.tist.domain.enum_package.ImportUnitType;
 import com.tist.domain.enum_package.MonthType;
 import com.tist.repository.ImportCaseSocRepository;
 import com.tist.service.ImportCaseSocService;
+import com.tist.service.ImportComparisonService;
+import com.tist.util.DateUtils;
 import com.tist.util.ImportExcelUtils;
+import com.tist.service.CaseService;
 import com.tist.service.FileAttachService;
 
 import lombok.extern.slf4j.Slf4j;
@@ -23,6 +32,7 @@ import org.springframework.transaction.annotation.Transactional;
 import javax.annotation.Resource;
 
 import java.io.InputStream;
+import java.time.LocalDate;
 import java.util.*;
 
 /**
@@ -46,6 +56,12 @@ public class ImportCaseSocServiceImpl extends AbstractEntityServiceImpl<ImportCa
 
     @Resource
     private FileAttachService fileService;
+
+    @Resource
+    private CaseService caseService;
+
+    @Resource
+    private ImportComparisonService importComparisonService;
 
     @Override
     public ImportCaseSoc fetchAndUpdateBy(ImportCaseSoc source) {
@@ -104,7 +120,43 @@ public class ImportCaseSocServiceImpl extends AbstractEntityServiceImpl<ImportCa
                 data.setRemark(ImportExcelUtils.getCellStringValue(row, cellIndex++));
                 
                 save(data);
+
+                Map<String, Object> map = new HashMap<>();
+                map.put("idNumber", data.getIdNumber());
+                List<Case> list = caseService.findAll(map);
+                if (list.size() > 0) {
+
+                } else {
+                    Case _data = new Case();
+                    LocalDate date = LocalDate.of(yyy + 1911, month.getValue(), 1);
+                    _data.setType(CaseType.中央案件);
+                    _data.setApplyDate(date);
+                    _data.setStatus(CaseStatusType.第一階段);
+                    _data.setYyy(yyy);
+                    _data.setMonth(month);
+                    _data.setIsCancel(false);
+                    _data.setName(data.getName());
+                    _data.setIdNumber(data.getIdNumber());
+                    _data.setBirthday(DateUtils.parseRocDate(data.getBirthday()));
+                    _data.setPaymentName(data.getAccountName());
+                    _data.setPaymentIdNumber(data.getAccountIdNumber());
+                    _data.setPostOfficeNumber(data.getPostOfficeNumber());
+                    _data.setPostOfficeAccount(data.getPostOfficeAccount());
+                    caseService.save(_data);
+                }
             }
+
+            importComparisonService.initData(yyy, month);
+            Map<String, Object> conditions = new HashMap<>();
+            conditions.put("yyy", yyy);
+            conditions.put("month", month);
+            conditions.put("type", ImportUnitType.教育處);
+            List<ImportComparison> importComparisonList = importComparisonService.findAll(conditions);
+            for (ImportComparison importComparison : importComparisonList) {
+                importComparison.setStep1("V");
+                importComparisonService.update(importComparison);
+            }
+            
             return rowIndex;
         }catch (Exception ex) {
             System.out.println(ex.getMessage());

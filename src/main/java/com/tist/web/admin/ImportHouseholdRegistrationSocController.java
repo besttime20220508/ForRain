@@ -5,14 +5,20 @@ import com.tist.annotation.PermissionControl;
 import com.tist.bean.MessageBean;
 import com.tist.bean.QueryContext;
 import com.tist.constant.UrlPattern;
+import com.tist.domain.Case;
 import com.tist.domain.FileAttach;
+import com.tist.domain.ImportCaseSoc;
+import com.tist.domain.ImportComparison;
 import com.tist.domain.ImportHouseholdRegistrationSoc;
 import com.tist.domain.ImportLog;
+import com.tist.service.CaseService;
 import com.tist.service.CountryCodeService;
+import com.tist.service.ImportComparisonService;
 import com.tist.service.ImportHouseholdRegistrationSocService;
 import com.tist.service.ImportLogService;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.io.ByteArrayResource;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -26,8 +32,10 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.tist.domain.enum_package.OperationMenu;
 import com.tist.security.SecurityContext;
+import com.tist.domain.enum_package.CaseStatusType;
 import com.tist.domain.enum_package.ImportStatus;
 import com.tist.domain.enum_package.ImportType;
+import com.tist.domain.enum_package.ImportUnitType;
 import com.tist.domain.enum_package.MonthType;
 import com.tist.domain.enum_package.OperationAction;
 
@@ -38,6 +46,7 @@ import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -69,6 +78,12 @@ public class ImportHouseholdRegistrationSocController extends BaseController {
 
     @Resource
     protected CountryCodeService codeService;
+
+    @Resource
+    private CaseService caseService;
+
+    @Resource
+    private ImportComparisonService importComparisonService;
 
     @EncodableResource(MonthType.class)
     private Map<String, MonthType> monthType;
@@ -194,6 +209,59 @@ public class ImportHouseholdRegistrationSocController extends BaseController {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body(e.getMessage().getBytes());
         }
+    }
+
+    @RequestMapping(UrlPattern.EXPORT)
+    @ResponseBody
+    public ResponseEntity<org.springframework.core.io.Resource> export(
+            @ModelAttribute("queryContext") QueryContext queryContext
+    ) {
+        Map<String, Object> map = new HashMap<>();
+        // map.put("type", CaseType.中央案件);
+        map.put("status", CaseStatusType.第一階段);
+        List<Case> list = caseService.findAll(map);
+
+        // 轉成一整段文字（每行一個身分證字號）
+        StringBuilder sb = new StringBuilder();
+        list.stream()
+            .map(Case::getIdNumber)
+            .filter(Objects::nonNull)    //過濾掉 null
+            .forEach(id -> sb.append(id).append("\n"));
+        list.stream()
+            .map(Case::getIdNumber1)
+            .filter(Objects::nonNull)    //過濾掉 null
+            .forEach(id -> sb.append(id).append("\n"));
+        list.stream()
+            .map(Case::getIdNumber2)
+            .filter(Objects::nonNull)    //過濾掉 null
+            .forEach(id -> sb.append(id).append("\n"));
+
+        byte[] bytes = sb.toString().getBytes(StandardCharsets.UTF_8);
+        ByteArrayResource resource = new ByteArrayResource(bytes);
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.TEXT_PLAIN);
+        headers.setContentDispositionFormData("attachment", "idnumbers.txt");
+        headers.setContentLength(bytes.length);
+
+        LocalDate last = LocalDate.now().minusMonths(1);
+        int yyy = (last.getYear() - 1911);
+        MonthType month = MonthType.getMonthTypeByInt(last.getMonthValue() - 1);
+        
+        importComparisonService.initData(yyy, month);
+        Map<String, Object> conditions = new HashMap<>();
+        conditions.put("yyy", yyy);
+        conditions.put("month", month);
+        conditions.put("type", ImportUnitType.社會處);
+        List<ImportComparison> importComparisonList = importComparisonService.findAll(conditions);
+        for (ImportComparison importComparison : importComparisonList) {
+            importComparison.setStep4("V");
+            importComparisonService.update(importComparison);
+        }
+        
+        return ResponseEntity.ok()
+                .headers(headers)
+                .body(resource);
     }
     
     protected String getExtension(String filename, String orElse) {

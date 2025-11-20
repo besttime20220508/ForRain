@@ -83,6 +83,17 @@ public final class DateUtils {
         return builder.appendPattern(pattern).parseDefaulting(ChronoField.HOUR_OF_DAY, 0L).parseDefaulting(ChronoField.MINUTE_OF_HOUR, 0L).parseDefaulting(ChronoField.SECOND_OF_MINUTE, 0L).toFormatter(Locale.TAIWAN);
     }
 
+    public static LocalDate parseRocDate(String rocDate) {
+        if (StringUtils.isEmpty(rocDate)) return null;
+
+        String[] parts = rocDate.split("/");
+        int year = Integer.parseInt(parts[0]) + 1911;
+        int month = Integer.parseInt(parts[1]);
+        int day = Integer.parseInt(parts[2]);
+
+        return LocalDate.of(year, month, day);
+    }
+
     public static LocalDate parseLocalDate(String dateString) {
         LocalDate date = null;
         if (StringUtils.isEmpty(dateString)) {

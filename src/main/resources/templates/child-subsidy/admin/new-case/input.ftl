@@ -43,7 +43,7 @@
                     toVillage: 'contactVillage2.id',
                     fromLin: 'registrationLin2',
                     toLin: 'contactLin2',
-                    fromAddress: 'registrationAddres2',
+                    fromAddress: 'registrationAddress2',
                     toAddress: 'contactAddress2'
                 },
             ];

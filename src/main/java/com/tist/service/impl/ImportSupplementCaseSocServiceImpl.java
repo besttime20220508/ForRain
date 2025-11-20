@@ -3,12 +3,15 @@ package com.tist.service.impl;
 import com.tist.config.TistAdminConfig;
 import com.tist.domain.AbstractEntity_;
 import com.tist.domain.FileAttach;
+import com.tist.domain.ImportComparison;
 import com.tist.domain.ImportSupplementCaseSoc;
+import com.tist.domain.enum_package.ImportUnitType;
 import com.tist.domain.enum_package.MonthType;
 import com.tist.repository.ImportSupplementCaseSocRepository;
 import com.tist.service.ImportSupplementCaseSocService;
 import com.tist.util.ImportExcelUtils;
 import com.tist.service.FileAttachService;
+import com.tist.service.ImportComparisonService;
 
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
@@ -46,6 +49,9 @@ public class ImportSupplementCaseSocServiceImpl extends AbstractEntityServiceImp
 
     @Resource
     private FileAttachService fileService;
+
+    @Resource
+    private ImportComparisonService importComparisonService;
 
     @Override
     public ImportSupplementCaseSoc fetchAndUpdateBy(ImportSupplementCaseSoc source) {
@@ -104,6 +110,17 @@ public class ImportSupplementCaseSocServiceImpl extends AbstractEntityServiceImp
                 data.setPostOfficeAccount(ImportExcelUtils.getCellStringValue(row, cellIndex++));
 
                 save(data);
+            }
+
+            importComparisonService.initData(yyy, month);
+            Map<String, Object> conditions = new HashMap<>();
+            conditions.put("yyy", yyy);
+            conditions.put("month", month);
+            conditions.put("type", ImportUnitType.社會處);
+            List<ImportComparison> importComparisonList = importComparisonService.findAll(conditions);
+            for (ImportComparison importComparison : importComparisonList) {
+                importComparison.setStep3("V");
+                importComparisonService.update(importComparison);
             }
             return rowIndex;
         }catch (Exception ex) {

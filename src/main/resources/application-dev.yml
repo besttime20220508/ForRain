@@ -36,7 +36,7 @@ tist:
     active-kaptcha: false
     mail-from: online@tist.com.tw
     upload: D:\upload
-    system-url: http://localhost
+    system-url: http://localhost:8090
     libre-office: C:\\Program Files\\LibreOffice\\program\\soffice.exe
     download: 
       import-apply-case-soc: D:\project\github\hsinchu-child-subsidy\src\main\resources\word\申請資料.xlsx

@@ -67,7 +67,9 @@
                                         </div>
                                         <div class="inquire-footer">
                                             <button type="submit" class="btn btn-primary">匯入</button>
-                                            <a href="<@spring.url "/admin/import-household-registration-edu/template" />" type="button" role="button" class="btn btn-secondary">匯入範例</a>
+                                            <a href="#" onclick="exportSearchFile('<@spring.url '/admin/import-household-registration-edu/export' />', '請求檔案.txt', '#form1')"class="btn btn-purple" title="請求檔案">
+                                                請求檔案匯出
+                                            </a>
                                         </div>
                                     </div>
                                 </div>

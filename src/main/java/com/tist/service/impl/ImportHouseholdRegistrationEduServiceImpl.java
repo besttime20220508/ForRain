@@ -2,14 +2,21 @@ package com.tist.service.impl;
 
 import com.tist.config.TistAdminConfig;
 import com.tist.domain.AbstractEntity_;
+import com.tist.domain.Case;
 import com.tist.domain.FileAttach;
+import com.tist.domain.ImportComparison;
 import com.tist.domain.ImportGuardianEdu;
 import com.tist.domain.ImportHouseholdRegistrationEdu;
+import com.tist.domain.enum_package.CaseStatusType;
+import com.tist.domain.enum_package.CaseType;
+import com.tist.domain.enum_package.ImportUnitType;
 import com.tist.domain.enum_package.MonthType;
 import com.tist.repository.ImportHouseholdRegistrationEduRepository;
 import com.tist.service.ImportHouseholdRegistrationEduService;
 import com.tist.util.ImportExcelUtils;
+import com.tist.service.CaseService;
 import com.tist.service.FileAttachService;
+import com.tist.service.ImportComparisonService;
 
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
@@ -27,6 +34,7 @@ import java.io.BufferedReader;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.time.LocalDate;
 import java.util.*;
 
 /**
@@ -50,6 +58,12 @@ public class ImportHouseholdRegistrationEduServiceImpl extends AbstractEntitySer
 
     @Resource
     private FileAttachService fileService;
+
+    @Resource
+    private CaseService caseService;
+
+    @Resource
+    private ImportComparisonService importComparisonService;
 
     @Override
     public ImportHouseholdRegistrationEdu fetchAndUpdateBy(ImportHouseholdRegistrationEdu source) {
@@ -77,6 +91,7 @@ public class ImportHouseholdRegistrationEduServiceImpl extends AbstractEntitySer
             return 0;
         }
 
+        List<ImportHouseholdRegistrationEdu> list = new ArrayList();
         try (BufferedReader br = new BufferedReader(new InputStreamReader(file.getFile().getInputStream(), StandardCharsets.UTF_8))) {
             String line;
             int rowIndex = 0;
@@ -106,7 +121,49 @@ public class ImportHouseholdRegistrationEduServiceImpl extends AbstractEntitySer
                 data.setMoveInCityDate(cols[10]);
 
                 save(data);
+                list.add(data);
             }
+
+            Map<String, Object> map = new HashMap<>();
+            // map.put("type", CaseType.中央案件);
+            map.put("status", CaseStatusType.第二階段);
+            List<Case> _list = caseService.findAll(map);
+            for (Case _data : _list) {
+                boolean exists = list.stream()
+                    .anyMatch(x -> x.getIdNumber().equals(_data.getIdNumber()));
+                if (exists) {
+                    _data.setNonHsinchu(false);
+                } else {
+                    _data.setNonHsinchu(true);
+                }
+                boolean exists1 = list.stream()
+                    .anyMatch(x -> x.getIdNumber().equals(_data.getIdNumber1()));
+                if (exists1) {
+                    _data.setNonHsinchu1(false);
+                } else {
+                    _data.setNonHsinchu1(true);
+                }
+                boolean exists2 = list.stream()
+                    .anyMatch(x -> x.getIdNumber().equals(_data.getIdNumber2()));
+                if (exists2) {
+                    _data.setNonHsinchu2(false);
+                } else {
+                    _data.setNonHsinchu2(true);
+                }
+                caseService.update(_data);
+            }
+
+            importComparisonService.initData(yyy, month);
+            Map<String, Object> conditions = new HashMap<>();
+            conditions.put("yyy", yyy);
+            conditions.put("month", month);
+            conditions.put("type", ImportUnitType.教育處);
+            List<ImportComparison> importComparisonList = importComparisonService.findAll(conditions);
+            for (ImportComparison importComparison : importComparisonList) {
+                importComparison.setStep5("V");
+                importComparisonService.update(importComparison);
+            }
+
             return rowIndex;
         }catch (Exception ex) {
             System.out.println(ex.getMessage());

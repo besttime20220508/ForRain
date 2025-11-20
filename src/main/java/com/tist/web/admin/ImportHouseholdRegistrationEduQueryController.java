@@ -1,0 +1,184 @@
+package com.tist.web.admin;
+
+import com.tist.annotation.EncodableResource;
+import com.tist.annotation.PermissionControl;
+import com.tist.bean.MessageBean;
+import com.tist.bean.QueryContext;
+import com.tist.constant.UrlPattern;
+import com.tist.domain.FileAttach;
+import com.tist.domain.ImportHouseholdRegistrationEdu;
+import com.tist.domain.ImportLog;
+import com.tist.service.CountryCodeService;
+import com.tist.service.ImportHouseholdRegistrationEduService;
+import com.tist.service.ImportLogService;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.domain.Page;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import com.tist.domain.enum_package.OperationMenu;
+import com.tist.security.SecurityContext;
+import com.tist.domain.enum_package.ImportStatus;
+import com.tist.domain.enum_package.ImportType;
+import com.tist.domain.enum_package.MonthType;
+import com.tist.domain.enum_package.OperationAction;
+
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+import java.time.LocalDate;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+
+import javax.annotation.Resource;
+import javax.servlet.http.HttpServletRequest;
+
+/**
+ * 發放資料匯入(社)
+ *
+ * @author adair
+ */
+@Controller("com.tist.web.admin.ImportHouseholdRegistrationEduQueryController")
+@RequestMapping("/admin/import-household-registration-edu-query")
+@SessionAttributes("queryContext")
+public class ImportHouseholdRegistrationEduQueryController extends BaseController {
+
+    private static final String VIEW_INDEX = "/admin/import-household-registration-edu-query/index";
+    private static final String VIEW_QUERY = "/admin/import-household-registration-edu/query";
+
+    @Value("${tist.admin.download.import-household-registration-edu}")
+    private String template;
+
+    @Resource
+    private ImportHouseholdRegistrationEduService service;
+
+    @Resource
+    private ImportLogService logService;
+
+    @Resource
+    protected CountryCodeService codeService;
+
+    @EncodableResource(MonthType.class)
+    private Map<String, MonthType> monthType;
+
+    @ModelAttribute("monthTypeMap")
+    public Map<String, MonthType> getMonthTypeMap() {
+        return monthType;
+    }
+
+    /** 首頁列表 */
+    @RequestMapping({ UrlPattern.EMPTY, UrlPattern.INDEX })
+    public String query(@ModelAttribute("queryContext") QueryContext queryContext, Model model,
+            HttpServletRequest request) {
+        addOperationLog(OperationMenu.戶政資料匯出匯入教, OperationAction.查詢, "", !queryContext.getConditions().isEmpty());
+        if (request.getMethod().equalsIgnoreCase("GET")) {
+            queryContext = new QueryContext();
+            queryContext.getSorts().put("createTime", "desc");
+        }
+        Page<ImportHouseholdRegistrationEdu> page = service.queryAll(queryContext);
+        model.addAttribute("page", page);
+        return VIEW_INDEX;
+    }
+    
+    /** 匯入 */
+    @PostMapping("/import")
+    public String importData(@ModelAttribute("file") FileAttach file,
+                             @ModelAttribute("queryContext") QueryContext queryContext,
+                             RedirectAttributes redirectAttributes,
+                             BindingResult bindingResult) throws IOException {
+        if (bindingResult.hasErrors()) {
+            return "redirect:/admin/import-household-registration-edu/index";
+        }
+
+        // 檢查有無正在匯檔案
+        MessageBean logResult = checkImportLog();
+        if (logResult.isSuccess()) {
+            redirectAttributes.addFlashAttribute("msg", logResult);
+            return "redirect:/admin/import-household-registration-edu/index";
+        }
+        Integer yyy = Optional.ofNullable(queryContext.getConditions().get("yyy"))
+                .filter(s -> !s.trim().isEmpty())
+                .map(Integer::parseInt)
+                .orElse(0);
+        MonthType month = Optional.ofNullable(queryContext.getConditions().get("month"))
+                .filter(s -> !s.trim().isEmpty())
+                .map(MonthType::fromCode)
+                .orElse(MonthType.一月);
+        int rowIndex = service.Import(yyy, month, file);
+        ImportLog log = new ImportLog();
+        log.setExpectImport(rowIndex);
+        log.setImpUser(SecurityContext.getUser());
+        log.setType(ImportType.戶政資料匯出匯入教);
+        log.setStatus(ImportStatus.匯入完成);
+        log.setActualImport(rowIndex);
+        logService.save(log);
+        return "redirect:/admin/import-household-registration-edu/index";
+    }
+
+    private MessageBean checkImportLog() {
+        MessageBean msg = new MessageBean(false, "");
+        Map<String, Object> condition = new HashMap<>();
+        condition.put("type", ImportType.戶政資料匯出匯入教);
+        ImportLog checkLog = logService.findAll(condition)
+                .stream().max(Comparator.comparing(ImportLog::getCreateTime)).orElse(null);
+        if (Objects.nonNull(checkLog) && checkLog.getStatus().equals(ImportStatus.匯入中)) {
+            msg.setSuccess(true);
+            msg.setMessage("檔案匯入中，請勿重複匯入");
+            return msg;
+        }
+        return msg;
+    }
+
+    /** 範例下載 */
+    @GetMapping({"template"})
+    @PermissionControl
+    public ResponseEntity<byte[]> template() {
+        try {
+            java.io.File file = new java.io.File(template);
+            if (!file.exists()) {
+                throw new IOException("檔案不存在: " + template);
+            }
+            
+            try (FileInputStream fis = new FileInputStream(file)) {
+                byte[] fileBytes = new byte[(int) file.length()];
+                int bytesRead = fis.read(fileBytes);
+                if (bytesRead != fileBytes.length) {
+                    throw new IOException("無法讀取檔案: " + template);
+                }
+
+                String ext = getExtension(template, "docx");
+                String encodedFileName = URLEncoder.encode("FD0207." + ext, StandardCharsets.UTF_8.toString());
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                headers.add(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename*=UTF-8''" + encodedFileName);
+                
+                return ResponseEntity
+                    .ok()
+                    .headers(headers)
+                    .body(fileBytes);
+            }
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(e.getMessage().getBytes());
+        }
+    }
+    
+    protected String getExtension(String filename, String orElse) {
+        return Optional.ofNullable(filename)
+            .filter(s -> s.contains("."))
+            .map(s -> s.substring(s.lastIndexOf(".") + 1))
+            .orElse(orElse);
+    }
+}
