@@ -70,9 +70,11 @@
                     <div class="page-main">
                         <div class="table-header">
                         </div>
-                        <button type="submit" class="btn btn-green" formaction="<@spring.url "/admin/import-case-soc" />">
-                            進行比對
-                        </button>
+                        <div class="form-button-center mt-3">
+                            <button type="submit" class="btn btn-green" formaction="<@spring.url "/admin/import-comparison-edu" />">
+                                進行比對
+                            </button>
+                        </div>
                     </div>
                 </section>
             </form>

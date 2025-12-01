@@ -18,6 +18,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import com.tist.domain.enum_package.OperationMenu;
 import com.tist.domain.enum_package.ReviewType;
+import com.tist.domain.enum_package.CaseStatusType;
 import com.tist.domain.enum_package.CaseSubType;
 import com.tist.domain.enum_package.CaseType;
 import com.tist.domain.enum_package.GuardianTitleType;
@@ -154,6 +155,7 @@ public class NewCaseReviewController extends BaseController {
         this.service.update(_main);
         if ((_main.getType() == CaseType.紙本案件 && _main.getSubType() == CaseSubType.一般案件) && _main.getReviewType() == ReviewType.核准) {
             Case data = this.caseService.copyFromNewCase(_main);
+            data.setStatus(CaseStatusType.第二階段);
             this.caseService.save(data);
         }
         addOperationLog(OperationMenu.案件初審, OperationAction.審核, "");

@@ -6,8 +6,8 @@
     <#include "*/include/meta.ftl" />
     <script src="<@spring.url "/js/chart.js" />"></script>
     <script>
-        const amount = ${(amount)!}; 
-        const amountEdu = ${(amountEdu)!};
+        const amount = Number("${(amount)!}".replace(/,/g, ''));
+        const amountEdu = Number("${(amountEdu)!}".replace(/,/g, ''));
 
         document.addEventListener("DOMContentLoaded", function () {
             const ctx = document.getElementById('amountPieChart').getContext('2d');
@@ -187,42 +187,34 @@
                     </div>
                 </div>
             </section>
-            <section class="container">
-                <div class="page-main">
-                    <div class="row mb-3 billboard-content">
-                        <div class="col-12 col-sm-4">
-                            <a class="btn btn-outline-primary btn-lg shadow"
-                                style="width: 100%;"
-                                href="<@spring.url "/admin/new-case-review" />" role="button">
-                                <ul class="list-unstyled">
-                                    <li class="small">${reviewCount!"0"}</li>
-                                    <li class="title">一般案件初審</li>
-                                </ul>
-                            </a>
+            <#if role != "VILLAGE_CLERK" >
+                <section class="container">
+                    <div class="page-main">
+                        <div class="row mb-3 billboard-content">
+                            <div class="col-12 col-sm-4">
+                                <a class="btn btn-outline-primary btn-lg shadow"
+                                    style="width: 100%;"
+                                    href="<@spring.url "/admin/new-case-review" />" role="button">
+                                    <ul class="list-unstyled">
+                                        <li class="small">${reviewCount!"0"}</li>
+                                        <li class="title">案件初審</li>
+                                    </ul>
+                                </a>
+                            </div>
+                            <div class="col-12 col-sm-4">
+                                <a class="btn btn-outline-primary btn-lg shadow"
+                                    style="width: 100%;"
+                                    href="<@spring.url "/admin/new-case-review-final" />" role="button">
+                                    <ul class="list-unstyled">
+                                        <li class="small">${reviewFinalCount!"0"}</li>
+                                        <li class="title">案件複審</li>
+                                    </ul>
+                                </a>
+                            </div>
                         </div>
-                        <div class="col-12 col-sm-4">
-                            <a class="btn btn-outline-primary btn-lg shadow"
-                                style="width: 100%;"
-                                href="<@spring.url "/admin/new-case-review" />" role="button">
-                                <ul class="list-unstyled">
-                                    <li class="small">${reviewCount1!"0"}</li>
-                                    <li class="title">專案案件初審</li>
-                                </ul>
-                            </a>
-                        </div>
-                        <div class="col-12 col-sm-4">
-                            <a class="btn btn-outline-primary btn-lg shadow"
-                                style="width: 100%;"
-                                href="<@spring.url "/admin/new-case-review-final" />" role="button">
-                                <ul class="list-unstyled">
-                                    <li class="small">${reviewFinalCount!"0"}</li>
-                                    <li class="title">專案案件複審</li>
-                                </ul>
-                            </a>
-                        </div>
-            </div>
-                </div>
-            </section>
+                    </div>
+                </section>
+            </#if>
         </main>
         <#include "*/include/footer.ftl" />
     </div>
@@ -250,7 +242,7 @@
                             <tr>
                                 <th class="table-dark">內容</th>
                                 <td class="text-start" colspan="3">
-                                    ${(item.content?no_esc)!""}
+                                    ${(item.content)!""}
                                 </td>
                             </tr>
                             <tr>
@@ -258,7 +250,7 @@
                                 <td class="text-start" colspan="3">
                                     <ul class="mb-0">
                                         <li><a download
-                                               href="<@spring.url "/people/attach/${(item.file.id)!}" />">${(item.file.name)!""}
+                                               href="<@spring.url "/admin/attach/${(item.file.id)!}" />">${(item.file.name)!""}
                                                 <i class="fa-solid fa-download fa-fw ms-1 text-success"></i></a></li>
                                     </ul>
                                 </td>

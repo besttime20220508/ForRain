@@ -246,7 +246,7 @@
                                         <div class="row g-2">
                                             <label for="title1" class="col-sm-4 col-form-label">稱謂</label>
                                             <div class="col-sm-8">
-                                                <@tist.singleSelect path="main.title1" attributes='disabled' options=guardianTitleType />
+                                                <@tist.singleSelect path="main.title1" attributes='disabled' options={"":"請選擇"}+guardianTitleType />
                                             </div>
                                         </div>
                                     </div>
@@ -356,7 +356,7 @@
                                         <div class="row g-2">
                                             <label for="title2" class="col-sm-4 col-form-label">稱謂</label>
                                             <div class="col-sm-8">
-                                                <@tist.singleSelect path="main.title2" attributes='disabled' options=guardianTitleType />
+                                                <@tist.singleSelect path="main.title2" attributes='disabled' options={"":"請選擇"}+guardianTitleType />
                                             </div>
                                         </div>
                                     </div>

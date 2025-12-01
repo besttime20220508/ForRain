@@ -1,25 +1,16 @@
+<#ftl output_format="HTML" />
 <!DOCTYPE html>
 <html lang="zh-Hant-TW">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="copyright" content="本網頁著作權屬台灣資服科技股份有限公司">
-  <meta name="description" content="新竹市政府-育兒津貼加碼補助平台網站介紹">
+  <#include "*/include/meta.ftl" />
   <title>資訊安全與隱私權政策｜育兒津貼加碼補助平台-新竹市政府</title>
-  <link rel="shortcut icon" href="/img/favicon.ico" />
-  <link rel="bookmark" href="/img/favicon.ico" />
-  <!-- theme -->
-  <link rel="stylesheet" href="/css/all.css">
-  <noscript>
-    『您的瀏覽器不支援JavaScript功能，若網頁功能無法正常使用時，請開啟瀏覽器JavaScript狀態』
-  </noscript>
 </head>
 
 <body class="">
-  <header class="header" id="header">
-    <!-- page/header.html -->
-  </header>
+    <header class="header" id="header">
+        <#include "*/page/header.ftl">
+    </header>
   <main class="main">
     <a href="#C" id="AC" name="C" accesskey="C" title="主要內容區塊" class="visually-hidden-focusable">:::</a>
     <section class="container">
@@ -42,13 +33,17 @@
             </tr>
           </thead>
           <tbody>
-            <#list notices as item>
+            <#list noticeList as item>
               <tr>
-                <td data-label="發布日期｜">${item.date}</td>
-                <td class="text-start" data-label="標題｜">${item.title}</td>
+                <td data-label="發布日期｜">
+                  ${item.date}
+                </td>
+                <td class="text-start" data-label="標題｜">
+                  ${item.title}
+                </td>
                 <td data-label="功能｜">
                   <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal"
-                    data-bs-target="#publicNoticeModal" aria-label="開啟系統公告互動視窗"><i
+                    data-bs-target="#viewModal${(item.id)!""}" aria-label="開啟系統公告互動視窗"><i
                       class="fa-solid fa-eye me-1"></i>檢視</button>
                 </td>
               </tr>
@@ -64,7 +59,9 @@
           </li>
           <#list 1..totalPages as page>
             <li class="page-item <#if page == currentPage>active</#if>">
-              <a class="page-link" href="#">${page}</a>
+              <a class="page-link" href="#">
+                ${page}
+              </a>
             </li>
           </#list>
           <li class="page-item">
@@ -76,18 +73,20 @@
     </section>
   </main>
   <footer class="footer" id="footer">
-    <!-- page/footer.html -->
+    <#include "*/page/footer.ftl">
   </footer>
   <a class="scroll-to-top btn" href="#top" title="至頂">
     <i class="fa-solid fa-angle-up fa-fw"></i><span class="sr-only">至頂</span>
   </a>
-
+  <#list noticeList as item>
   <!-- 系統公告Modal -->
-  <div class="modal fade" id="publicNoticeModal" aria-hidden="true" tabindex="0">
+  <div class="modal fade" id='viewModal${(item.id)!""}' aria-hidden="true" tabindex="0">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header">
-          <div class="modal-title">${modal.title}</div>
+          <div class="modal-title">
+            公告內容
+          </div>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="關閉系統公告互動視窗"><span
               class="visually-hidden">關閉</span></button>
         </div>
@@ -97,27 +96,30 @@
             <tbody>
               <tr>
                 <th class="bg-paleYellow bg-opacity-25 text-center" scope="row" style="width: 20%;">標題</th>
-                <td style="width: 80%;">${modal.title}</td>
+                <td style="width: 80%;">
+                  ${item.title}
+                </td>
               </tr>
               <tr>
                 <th class="bg-paleYellow bg-opacity-25 text-center" scope="row">發布日期</th>
-                <td>${modal.date}</td>
+                <td>
+                  ${item.date}
+                </td>
               </tr>
               <tr>
                 <th class="bg-paleYellow bg-opacity-25 text-center" scope="row">內容</th>
                 <td>
-                  <#list modal.contents as content>
-                    <p>${content}</p>
-                  </#list>
+                  ${(item.content)!""}
                 </td>
               </tr>
               <tr>
                 <th class="bg-paleYellow bg-opacity-25 text-center" scope="row">附件</th>
                 <td>
-                  <#list modal.attachments as file>
-                    <a href="${file.url}" class="btn btn-info btn-sm fa-download" type="button" role="button" target="_blank"
-                      title="[開新分頁下載]">${file.name}</a>
-                  </#list>
+                  <#if (item.file.id)??>
+                    <a download
+                      href="<@spring.url "/admin/attach/${(item.file.id)!}" />">${(item.file.name)!""}
+                      <i class="fa-solid fa-download fa-fw ms-1 text-success"></i></a>
+                  </#if>
                 </td>
               </tr>
             </tbody>
@@ -130,15 +132,7 @@
       </div>
     </div>
   </div>
-
-  <!-- bootstrap -->
-  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.10.2/dist/umd/popper.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.min.js"></script>
-  <!-- fontawesome -->
-  <script src="fontawesome/js/all.js"></script>
-  <!-- theme -->
-  <script src="js/home/all.js"></script>
+  </#list>
 </body>
 
 </html>

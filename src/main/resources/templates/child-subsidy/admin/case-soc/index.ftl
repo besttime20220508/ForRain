@@ -58,7 +58,7 @@
                                                         幼兒鄉鎮
                                                     </label>
                                                     <div class="col-sm-8">
-                                                        <@tist.singleSelect path="queryContext.conditions[registrationTown]" options={"":"全部"}+townMap />
+                                                        <@tist.singleSelect path="queryContext.conditions[registrationTown.id]" options={"":"全部"}+townMap />
                                                     </div>
                                                 </div>
                                             </div>

@@ -105,6 +105,7 @@
                 <input type="hidden" name="${(_csrf.parameterName)!}" value="${(_csrf.token)!}"/>
                 <@spring.formHiddenInput path="main.id" />
                 <@spring.formHiddenInput path="main.status" />
+                <@spring.formHiddenInput path="main.sign" />
                 <section class="container">
                     <div class="page-header">
                         <@tist.currentBreadCrumb items = navMenus />
@@ -232,7 +233,7 @@
                                         <div class="row g-2">
                                             <label for="idNumber" class="col-sm-4 col-form-label required">身分證字號</label>
                                             <div class="col-sm-8">
-                                                <@tist.text path="main.idNumber" attributes='required' />
+                                                <@tist.text path="main.idNumber" attributes='required' addClass='valid-tw-id' />
                                             </div>
                                         </div>
                                     </div>
@@ -330,7 +331,7 @@
                                         <div class="row g-2">
                                             <label for="idNumber1" class="col-sm-4 col-form-label required">身分證字號</label>
                                             <div class="col-sm-8">
-                                                <@tist.text path="main.idNumber1" attributes='required' />
+                                                <@tist.text path="main.idNumber1" attributes='required' addClass='valid-tw-id' />
                                             </div>
                                         </div>
                                     </div>
@@ -362,7 +363,7 @@
                                         <div class="row g-2">
                                             <label for="title1" class="col-sm-4 col-form-label required">稱謂</label>
                                             <div class="col-sm-8">
-                                                <@tist.singleSelect path="main.title1" attributes='required' options=guardianTitleType />
+                                                <@tist.singleSelect path="main.title1" attributes='required' options={"":"請選擇"}+guardianTitleType />
                                             </div>
                                         </div>
                                     </div>
@@ -483,7 +484,7 @@
                                         <div class="row g-2">
                                             <label for="title2" class="col-sm-4 col-form-label required">稱謂</label>
                                             <div class="col-sm-8">
-                                                <@tist.singleSelect path="main.title2" attributes='' options=guardianTitleType />
+                                                <@tist.singleSelect path="main.title2" attributes='' options={"":"請選擇"}+guardianTitleType />
                                             </div>
                                         </div>
                                     </div>
@@ -582,7 +583,7 @@
                                         <div class="row g-2">
                                             <label for="postOfficeNumber" class="col-sm-4 col-form-label required">郵局局號</label>
                                             <div class="col-sm-8">
-                                                <@tist.text path="main.postOfficeNumber" attributes='required' />
+                                                <@tist.text path="main.postOfficeNumber" attributes='required' addClass='valid-post-office-number' />
                                             </div>
                                         </div>
                                     </div>
@@ -590,7 +591,7 @@
                                         <div class="row g-2">
                                             <label for="postOfficeAccount" class="col-sm-4 col-form-label required">郵局帳號</label>
                                             <div class="col-sm-8">
-                                                <@tist.text path="main.postOfficeAccount" attributes='required' />
+                                                <@tist.text path="main.postOfficeAccount" attributes='required' addClass='valid-post-office-account' />
                                             </div>
                                         </div>
                                     </div>

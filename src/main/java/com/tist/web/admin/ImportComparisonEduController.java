@@ -92,20 +92,30 @@ public class ImportComparisonEduController extends BaseController {
                 if (_data.getNonHsinchu()) {
                     _data.setCancelRemark(_data.getCancelRemark() + "\r\n幼兒已遷出新竹市戶籍地。");
                     _data.setIsCancel(true);
-                    if (_list1.size() > 0) {
+                    if (_list1.size() == 0) {
+                        CaseSubsidy _data1 = caseSubsidyService.copyFromCase(_data);
+                        _data1.setSubsidyStatus(CaseSubsidyType.未發放);
+                        _data1.setYyy(yyy);
+                        _data1.setMonth(month);
+                        caseSubsidyService.save(_data1);
+                    } else {
                         CaseSubsidy _data1 = _list1.get(0);
-                        if (_data1.getSubsidyStatus() == CaseSubsidyType.未發放) {
-                            caseSubsidyService.delete(_data1.getId());
-                        }
+                        _data1.setIsCancel(true);
+                        caseSubsidyService.update(_data1);
                     }
                 } else if (_data.getNonHsinchu1() && _data.getNonHsinchu2()) {
                     _data.setCancelRemark(_data.getCancelRemark() + "\r\n幼兒之監護人已遷出新竹市戶籍地。");
                     _data.setIsCancel(true);
-                    if (_list1.size() > 0) {
+                    if (_list1.size() == 0) {
+                        CaseSubsidy _data1 = caseSubsidyService.copyFromCase(_data);
+                        _data1.setSubsidyStatus(CaseSubsidyType.未發放);
+                        _data1.setYyy(yyy);
+                        _data1.setMonth(month);
+                        caseSubsidyService.save(_data1);
+                    } else {
                         CaseSubsidy _data1 = _list1.get(0);
-                        if (_data1.getSubsidyStatus() == CaseSubsidyType.未發放) {
-                            caseSubsidyService.delete(_data1.getId());
-                        }
+                        _data1.setIsCancel(true);
+                        caseSubsidyService.update(_data1);
                     }
                 } else {
                     _data.setIsCancel(false);
@@ -115,6 +125,10 @@ public class ImportComparisonEduController extends BaseController {
                         _data1.setYyy(yyy);
                         _data1.setMonth(month);
                         caseSubsidyService.save(_data1);
+                    } else {
+                        CaseSubsidy _data1 = _list1.get(0);
+                        _data1.setIsCancel(false);
+                        caseSubsidyService.update(_data1);
                     }
                 }
                 caseService.update(_data);

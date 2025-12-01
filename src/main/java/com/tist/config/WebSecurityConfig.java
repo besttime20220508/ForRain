@@ -133,7 +133,7 @@ public class WebSecurityConfig {
 
         RequestMatcher requestMatcher() {
             CsrfRequestMatcher csrfRequestMatcher = new CsrfRequestMatcher();
-            csrfRequestMatcher.addExcludeUrl("/admin/sso", "/admin/country-code/query");
+            csrfRequestMatcher.addExcludeUrl("/admin/sso", "/admin/country-code/query", "/admin/country-code/queryHsinchuCity");
             return csrfRequestMatcher;
         }
     }

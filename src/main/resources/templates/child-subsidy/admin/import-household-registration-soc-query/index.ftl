@@ -82,9 +82,6 @@
                                         匯入年月
                                     </th>
                                     <th class="text-center">
-                                        鄉鎮市區
-                                    </th>
-                                    <th class="text-center">
                                         統號
                                     </th>
                                     <th class="text-center">

@@ -177,6 +177,18 @@ public class CountryCodeController extends BaseCountryCodeController {
     }
 
     /**
+     * 縣市預設臺北市三階下拉
+     */
+    @PostMapping({"queryHsinchuCity"})
+    @ResponseBody
+    public List<CountryCode> queryHsinchuCity(@RequestParam(value = "parentId", required = false) String parentId) {
+        if (Objects.isNull(parentId)) {
+            return Collections.singletonList(this.countryCodeService.findByCode(hsinchuCityCode));
+        }
+        return this.countryCodeService.findByParentIdOrderBySort(parentId);
+    }
+
+    /**
      * 臺北市二階下拉-鄉鎮市區
      */
     @ResponseBody

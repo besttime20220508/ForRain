@@ -546,4 +546,7 @@ public class NewCase extends AbstractEntity {
     @Column(name = "review_final_remark_", length = 4000)
     private String reviewFinalRemark;
 
+    /** 簽名 */
+    @Column(name = "sign_", columnDefinition = "TEXT")
+    private String sign;
 }

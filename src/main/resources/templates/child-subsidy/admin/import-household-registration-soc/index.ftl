@@ -84,7 +84,7 @@
                                 <thead>
                                 <tr>
                                     <th>
-                                        完成時間
+                                        匯入年月
                                     </th>
                                     <th>
                                         匯入資訊
@@ -100,7 +100,10 @@
                                 <tbody class="text-center">
                                 <#list page.content as item>
                                     <tr>
-                                        <td>${item.modifyTime!}</td>
+                                        <td>
+                                            ${(item.yyy)!}<br>
+                                            ${(item.month.code)!}
+                                        </td>
                                         <td>${item.importInfo()!}</td>
                                         <td>${item.createTime!}</td>
                                         <td>${item.createUserId!}</td>

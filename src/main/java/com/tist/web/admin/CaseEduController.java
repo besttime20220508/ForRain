@@ -7,8 +7,10 @@ import com.tist.bean.validation.group.Update;
 import com.tist.constant.UrlPattern;
 import com.tist.domain.Gender;
 import com.tist.domain.Case;
+import com.tist.domain.CaseSubsidyRecord;
 import com.tist.service.CountryCodeService;
 import com.tist.service.CaseService;
+import com.tist.service.CaseSubsidyRecordService;
 import com.tist.util.ControllerUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
@@ -22,9 +24,9 @@ import com.tist.domain.enum_package.CaseStatusType;
 import com.tist.domain.enum_package.CaseType;
 import com.tist.domain.enum_package.GuardianTitleType;
 import com.tist.domain.enum_package.MonthType;
-import com.tist.domain.enum_package.CaseStatusType;
 import com.tist.domain.enum_package.OperationAction;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -46,6 +48,9 @@ public class CaseEduController extends BaseController {
 
     @Resource
     private CaseService service;
+
+    @Resource
+    private CaseSubsidyRecordService caseSubsidyRecordService;
 
     @Resource
     protected CountryCodeService codeService;
@@ -122,6 +127,9 @@ public class CaseEduController extends BaseController {
     @GetMapping("update/{id}")
     public String edit(@PathVariable("id") String id, Model model) {
         Case main = this.service.findOne(id);
+        Map<String, Object> maps = new HashMap<>();
+        List<CaseSubsidyRecord> list = caseSubsidyRecordService.findAll(maps);
+        model.addAttribute("list", list);
         model.addAttribute("main", main);
         return VIEW_INPUT;
     }

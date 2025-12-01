@@ -5,7 +5,9 @@ import com.tist.domain.AbstractEntity_;
 import com.tist.domain.Case;
 import com.tist.domain.CaseSubsidy;
 import com.tist.domain.enum_package.CaseSubsidyType;
+import com.tist.domain.enum_package.MonthType;
 import com.tist.repository.CaseSubsidyRepository;
+import com.tist.service.CaseService;
 import com.tist.service.CaseSubsidyService;
 import com.tist.service.FileAttachService;
 
@@ -17,6 +19,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
+
+import java.time.LocalDate;
 import java.util.*;
 
 /**
@@ -41,6 +45,9 @@ public class CaseSubsidyServiceImpl extends AbstractEntityServiceImpl<CaseSubsid
     @Resource
     private FileAttachService fileService;
 
+    @Resource
+    private CaseService caseService;
+
     @Override
     public CaseSubsidy copyFromCase(Case source) {
         String[] properties = new String[] {
@@ -58,6 +65,46 @@ public class CaseSubsidyServiceImpl extends AbstractEntityServiceImpl<CaseSubsid
         target.setSubsidyStatus(CaseSubsidyType.未發放);
         target.setCaseData(source);
         return target;
+    }
+
+    @Override
+    public void createReissuedCase() {
+        List<Case> list = caseService.findAll();
+        Boolean isCancel = false;
+        for (Case case1 : list) {
+            for (int yyy = case1.getYyy(); yyy >= LocalDate.now().getYear() - 1911; yyy++) {
+                int monthS = MonthType.一月.getValue();
+                int monthE = MonthType.十二月.getValue();
+                if (case1.getYyy() == yyy) {
+                    monthS = case1.getMonth().getValue();
+                }
+                if (LocalDate.now().getYear() - 1911 == yyy) {
+                    monthE = LocalDate.now().getMonthValue();
+                }
+                for (int month = monthS; month <= monthE; month++) {
+                    Map<String, Object> conditions1 = new HashMap<>();
+                    conditions1.put("yyy", yyy);
+                    conditions1.put("month", MonthType.getMonthTypeByInt(month - 1));
+                    List<CaseSubsidy> _list1 = findAll(conditions1);
+                    if (_list1.size() == 0) {
+                        CaseSubsidy _data1 = copyFromCase(case1);
+                        _data1.setSubsidyStatus(CaseSubsidyType.未發放);
+                        _data1.setYyy(yyy);
+                        _data1.setMonth(MonthType.getMonthTypeByInt(month - 1));
+                        save(_data1);
+                    } else {
+                        CaseSubsidy _data1 = _list1.get(0);
+                        isCancel = _data1.getIsCancel();
+                    }
+                    if (isCancel) {
+                        break;
+                    }
+                }
+                if (isCancel) {
+                    break;
+                }
+            }
+        }
     }
 
     @Override

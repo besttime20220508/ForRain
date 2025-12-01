@@ -2,6 +2,8 @@ package com.tist.domain;
 
 import com.tist.domain.enum_package.ImportStatus;
 import com.tist.domain.enum_package.ImportType;
+import com.tist.domain.enum_package.MonthType;
+
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
@@ -18,6 +20,15 @@ import javax.persistence.*;
 @ToString(callSuper = true, doNotUseGetters = true)
 public class ImportLog extends AbstractEntity {
     private static final long serialVersionUID = 8108045312280705853L;
+
+    /** 匯入年 */
+    @Column(name = "yyy_")
+    private Integer yyy;
+
+    /** 匯入月 */
+    @Column(name = "month_")
+    @Enumerated(EnumType.STRING)
+    private MonthType month;
 
     /**
      * 匯入狀態

@@ -33,7 +33,7 @@ public enum OperationMenu implements Encodable {
     戶政資料匯出匯入教("戶政資料匯出匯入教"),
     監護人清單匯入教("監護人清單匯入教"),
     本月匯入資料比對("本月匯入資料比對"),
-    發放作業("發放作業");
+    發放作業("發放作業"), 鎖帳及產出媒體檔;
 
     private String code;
 

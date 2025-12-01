@@ -39,9 +39,12 @@
                                     郵局帳號及附件
                                 </button>
                                 <button class="nav-link" data-bs-toggle="tab" data-bs-target="#nav-04" type="button" role="tab">
-                                    初審
+                                    補助資料
                                 </button>
                                 <button class="nav-link" data-bs-toggle="tab" data-bs-target="#nav-05" type="button" role="tab">
+                                    初審
+                                </button>
+                                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#nav-06" type="button" role="tab">
                                     複審
                                 </button>
                             </div>
@@ -256,7 +259,7 @@
                                         <div class="row g-2">
                                             <label for="title1" class="col-sm-4 col-form-label">稱謂</label>
                                             <div class="col-sm-8">
-                                                <@tist.singleSelect path="main.title1" attributes='disabled' options=guardianTitleType />
+                                                <@tist.singleSelect path="main.title1" attributes='disabled' options={"":"請選擇"}+guardianTitleType />
                                             </div>
                                         </div>
                                     </div>
@@ -366,7 +369,7 @@
                                         <div class="row g-2">
                                             <label for="title2" class="col-sm-4 col-form-label">稱謂</label>
                                             <div class="col-sm-8">
-                                                <@tist.singleSelect path="main.title2" attributes='disabled' options=guardianTitleType />
+                                                <@tist.singleSelect path="main.title2" attributes='disabled' options={"":"請選擇"}+guardianTitleType />
                                             </div>
                                         </div>
                                     </div>
@@ -374,7 +377,7 @@
                                         <div class="row g-2">
                                             <label for="dateOfNaturalization2" class="col-sm-4 col-form-label">入籍本縣市日期</label>
                                             <div class="col-sm-8">
-                                                <@tist.dateText path="main.dateOfNaturalization2"attributes='disabled' />
+                                                <@tist.dateText path="main.dateOfNaturalization2" attributes='disabled' />
                                             </div>
                                         </div>
                                     </div>
@@ -382,7 +385,7 @@
                                         <div class="row g-2">
                                             <label for="email2" class="col-sm-4 col-form-label">電子信箱</label>
                                             <div class="col-sm-8">
-                                                <@tist.text path="main.email2" aattributes='disabled' />
+                                                <@tist.text path="main.email2" attributes='disabled' />
                                             </div>
                                         </div>
                                     </div>
@@ -522,6 +525,110 @@
                             </div>
                             <div class="tab-pane fade" id="nav-04" role="tabpanel" aria-label="" tabindex="0">
                                 <h3 class="fs-5 bg-eyeCatch p-2 mb-3 text-center" style="--bs-bg-opacity: .5;">
+                                    補助資料</h3>
+                                <div class="row g-2">
+                                    <div class="col-12">
+                                        <table class="table table-rwd table-bordered table-striped">
+                                            <thead>
+                                            <tr>
+                                                <th class="text-center">
+                                                    補助年月
+                                                </th>
+                                                <th class="text-center">
+                                                    發放年月
+                                                </th>
+                                                <th class="text-center">
+                                                    發放單位
+                                                </th>
+                                                <th class="text-center">
+                                                    幼童姓名
+                                                </th>
+                                                <th class="text-center">
+                                                    身分證號
+                                                </th>
+                                                <th class="text-center">
+                                                    戶籍縣市
+                                                </th>
+                                                <th class="text-center">
+                                                    鄉鎮
+                                                </th>
+                                                <th class="text-center">
+                                                    設籍日期
+                                                </th>
+                                                <th class="text-center">
+                                                    監護人一姓名
+                                                </th>
+                                                <th class="text-center">
+                                                    身分證號
+                                                </th>
+                                                <th class="text-center">
+                                                    戶籍縣市
+                                                </th>
+                                                <th class="text-center">
+                                                    鄉鎮
+                                                </th>
+                                                <th class="text-center">
+                                                    監護人二姓名
+                                                </th>
+                                                <th class="text-center">
+                                                    身分證號
+                                                </th>
+                                                <th class="text-center">
+                                                    戶籍縣市
+                                                </th>
+                                                <th class="text-center">
+                                                    鄉鎮
+                                                </th>
+                                                <th class="text-center">
+                                                    領款人姓名
+                                                </th>
+                                                <th class="text-center">
+                                                    身分證號
+                                                </th>
+                                                <th class="text-center">
+                                                    局號
+                                                </th>
+                                                <th class="text-center">
+                                                    帳號
+                                                </th>
+                                                <th class="text-center">
+                                                    金額
+                                                </th>
+                                            </tr>
+                                            </thead>
+                                            <tbody class="text-center">
+                                            <#list list as item>
+                                                <tr>
+                                                    <td>${(item.yyy)!}年${(item.month.code)!}</td>
+                                                    <td>${(item.subsidyYyy)!}年${(item.subsidyMonth.code)!}</td>
+                                                    <td>${item.unit}</td>
+                                                    <td>${item.name}</td>
+                                                    <td>${item.idNumber}</td>
+                                                    <td>${item.registrationCity.name}</td>
+                                                    <td>${item.registrationTown.name}</td>
+                                                    <td>${item.dateOfNaturalization}</td>
+                                                    <td>${item.name1}</td>
+                                                    <td>${item.idNumber1}</td>
+                                                    <td>${item.registrationCity1.name}</td>
+                                                    <td>${item.registrationTown1.name}</td>
+                                                    <td>${item.name2}</td>
+                                                    <td>${item.idNumber2}</td>
+                                                    <td>${item.registrationCity2.name}</td>
+                                                    <td>${item.registrationTown2.name}</td>
+                                                    <td>${item.paymentName}</td>
+                                                    <td>${item.paymentIdNumber}</td>
+                                                    <td>${item.postOfficeNumber}</td>
+                                                    <td>${item.postOfficeAccount}</td>
+                                                    <td>${item.amount}</td>
+                                                </tr>
+                                            </#list>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="nav-05" role="tabpanel" aria-label="" tabindex="0">
+                                <h3 class="fs-5 bg-eyeCatch p-2 mb-3 text-center" style="--bs-bg-opacity: .5;">
                                     案件初審</h3>
                                 <div class="row g-2">
                                     <div class="col-md-12">
@@ -569,7 +676,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="tab-pane fade" id="nav-05" role="tabpanel" aria-label="" tabindex="0">
+                            <div class="tab-pane fade" id="nav-06" role="tabpanel" aria-label="" tabindex="0">
                                 <h3 class="fs-5 bg-eyeCatch p-2 mb-3 text-center" style="--bs-bg-opacity: .5;">
                                     案件複審</h3>
                                 <div class="row g-2">

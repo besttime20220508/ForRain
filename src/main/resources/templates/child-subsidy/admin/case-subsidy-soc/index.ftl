@@ -22,7 +22,7 @@
             });
             const checked = $("#select-all").is(":checked");
             let yyy = $("input[name='subsidyYyy']").val();
-            let month = $("input[name='subsidyMonth']").val();
+            let month = $("select[name='subsidyMonth']").val();
             if (selectedIds.length === 0) {
                 com.tist.util.AlertDialog.confirm("提示訊息", "您未勾選任何案件!");
                 return;
@@ -53,7 +53,7 @@
     <#include "*/include/nav-side.ftl" />
     <div id="layoutSidenav_content">
         <main>
-            <form action="<@spring.url "/admin/import-comparison-soc" />" method="POST">
+            <form action="<@spring.url "/admin/case-subsidy-soc" />" method="POST">
                 <input type="hidden" name="${(_csrf.parameterName)!}" value="${(_csrf.token)!}"/>
                 <section class="container-fluid">
                     <div class="page-header">
@@ -86,7 +86,7 @@
                                                     </label>
                                                     <div class="col-sm-8">
                                                          <div class="row g-2">
-                                                            <div class="col-lg-4">
+                                                            <div class="col-lg-6">
                                                                 <div class="input-group" style="align-items: center;">
                                                                     <@tist.text path="queryContext.conditions[yyy]" />年
                                                                 </div>
@@ -134,7 +134,7 @@
                                             </div>
                                         </div>
                                         <div class="inquire-footer">
-                                            <@tist.crudButtons prefix="/admin/new-case" actions=["search"] />
+                                            <@tist.crudButtons prefix="/admin/case-subsidy-soc" actions=["search"] />
                                         </div>
                                     </div>
                                 </div>
@@ -191,10 +191,12 @@
                                         <td>${(item.subsidyStatus)!}</td>
                                         <td>${(item.subsidyYyy)!}年${(item.subsidyMonth.code)!}</td>
                                         <td>
-                                            <button type="button" class="btn btn-outline-danger btn-sm delete-item">
-                                                <i class="fa-solid fa-pen-to-square fa-fw me-1"></i>
-                                                註銷
-                                            </button>
+                                            <#if (item.subsidyStatus != '未發放') >
+                                                <button type="button" class="btn btn-outline-danger btn-sm delete-item">
+                                                    <i class="fa-solid fa-pen-to-square fa-fw me-1"></i>
+                                                    註銷
+                                                </button>
+                                            </#if>
                                         </td>
                                     </tr>
                                 </#list>
@@ -208,40 +210,41 @@
                 </section>
                 <section class="container-fluid">
                     <div class="page-main">
-                        <div class="table-header">
-                            <div class="row g-2">
-                                <div class="col-md-6 col-lg-4">
-                                    <div class="row g-2">
-                                        <label for="conditionsyyy"
-                                                class="col-sm-4 col-form-label">
-                                            設定發放月份
-                                        </label>
-                                        <div class="col-sm-8">
-                                                <div class="row g-2">
-                                                <div class="col-lg-4">
-                                                    <div class="input-group" style="align-items: center;">
-                                                        <@tist.text path="subsidyYyy" />年
-                                                    </div>
+                        <div class="row g-2">
+                            <div class="col-md-6 col-lg-4">
+                                <div class="row g-2">
+                                    <label for="conditionsyyy"
+                                            class="col-sm-4 col-form-label">
+                                        設定發放月份
+                                    </label>
+                                    <div class="col-sm-8">
+                                            <div class="row g-2">
+                                            <div class="col-lg-4">
+                                                <div class="input-group" style="align-items: center;">
+                                                    <@tist.text path="main.subsidyYyy" />年
                                                 </div>
-                                                <div class="col-lg-4">
-                                                    <div class="input-group" style="align-items: center;">
-                                                        <@tist.singleSelect path="subsidyMonth" options={"":"請選擇"}+monthTypeMap />
-                                                    </div>
+                                            </div>
+                                            <div class="col-lg-4">
+                                                <div class="input-group" style="align-items: center;">
+                                                    <@tist.singleSelect path="main.subsidyMonth" options={"":"請選擇"}+monthTypeMap />
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
+                            <div class="col-md-6 col-lg-4">
+                                <div class="row g-2">
+                                    <div class="form-button-center mt-3">
+                                        <button type="button" class="btn btn-success"
+                                            onclick="send('確定發放嗎?')">
+                                            <i class="fa-solid fa-fw me-1 fa-check"></i>
+                                            全部發放
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                        <div class="form-button-center mt-3">
-                            <button type="button" class="btn btn-success"
-                                onclick="send('確定發放嗎?')">
-                                <i class="fa-solid fa-fw me-1 fa-check"></i>
-                                全部發放
-                            </button>
-                        </div>
-                    </div>
                 </section>
             </form>
         </main>

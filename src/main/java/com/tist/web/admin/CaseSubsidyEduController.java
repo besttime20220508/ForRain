@@ -3,35 +3,27 @@ package com.tist.web.admin;
 import com.tist.annotation.EncodableResource;
 import com.tist.annotation.PermissionControl;
 import com.tist.bean.QueryContext;
-import com.tist.bean.validation.group.Insert;
-import com.tist.bean.validation.group.Update;
 import com.tist.constant.UrlPattern;
-import com.tist.domain.Gender;
+import com.tist.domain.ImportComparison;
 import com.tist.domain.CaseSubsidy;
 import com.tist.domain.CaseSubsidyRecord;
-import com.tist.domain.Case;
 import com.tist.domain.User;
 import com.tist.service.CaseService;
 import com.tist.service.CaseSubsidyRecordService;
 import com.tist.service.CountryCodeService;
+import com.tist.service.ImportComparisonService;
 import com.tist.service.CaseSubsidyService;
-import com.tist.util.ControllerUtils;
-
-import net.sf.jasperreports.engine.json.expression.member.ObjectKeyExpression;
 
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import com.tist.domain.enum_package.OperationMenu;
-import com.tist.domain.enum_package.ReviewType;
 import com.tist.security.SecurityContext;
-import com.tist.domain.enum_package.CaseSubType;
+import com.tist.domain.enum_package.CaseStatusType;
 import com.tist.domain.enum_package.CaseSubsidyType;
-import com.tist.domain.enum_package.CaseType;
-import com.tist.domain.enum_package.GuardianTitleType;
+import com.tist.domain.enum_package.ImportUnitType;
 import com.tist.domain.enum_package.MonthType;
 import com.tist.domain.enum_package.OperationAction;
 
@@ -68,6 +60,8 @@ public class CaseSubsidyEduController extends BaseController {
     @Resource
     protected CountryCodeService codeService;
 
+    @Resource
+    private ImportComparisonService importComparisonService;
 
     @EncodableResource(MonthType.class)
     private Map<String, MonthType> monthType;
@@ -91,13 +85,27 @@ public class CaseSubsidyEduController extends BaseController {
             HttpServletRequest request) {
         addOperationLog(OperationMenu.發放作業, OperationAction.查詢, "", !queryContext.getConditions().isEmpty());
         User user = SecurityContext.getUser();
+        LocalDate last = LocalDate.now().minusMonths(1);
+        int yyy = (last.getYear() - 1911);
+        MonthType month = MonthType.getMonthTypeByInt(last.getMonthValue() - 1);
+        int subsidyYyy = (LocalDate.now().getYear() - 1911);
+        MonthType subsidyMonth = MonthType.getMonthTypeByInt(LocalDate.now().getMonthValue() - 1);
         if (request.getMethod().equalsIgnoreCase("GET")) {
             queryContext = new QueryContext();
-            queryContext.getConditions().put("subsidyStatus", CaseSubsidyType.未發放.getCode());
+            queryContext.getConditions().put("subsidyStatus", CaseSubsidyType.未發放.name());
             queryContext.getSorts().put("createTime", "desc");
         }
+        queryContext.getConditions().put("yyy", yyy + "");
+        queryContext.getConditions().put("month", month.name());
+        queryContext.getConditions().put("status", CaseStatusType.第二階段.name());
+        queryContext.getConditions().put("isCancel", "false");
         Page<CaseSubsidy> page = service.queryAll(queryContext);
         model.addAttribute("page", page);
+        CaseSubsidy main = new CaseSubsidy();
+        main.setSubsidyYyy(subsidyYyy);
+        main.setSubsidyMonth(subsidyMonth);
+        model.addAttribute("main", main);
+        model.addAttribute("queryContext", queryContext);
         return VIEW_INDEX;
     }
 
@@ -110,13 +118,14 @@ public class CaseSubsidyEduController extends BaseController {
         Boolean all = (Boolean) requestBody.get("all");
         int yyy = Integer.parseInt((String) requestBody.get("yyy"));
         MonthType month = MonthType.valueOf((String) requestBody.get("month"));
+        LocalDate last = LocalDate.of(yyy + 1911, month.getValue(), 1).minusMonths(1);
         if (ids == null || ids.isEmpty()) {
             return "/admin/case-subsidy-edu/index";
         }
         if (all) {
             Map<String, Object> conditions1 = new HashMap<>();
-            conditions1.put("yyy", yyy);
-            conditions1.put("month", month);
+            conditions1.put("yyy", last.getYear() - 1911);
+            conditions1.put("month", MonthType.getMonthTypeByInt(last.getMonthValue() - 1));
             List<CaseSubsidy> _list = service.findAll(conditions1);
             for (CaseSubsidy data : _list) {
                 if (data.getSubsidyStatus() == CaseSubsidyType.未發放) {
@@ -126,7 +135,7 @@ public class CaseSubsidyEduController extends BaseController {
                     CaseSubsidyRecord _data = caseSubsidyRecordService.copyFromCaseSubsidy(data);
                     caseSubsidyRecordService.save(_data);
                     service.update(data);
-                }                
+                }
             }
         } else {
             for (String id : ids) {
@@ -140,6 +149,17 @@ public class CaseSubsidyEduController extends BaseController {
                     service.update(data);
                 }
             }
+        }
+
+        importComparisonService.initData(last.getYear() - 1911, MonthType.getMonthTypeByInt(last.getMonthValue() - 1));
+        Map<String, Object> conditions = new HashMap<>();
+        conditions.put("yyy", last.getYear() - 1911);
+        conditions.put("month", MonthType.getMonthTypeByInt(last.getMonthValue() - 1));
+        conditions.put("type", ImportUnitType.教育處);
+        List<ImportComparison> importComparisonList = importComparisonService.findAll(conditions);
+        for (ImportComparison importComparison : importComparisonList) {
+            importComparison.setStep7("V");
+            importComparisonService.update(importComparison);
         }
         return "/admin/case-subsidy-edu/index";
     }

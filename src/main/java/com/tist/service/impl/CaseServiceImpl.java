@@ -51,7 +51,8 @@ public class CaseServiceImpl extends AbstractEntityServiceImpl<Case, CaseReposit
             "status",
             "isCancel",
             "cancelRemark",
-            "remark"
+            "remark",
+            "sign"
         };
         Case target = new Case();
         BeanUtils.copyProperties(source, target, properties);

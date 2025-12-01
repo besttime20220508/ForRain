@@ -13,6 +13,16 @@ $.validator.addMethod('twId', function (value, element) {
     return this.optional(element) || taiwanIdCheck(value);
 }, '請輸入正確格式');
 
+// 郵局局號
+$.validator.addMethod('postOfficeNumber', function (value, element) {
+    return this.optional(element) || postOfficeNumberCheck(value);
+}, '郵局局號請輸入正確格式');
+
+// 郵局帳號
+$.validator.addMethod('postOfficeAccount', function (value, element) {
+    return this.optional(element) || postOfficeAccountCheck(value);
+}, '郵局帳號請輸入正確格式');
+
 // 台灣居留證統一證號
 $.validator.addMethod('oldResidentId', function (value, element) {
     return this.optional(element) || oldResidentIdCheck(value);
@@ -47,6 +57,12 @@ $(function () {
     numericInput();
     $('.valid-tw-id').rules("add", {
         twId: true
+    });
+    $('.valid-post-office-number').rules("add", {
+        postOfficeNumber: true
+    });
+    $('.valid-post-office-account').rules("add", {
+        postOfficeAccount: true
     });
     $('.valid-old-resident-id').rules("add", {
         oldResidentId: true
@@ -115,6 +131,28 @@ let taiwanIdCheck = function (value) {
     }
     sum += parseInt(lastChar); // 加上檢查碼
     return sum % 10 === 0;  // 若結果為 0，則是有效的身分證字號
+}
+
+let postOfficeNumberCheck = function (v) {
+    if (v.length !== 7) return;
+
+    let A = +v[0], B = +v[1], C = +v[2];
+    let D = +v[3], E = +v[4], F = +v[5], G = +v[6];
+
+    let sum = 2*A + 3*B + 4*C + 5*D + 6*E + 7*F + G;
+
+    return sum % 11 === 0;
+}
+
+let postOfficeAccountCheck = function (v) {
+    if (v.length !== 7) return;
+
+    let H = +v[0], I = +v[1], J = +v[2];
+    let K = +v[3], L = +v[4], M = +v[5], N = +v[6];
+
+    let sum = 2*H + 3*I + 4*J + 5*K + 6*L + 7*M + N;
+
+    return sum % 10 === 0;
 }
 
 let oldResidentIdCheck = function (value) {

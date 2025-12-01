@@ -117,11 +117,13 @@ public class ImportHouseholdRegistrationSocQueryController extends BaseControlle
                 .orElse(MonthType.一月);
         int rowIndex = service.Import(yyy, month, file);
         ImportLog log = new ImportLog();
-        log.setExpectImport(rowIndex);
+        log.setYyy(yyy);
+        log.setMonth(month);
+        log.setExpectImport(rowIndex-1);
         log.setImpUser(SecurityContext.getUser());
         log.setType(ImportType.戶政資料匯出匯入社);
         log.setStatus(ImportStatus.匯入完成);
-        log.setActualImport(rowIndex);
+        log.setActualImport(rowIndex-1);
         logService.save(log);
         return "redirect:/admin/import-household-registration-soc/index";
     }

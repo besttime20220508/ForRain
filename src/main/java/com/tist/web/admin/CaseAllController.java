@@ -5,8 +5,11 @@ import com.tist.bean.QueryContext;
 import com.tist.constant.UrlPattern;
 import com.tist.domain.Gender;
 import com.tist.domain.Case;
+import com.tist.domain.CaseSubsidyRecord;
 import com.tist.service.CountryCodeService;
 import com.tist.service.CaseService;
+import com.tist.service.CaseSubsidyRecordService;
+
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -19,6 +22,8 @@ import com.tist.domain.enum_package.GuardianTitleType;
 import com.tist.domain.enum_package.MonthType;
 import com.tist.domain.enum_package.OperationAction;
 
+import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import javax.annotation.Resource;
@@ -39,6 +44,9 @@ public class CaseAllController extends BaseController {
 
     @Resource
     private CaseService service;
+
+    @Resource
+    private CaseSubsidyRecordService caseSubsidyRecordService;
 
     @Resource
     protected CountryCodeService codeService;
@@ -112,6 +120,9 @@ public class CaseAllController extends BaseController {
     @GetMapping("view/{id}")
     public String edit(@PathVariable("id") String id, Model model) {
         Case main = this.service.findOne(id);
+        Map<String, Object> maps = new HashMap<>();
+        List<CaseSubsidyRecord> list = caseSubsidyRecordService.findAll(maps);
+        model.addAttribute("list", list);
         model.addAttribute("main", main);
         return VIEW_VIEW;
     }

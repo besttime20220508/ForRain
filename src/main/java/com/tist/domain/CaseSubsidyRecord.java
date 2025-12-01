@@ -46,6 +46,10 @@ public class CaseSubsidyRecord extends AbstractEntity {
     /** 鎖帳日期 */
     @Column(name = "locked_date_")
     private LocalDate lockedDate;
+    
+    /** 撥款日期 */
+    @Column(name = "appropriation_date_")
+    private LocalDate appropriationDate;
 
     /** 補助狀態 */
     @Column(name = "subsidy_status_")
@@ -164,6 +168,18 @@ public class CaseSubsidyRecord extends AbstractEntity {
         }
 
         return null;
+    }
+    
+
+    @Transient
+    public String getUnit() {
+        if (status == CaseStatusType.第一階段) {
+            return "社會局";
+        } else if (status == CaseStatusType.第二階段) {
+            return "教育局";
+        }
+
+        return "";
     }
 
     /** 性別 */

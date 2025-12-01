@@ -106,14 +106,13 @@ public class ImportHouseholdRegistrationEduController extends BaseController {
         if (request.getMethod().equalsIgnoreCase("GET")) {
             queryContext = new QueryContext();
             queryContext.getSorts().put("createTime", "desc");
+            LocalDate last = LocalDate.now().minusMonths(1);
+            queryContext.getConditions().put("yyy", (last.getYear() - 1911) + "");
+            queryContext.getConditions().put("month", MonthType.getMonthTypeByInt(last.getMonthValue() - 1).name());
         }
         queryContext.getConditions().put("type", ImportType.戶政資料匯出匯入教.name());
-        queryContext.getConditions().remove("yyy");
-        queryContext.getConditions().remove("month");
         Page<ImportLog> page = logService.queryAll(queryContext);
-        LocalDate last = LocalDate.now().minusMonths(1);
-        queryContext.getConditions().put("yyy", (last.getYear() - 1911) + "");
-        queryContext.getConditions().put("month", MonthType.getMonthTypeByInt(last.getMonthValue() - 1).name());
+        model.addAttribute("queryContext", queryContext);
         model.addAttribute("page", page);
         model.addAttribute("file", new FileAttach());
         return VIEW_INDEX;
@@ -159,11 +158,13 @@ public class ImportHouseholdRegistrationEduController extends BaseController {
                 .orElse(MonthType.一月);
         int rowIndex = service.Import(yyy, month, file);
         ImportLog log = new ImportLog();
-        log.setExpectImport(rowIndex);
+        log.setYyy(yyy);
+        log.setMonth(month);
+        log.setExpectImport(rowIndex-1);
         log.setImpUser(SecurityContext.getUser());
         log.setType(ImportType.戶政資料匯出匯入教);
         log.setStatus(ImportStatus.匯入完成);
-        log.setActualImport(rowIndex);
+        log.setActualImport(rowIndex-1);
         logService.save(log);
         return "redirect:/admin/import-household-registration-edu/index";
     }

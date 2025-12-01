@@ -1,7 +1,4 @@
-$(document).ready(function () {
-  $("#header").load("layout/header.html");
-  $("#footer").load("layout/footer.html");
-});
+
 $(document).ready(function () {
   //檢查視窗是否在最上方，如果不是則顯示按鈕
   $(window).scroll(function () {

@@ -33,7 +33,7 @@ spring:
 tist:
   admin:
     debug: true
-    active-kaptcha: false
+    active-kaptcha: true
     mail-from: online@tist.com.tw
     upload: D:\upload
     system-url: http://localhost:8090

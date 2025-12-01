@@ -84,8 +84,11 @@ public class AdminController {
         model.addAttribute("month", month);
         model.addAttribute("importComparisonList", importComparisonList);
 
+        LocalDate today = LocalDate.now();
         conditions = new HashMap<>();
         conditions.put("type", AnnouncementType.後台公告);
+        conditions.put("after-date", today);
+        conditions.put("before-effectiveEndDate", today);
         List<Announcement> announcementList = announcementService.findAll(conditions);
         model.addAttribute("announcementList", announcementList);
         
@@ -138,10 +141,6 @@ public class AdminController {
                 .filter(x -> x.getSubType() == CaseSubType.一般案件 && x.getType() != CaseType.中央案件)
                 .distinct()
                 .count();
-        Long reviewCount1 = _newCaseList.stream()
-                .filter(x -> x.getSubType() != CaseSubType.一般案件 && x.getType() != CaseType.中央案件)
-                .distinct()
-                .count();
                 
         conditions = new HashMap<>();
         conditions.put("status", NewCaseStatusType.完成初審);
@@ -152,9 +151,15 @@ public class AdminController {
                 .count();
 
         model.addAttribute("reviewCount", reviewCount);
-        model.addAttribute("reviewCount1", reviewCount1);
         model.addAttribute("reviewFinalCount", reviewFinalCount);
         
+        User user = SecurityContext.getUser();
+        Role role = null;
+        if (!user.getRoles().isEmpty()) {
+            role = user.getRoles().iterator().next();
+            model.addAttribute("role", role.getNo());
+        }
+
         return VIEW_INDEX;
     }
 

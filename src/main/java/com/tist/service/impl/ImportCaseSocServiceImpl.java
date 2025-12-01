@@ -150,7 +150,7 @@ public class ImportCaseSocServiceImpl extends AbstractEntityServiceImpl<ImportCa
             Map<String, Object> conditions = new HashMap<>();
             conditions.put("yyy", yyy);
             conditions.put("month", month);
-            conditions.put("type", ImportUnitType.教育處);
+            conditions.put("type", ImportUnitType.社會處);
             List<ImportComparison> importComparisonList = importComparisonService.findAll(conditions);
             for (ImportComparison importComparison : importComparisonList) {
                 importComparison.setStep1("V");

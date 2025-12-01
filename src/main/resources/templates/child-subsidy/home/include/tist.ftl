@@ -130,9 +130,7 @@
     <#if options?size == 0 && spring.status.value?? >
         <#local options={spring.status.value:""} />
     </#if>
-    <div class="selectBtn">
-        <@spring.formSingleSelect path=path options=options attributes=attributes+' class="form-control ${class}" style="width:auto"'/>
-    </div>
+    <@spring.formSingleSelect path=path options=options attributes=attributes+' class="form-select ${class}"'/>
     <@spring.showErrors separator="<br/>" classOrStyle="text-danger"/>
 </#macro>
 
@@ -301,13 +299,13 @@
     <@spring.bind path/>
     <div class="btn-group" data-toggle="buttons">
         <#list options?keys as value>
-            <label for="${spring.status.expression}_${seqId}" value="${value}"
-                   class="btn btn-primary <#if (spring.status.value)?? && spring.status.value == value>active</#if>">
-                <input type="radio" name="${spring.status.expression}" id="${spring.status.expression}_${seqId}"
-                       value="${value}"
-                       <#if (spring.status.value)?? && spring.status.value == value>checked="checked"</#if> ${attributes} />
-                <#if iconClass = "">${options[value]}<#else><i class="${iconClass}"> ${options[value]}</i></#if>
-            </label>
+            <#assign seqId++ />
+            <input type="radio" class="btn-check"
+                name="${spring.status.expression}"
+                value="${value}"
+                <#if (spring.status.value)?? && spring.status.value == value>checked="checked"</#if>
+                id="${spring.status.expression}_${seqId}">
+            <label class="btn btn-outline-primary" for="${spring.status.expression}_${seqId}">${options[value]}</label>
         </#list>
     </div>
 </#macro>
@@ -365,36 +363,23 @@
  * 前台people 單檔上傳
  * 若放在home不用登入也能下載可能有資安疑慮，使用需謹慎。
 -->
-<#macro singleFile path attributes="">
-    <div class="fileupload fileupload-new" data-provides="fileupload">
-        <@spring.bind path/>
-        <#if (spring.status.value)??>
-            <#assign attachId=spring.status.value />
-            <@spring.bind path+".name"/>
-            <#assign attachName=spring.status.value />
-            <a href="<@spring.url "/people/attach/${attachId}" />" class="btn btn-raised btn-success" target="_new">
-                <#if attributes?contains("image/") >
-                    <img class="img-responsive" width="150" src="<@spring.url "/people/attach/${attachId}" />"/>
-                <#else>
-                    ${attachName}
-                </#if>
-                <button type="button" class="close delete-file" style="float: none;">×</button>
-            </a>
-            <@spring.formHiddenInput path=path+".id" />
-            <@spring.formHiddenInput path=path+".deleted" />
-        <#else>
-            <@spring.bind path+".name"/>
-            <#assign attachName=(spring.status.value)! />
-            <span class="bg-info">${attachName!}</span>
-        </#if>
-        <span class="btn btn-raised btn-file btn-default">
-    <span class="fileupload-new"><@spring.message "admin.file-upload.new" /></span>
-    <span class="fileupload-exists"><@spring.message "admin.file-upload.exists" /></span>
+<#macro singleFile path attributes="" title="">
+    <@spring.bind path/>
+    <#if title != "">
+        <label class="input-group-text">${title}</label>
+    </#if>
     <@spring.formInput path=path+".file" fieldType="file" attributes=attributes/>
-    </span>
-        <span class="fileupload-preview"></span>
-        <a href="#" class="close fileupload-exists" data-dismiss="fileupload" style="float: none">×</a>
-    </div>
+
+    <#if (spring.status.value)??>
+        <#assign attachId=spring.status.value />
+        <@spring.bind path+".name"/>
+        <#assign attachName=spring.status.value />
+        <@spring.formHiddenInput path=path+".id" />
+        <@spring.formHiddenInput path=path+".deleted" />
+    <#else>
+        <@spring.bind path+".name"/>
+        <#assign attachName=(spring.status.value)! />
+    </#if>
 </#macro>
 
 <#macro singleFile1 path attributes="" read='' >
@@ -611,16 +596,11 @@
  * 日期輸入框
 -->
 <#macro dateText path attributes="">
-    <div class="input-group date date-picker pull-left">
-        <@spring.bind path/>
-        <#local flashDate=(spring.status.actualValue)! />
-        <input type="text" name="${spring.status.expression}" id="${spring.status.expression}"
-               value="${flashDate}" ${attributes} class="form-control"/>
-        <label for="${spring.status.expression}" class="input-group-addon">
-            <i class="glyphicon glyphicon-calendar"></i>
-        </label>
-        <@spring.showErrors separator="<br/>" classOrStyle="text-danger"/>
-    </div>
+    <@spring.bind path/>
+    <#local flashDate=(spring.status.actualValue)! />
+    <input type="text" name="${spring.status.expression}" value="${flashDate}" ${attributes}
+           class="form-control datepickerTW" placeholder="YYY/MM/DD" aria-label="民國年3碼/月2碼/日2碼"/>
+    <@spring.showErrors separator="<br/>" classOrStyle="text-danger"/>
 </#macro>
 
 <#--
@@ -816,56 +796,69 @@
  *
  * 地址欄位
 -->
-<#macro frontAddress cityPath townPath="" villagePath="" linPath="" addressPath="" attributes="">
-    <div class="col-lg-10 form-inline">
-        <@getCreElementId path=cityPath />
-        <label class="sr-only" for="${elementId}">縣市</label>
-        <@singleSelect path=cityPath options=[] class="tist-city-combo form-control mb-1 mr-sm-2" attributes=attributes />
-        <#if attributes?contains("disabled")>
-            <@spring.formHiddenInput path=cityPath />
-        </#if>
-        <@spring.showErrors separator="<br/>" classOrStyle="text-danger"/>
-        <#if townPath != "">
-            <@getCreElementId path=townPath />
-            <label class="sr-only" for="${elementId}">鄉鎮</label>
-            <@singleSelect path=townPath options=[] class="tist-town-combo form-control mb-1 mr-sm-2" attributes=attributes />
+<#macro frontAddress cityPath onlyHsinchuCity=false townPath="" villagePath="" linPath="" addressPath="" attributes="">
+    <#assign tempClass = ""/>
+    <#if onlyHsinchuCity>
+        <#assign tempClass = "-hsinchu-address"/>
+    <#else>
+    
+    </#if>
+    <div class="row g-1">
+        <div class="col-12 col-sm col-lg-2">
+            <@getCreElementId path=cityPath />
+            <label class="visually-hidden" for="${elementId}">縣市</label>
+            <@singleSelect path=cityPath options=[] class="tist-city-combo${tempClass} form-select" attributes=attributes />
             <@spring.showErrors separator="<br/>" classOrStyle="text-danger"/>
             <#if attributes?contains("disabled")>
-                <@spring.formHiddenInput path=townPath />
+                <@spring.formHiddenInput path=cityPath />
             </#if>
+        </div>
+        <#if townPath != "">
+            <div class="col-12 col-sm col-lg-2">
+                <@getCreElementId path=townPath />
+                <label class="visually-hidden" for="${elementId}">鄉鎮</label>
+                <@singleSelect path=townPath options=[] class="tist-town-combo${tempClass} form-select" attributes=attributes />
+                <@spring.showErrors separator="<br/>" classOrStyle="text-danger"/>
+                <#if attributes?contains("disabled")>
+                    <@spring.formHiddenInput path=townPath />
+                </#if>
+            </div>
         </#if>
         <#if villagePath != "">
-            <@getCreElementId path=villagePath />
-            <label class="sr-only" for="${elementId}">村里</label>
-            <@singleSelect path=villagePath options=[] class="tist-village-combo form-control mb-1 mr-sm-2" attributes=attributes />
-            <@spring.showErrors separator="<br/>" classOrStyle="text-danger"/>
-            <#if attributes?contains("disabled")>
-                <@spring.formHiddenInput path=villagePath />
-            </#if>
+            <div class="col-12 col-sm col-lg-2">
+                <@getCreElementId path=villagePath />
+                <label class="visually-hidden" for="${elementId}">村里</label>
+                <@singleSelect path=villagePath options=[] class="tist-village-combo${tempClass} form-select" attributes=attributes />
+                <@spring.showErrors separator="<br/>" classOrStyle="text-danger"/>
+                <#if attributes?contains("disabled")>
+                    <@spring.formHiddenInput path=villagePath />
+                </#if>
+            </div>
         </#if>
         <#if linPath != "">
-            <div class="input-group col-md-2">
-                <@spring.formInput path=linPath attributes=attributes+' class="form-control tist-lin" placeholder="請輸入..." size="6"' />
+            <div class="col-12 col-sm-2 col-lg-2">
+                <label class="visually-hidden" for="${elementId}">鄰</label>
+                <div class="input-group">
+                    <@spring.formInput path=linPath attributes=attributes+' class="form-control" placeholder="請輸入..." size="6"' />
+                    <span class="input-group-text">鄰</span>
+                </div>
+                <@spring.showErrors separator="<br/>" classOrStyle="text-danger"/>
                 <#if attributes?contains("disabled")>
                     <@spring.formHiddenInput path=linPath />
                 </#if>
+            </div>
+        </#if>
+        <#if addressPath!= "">
+            <div class="col-12 col-lg-4">
+                <label class="visually-hidden" for="${elementId}">後面住址</label>
+                <@spring.formInput path=addressPath attributes=attributes+' class="form-control" placeholder="請輸入後面住址"' />
                 <@spring.showErrors separator="<br/>" classOrStyle="text-danger"/>
-                <div class="input-group-append">
-                    <span class="input-group-text">鄰</span>
-                </div>
+                <#if attributes?contains("disabled")>
+                    <@spring.formHiddenInput path=addressPath />
+                </#if>
             </div>
         </#if>
     </div>
-    <#if addressPath!= "">
-        <div class="col-lg-10 offset-lg-2">
-            <label class="sr-only" for="addHR">後面住址</label>
-            <@spring.formInput path=addressPath attributes=attributes+' class="form-control tist-addr" placeholder="請輸入後面住址"' />
-            <@spring.showErrors separator="<br/>" classOrStyle="text-danger"/>
-            <#if attributes?contains("disabled")>
-                <@spring.formHiddenInput path=addressPath />
-            </#if>
-        </div>
-    </#if>
 </#macro>
 
 <#--

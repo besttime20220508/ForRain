@@ -9,4 +9,5 @@ import com.tist.repository.CaseSubsidyRepository;
  */
 public interface CaseSubsidyService extends AbstractEntityService<CaseSubsidy, CaseSubsidyRepository> {
     public CaseSubsidy copyFromCase(Case source);
+    public void createReissuedCase();
 }
