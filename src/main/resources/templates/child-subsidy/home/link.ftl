@@ -31,7 +31,7 @@
           <#-- 使用 Freemarker 迴圈生成連結 -->
             <#list list as item>
               <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
-                <a href="<@spring.url "/admin/attach/${item.file.id}" />" download target="_blank" title="[另開新視窗下載檔案]">
+                <a href="<@spring.url "/home/attach/${item.file.id}" />" download target="_blank" title="[另開新視窗下載檔案]">
                   <i class="fa-solid fa-download fa-fw ms-1 text-success"></i>${item.description}
                 </a>
               </div>

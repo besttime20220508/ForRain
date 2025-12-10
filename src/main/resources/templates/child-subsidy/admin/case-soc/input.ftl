@@ -5,6 +5,19 @@
     <#include "*/include/meta.ftl" />
 
     <script>
+        
+        var convertDate = function (twDate) {
+            var yyy = twDate.split('/')[0];
+            var year = parseInt(yyy) + 1911;
+            return year + twDate.split('/')[1] + twDate.split('/')[2];
+        };
+
+        var newModal = function () {
+            $(":input[name=cancelDate]").val("");
+            $(":input[name=cancelRemark]").val("");
+            $("#cancelModal").modal("show");
+        };
+        
         document.addEventListener('DOMContentLoaded', () => {
             const addressMappings = [
                 {
@@ -87,6 +100,40 @@
                 });
             });
         });
+
+        $(function () {
+            <#if (main.isCancel?? && main.isCancel)>
+                var API_URL = com.tist.BASE_URL + "/admin/case-soc/reapply";
+            <#else>
+                var API_URL = com.tist.BASE_URL + "/admin/case-soc/cancel";
+            </#if>
+            $("#cancelBtn").click(function () {
+                if (!$('#cancelForm').valid()) {
+                    return false;
+                }
+                var id = $(":hidden[name=id]").val();
+                var cancelDate = convertDate($(":input[name=cancelDate]").val());
+                var cancelRemark = $(":input[name=cancelRemark]").val();
+
+                $.post(API_URL, {
+                    "id": id,
+                    "cancelDate": cancelDate,
+                    "cancelRemark": cancelRemark
+                }, function (result) {
+                    $("#endModal").modal("hide");
+                    $(":input[name=cancelDate]").val("");
+                    $(":input[name=cancelRemark]").val("");
+                    if (result) {
+                        com.tist.util.ModalDialog.confirm("訊息", "儲存成功", function () {
+                            window.location.href = "/admin/case-soc/update/" + id;
+                        });
+                    } else {
+                        com.tist.util.ModalDialog.confirm("訊息", "儲存成功", null);
+                    }
+                }, "json");
+            });
+        });
+
     </script>
 </head>
 <body class="wrapper" id="wrapper">
@@ -219,7 +266,7 @@
                                         <div class="row g-2">
                                             <label for="idNumber" class="col-sm-4 col-form-label required">身分證字號</label>
                                             <div class="col-sm-8">
-                                                <@tist.text path="main.idNumber" attributes='required' addClass='valid-tw-id' />
+                                                <@tist.text path="main.idNumber" attributes='required' class='valid-tw-id' />
                                             </div>
                                         </div>
                                     </div>
@@ -290,11 +337,6 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-12">
-                                        <div class="row g-2">
-                                            <#include "*/include/create-and-modify-info.ftl">
-                                        </div>
-                                    </div>
                                 </div>
                             </div>
                             <div class="tab-pane fade" id="nav-02" role="tabpanel" aria-label="" tabindex="0">
@@ -313,7 +355,7 @@
                                         <div class="row g-2">
                                             <label for="idNumber1" class="col-sm-4 col-form-label required">身分證字號</label>
                                             <div class="col-sm-8">
-                                                <@tist.text path="main.idNumber1" attributes='required' addClass='valid-tw-id' />
+                                                <@tist.text path="main.idNumber1" attributes='required' class='valid-tw-id' />
                                             </div>
                                         </div>
                                     </div>
@@ -407,11 +449,6 @@
                                                         addressPath="main.contactAddress1" />
                                                 </div>
                                             </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-12">
-                                        <div class="row g-2">
-                                            <#include "*/include/create-and-modify-info.ftl">
                                         </div>
                                     </div>
                                 </div>
@@ -526,11 +563,6 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-12">
-                                        <div class="row g-2">
-                                            <#include "*/include/create-and-modify-info.ftl">
-                                        </div>
-                                    </div>
                                 </div>
                             </div>
                             <div class="tab-pane fade" id="nav-03" role="tabpanel" aria-label="" tabindex="0">
@@ -557,7 +589,7 @@
                                         <div class="row g-2">
                                             <label for="postOfficeNumber" class="col-sm-4 col-form-label required">郵局局號</label>
                                             <div class="col-sm-8">
-                                                <@tist.text path="main.postOfficeNumber" attributes='required' addClass='valid-post-office-number' />
+                                                <@tist.text path="main.postOfficeNumber" attributes='required' class='valid-post-office-number' />
                                             </div>
                                         </div>
                                     </div>
@@ -565,7 +597,7 @@
                                         <div class="row g-2">
                                             <label for="postOfficeAccount" class="col-sm-4 col-form-label required">郵局帳號</label>
                                             <div class="col-sm-8">
-                                                <@tist.text path="main.postOfficeAccount" attributes='required' addClass='valid-post-office-account' />
+                                                <@tist.text path="main.postOfficeAccount" attributes='required' class='valid-post-office-account' />
                                             </div>
                                         </div>
                                     </div>
@@ -628,117 +660,126 @@
                                     補助資料</h3>
                                 <div class="row g-2">
                                     <div class="col-12">
-                                        <table class="table table-rwd table-bordered table-striped">
-                                            <thead>
-                                            <tr>
-                                                <th class="text-center">
-                                                    補助年月
-                                                </th>
-                                                <th class="text-center">
-                                                    發放年月
-                                                </th>
-                                                <th class="text-center">
-                                                    發放單位
-                                                </th>
-                                                <th class="text-center">
-                                                    幼童姓名
-                                                </th>
-                                                <th class="text-center">
-                                                    身分證號
-                                                </th>
-                                                <th class="text-center">
-                                                    戶籍縣市
-                                                </th>
-                                                <th class="text-center">
-                                                    鄉鎮
-                                                </th>
-                                                <th class="text-center">
-                                                    設籍日期
-                                                </th>
-                                                <th class="text-center">
-                                                    監護人一姓名
-                                                </th>
-                                                <th class="text-center">
-                                                    身分證號
-                                                </th>
-                                                <th class="text-center">
-                                                    戶籍縣市
-                                                </th>
-                                                <th class="text-center">
-                                                    鄉鎮
-                                                </th>
-                                                <th class="text-center">
-                                                    監護人二姓名
-                                                </th>
-                                                <th class="text-center">
-                                                    身分證號
-                                                </th>
-                                                <th class="text-center">
-                                                    戶籍縣市
-                                                </th>
-                                                <th class="text-center">
-                                                    鄉鎮
-                                                </th>
-                                                <th class="text-center">
-                                                    領款人姓名
-                                                </th>
-                                                <th class="text-center">
-                                                    身分證號
-                                                </th>
-                                                <th class="text-center">
-                                                    局號
-                                                </th>
-                                                <th class="text-center">
-                                                    帳號
-                                                </th>
-                                                <th class="text-center">
-                                                    金額
-                                                </th>
-                                            </tr>
-                                            </thead>
-                                            <tbody class="text-center">
-                                            <#list list as item>
-                                                <tr>
-                                                    <td>${(item.yyy)!}年${(item.month.code)!}</td>
-                                                    <td>${(item.subsidyYyy)!}年${(item.subsidyMonth.code)!}</td>
-                                                    <td>${item.unit}</td>
-                                                    <td>${item.name}</td>
-                                                    <td>${item.idNumber}</td>
-                                                    <td>${item.registrationCity.name}</td>
-                                                    <td>${item.registrationTown.name}</td>
-                                                    <td>${item.dateOfNaturalization}</td>
-                                                    <td>${item.name1}</td>
-                                                    <td>${item.idNumber1}</td>
-                                                    <td>${item.registrationCity1.name}</td>
-                                                    <td>${item.registrationTown1.name}</td>
-                                                    <td>${item.name2}</td>
-                                                    <td>${item.idNumber2}</td>
-                                                    <td>${item.registrationCity2.name}</td>
-                                                    <td>${item.registrationTown2.name}</td>
-                                                    <td>${item.paymentName}</td>
-                                                    <td>${item.paymentIdNumber}</td>
-                                                    <td>${item.postOfficeNumber}</td>
-                                                    <td>${item.postOfficeAccount}</td>
-                                                    <td>${item.amount}</td>
-                                                </tr>
-                                            </#list>
-                                            </tbody>
-                                        </table>
+                                        <div class="row g-2">
+                                            <div class="table-responsive">
+                                                <table class="table table-rwd table-bordered table-striped">
+                                                    <thead>
+                                                    <tr>
+                                                        <th class="text-center">
+                                                            補助年月
+                                                        </th>
+                                                        <th class="text-center">
+                                                            發放年月
+                                                        </th>
+                                                        <th class="text-center">
+                                                            發放單位
+                                                        </th>
+                                                        <th class="text-center">
+                                                            幼童姓名
+                                                        </th>
+                                                        <th class="text-center">
+                                                            身分證號
+                                                        </th>
+                                                        <th class="text-center">
+                                                            戶籍縣市
+                                                        </th>
+                                                        <th class="text-center">
+                                                            鄉鎮
+                                                        </th>
+                                                        <th class="text-center">
+                                                            設籍日期
+                                                        </th>
+                                                        <th class="text-center">
+                                                            監護人一姓名
+                                                        </th>
+                                                        <th class="text-center">
+                                                            身分證號
+                                                        </th>
+                                                        <th class="text-center">
+                                                            戶籍縣市
+                                                        </th>
+                                                        <th class="text-center">
+                                                            鄉鎮
+                                                        </th>
+                                                        <th class="text-center">
+                                                            監護人二姓名
+                                                        </th>
+                                                        <th class="text-center">
+                                                            身分證號
+                                                        </th>
+                                                        <th class="text-center">
+                                                            戶籍縣市
+                                                        </th>
+                                                        <th class="text-center">
+                                                            鄉鎮
+                                                        </th>
+                                                        <th class="text-center">
+                                                            領款人姓名
+                                                        </th>
+                                                        <th class="text-center">
+                                                            身分證號
+                                                        </th>
+                                                        <th class="text-center">
+                                                            局號
+                                                        </th>
+                                                        <th class="text-center">
+                                                            帳號
+                                                        </th>
+                                                        <th class="text-center">
+                                                            金額
+                                                        </th>
+                                                    </tr>
+                                                    </thead>
+                                                    <tbody class="text-center">
+                                                    <#list list as item>
+                                                        <tr>
+                                                            <td>${(item.yyy)!}年${(item.month.code)!}</td>
+                                                            <td>${(item.subsidyYyy)!}年${(item.subsidyMonth.code)!}</td>
+                                                            <td>${item.unit}</td>
+                                                            <td>${item.name}</td>
+                                                            <td>${item.idNumber}</td>
+                                                            <td>${item.registrationCity.name}</td>
+                                                            <td>${item.registrationTown.name}</td>
+                                                            <td>${item.dateOfNaturalization}</td>
+                                                            <td>${item.name1}</td>
+                                                            <td>${item.idNumber1}</td>
+                                                            <td>${item.registrationCity1.name}</td>
+                                                            <td>${item.registrationTown1.name}</td>
+                                                            <td>${item.name2}</td>
+                                                            <td>${item.idNumber2}</td>
+                                                            <td>${item.registrationCity2.name}</td>
+                                                            <td>${item.registrationTown2.name}</td>
+                                                            <td>${item.paymentName}</td>
+                                                            <td>${item.paymentIdNumber}</td>
+                                                            <td>${item.postOfficeNumber}</td>
+                                                            <td>${item.postOfficeAccount}</td>
+                                                            <td>${item.amount}</td>
+                                                        </tr>
+                                                    </#list>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
+                        <#include "*/include/create-and-modify-info.ftl">
                         <div class="form-button-center mt-3">
                             <@tist.modalSubmitButton formactionUrl=action btnText="儲存"
                             modalTitle="提示訊息" modalMessage="確定儲存嗎?" action="save" btnClass="btn btn-success"/>
-                            <#assign action1="/admin/case-soc/reapply" />
-                            <#assign action2="/admin/case-soc/cancel" />
-                            <#if main.isCancel>
-                                <@tist.modalSubmitButton formactionUrl=action1 btnText="申覆"
-                                modalTitle="提示訊息" modalMessage="確定申覆嗎?" action="rollback" btnClass="btn btn-success"/>
+                            <#if (main.isCancel?? && main.isCancel)>
+                                <button type="button" class="btn btn-theme"
+                                        onclick="newModal()">
+                                    <i class="fa-solid fa-repeat fa-fw me-1"></i>
+                                    申覆
+                                </button>
                             <#else>
-                                <@tist.modalSubmitButton formactionUrl=action2 btnText="註銷"
-                                modalTitle="提示訊息" modalMessage="確定註銷嗎?" action="failed" btnClass="btn btn-success"/>
+                                <button type="button" class="btn btn-danger"
+                                        onclick="newModal()">
+                                    <i class="fa-solid fa-ban fa-fw me-1"></i>
+                                    註銷
+                                </button>
                             </#if>
                             <@tist.returnButton href="/admin/case-soc/index" />
                         </div>
@@ -746,6 +787,68 @@
                 </section>
             </form>
         </main>
+
+        <div class="modal fade" id="cancelModal" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <#if (main.isCancel?? && main.isCancel)>
+                            <div class="h5 modal-title">您確定資料及附件已經填寫完畢了嗎？</div>
+                        <#else>
+                            <div class="h5 modal-title">您確定要註銷案件嗎？</div>
+                        </#if>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                aria-label="關閉確認互動視窗"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="w-100 justify-content-center align-items-center">
+                            <form id="cancelForm" class="form-horizontal tist-validate">
+                                <div class="form-group">
+                                    <label class="col-sm-4 required">
+                                        <#if (main.isCancel?? && main.isCancel)>
+                                            申覆日期
+                                        <#else>
+                                            註銷日期
+                                        </#if>
+                                    </label>
+                                    <div class="col-sm-8">
+                                        <div class="date-range">
+                                            <input type="text" name="cancelDate"
+                                                   value="" required
+                                                   class="form-control datepickerTW" placeholder="yyy/mm/dd" aria-label="民國年3碼/月2碼/日2碼"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-4 required">
+                                        <#if (main.isCancel?? && main.isCancel)>
+                                            申覆原因
+                                        <#else>
+                                            註銷原因
+                                        </#if>                                        
+                                    </label>
+                                    <div class="col-sm-8">
+                                        <div class="date-range">
+                                            <textarea name="cancelRemark" class="form-control" required></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="submit" id="cancelBtn" class="btn btn-raised btn-primary">
+                                <i class="fa-solid fa-check fa-fw me-1"></i>
+                                儲存
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                                <i class="fa-solid fa-xmark fa-fw me-1"></i>
+                                <@spring.message "admin.button.cancel" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
         <#include "*/include/footer.ftl" />
     </div>
 </div>

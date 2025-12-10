@@ -55,35 +55,53 @@ $.validator.addMethod('note', function (value) {
 
 $(function () {
     numericInput();
-    $('.valid-tw-id').rules("add", {
-        twId: true
+    $('.valid-tw-id').each(function () { 
+        $(this).rules("add", { 
+            twId: true 
+        });
     });
-    $('.valid-post-office-number').rules("add", {
-        postOfficeNumber: true
+    $('.valid-post-office-number').each(function () { 
+        $(this).rules("add", { 
+            postOfficeNumber: true
+        });
     });
-    $('.valid-post-office-account').rules("add", {
-        postOfficeAccount: true
+    $('.valid-post-office-account').each(function () { 
+        $(this).rules("add", { 
+            postOfficeAccount: true
+        });
     });
-    $('.valid-old-resident-id').rules("add", {
-        oldResidentId: true
+    $('.valid-old-resident-id').each(function () { 
+        $(this).rules("add", { 
+            oldResidentId: true
+        });
     });
-    $('.valid-new-resident-id').rules("add", {
-        newResidentId: true
+    $('.valid-new-resident-id').each(function () { 
+        $(this).rules("add", { 
+            newResidentId: true
+        });
     });
-    $('.valid-tw-yyy').rules("add", {
-        twYyy: true
+    $('.valid-tw-yyy').each(function () { 
+        $(this).rules("add", { 
+            twYyy: true
+        });
     });
-    $('.valid-email').rules("add", {
-        regex: "^\\w+((-\\w+)|(\\.\\w+))*\\@[A-Za-z0-9]+((\\.|-)[A-Za-z0-9]+)*\\.[A-Za-z]+$",
-        messages: {
-            regex: "請輸入正確格式"
-        }
+    $('.valid-email').each(function () { 
+        $(this).rules("add", { 
+            regex: "^\\w+((-\\w+)|(\\.\\w+))*\\@[A-Za-z0-9]+((\\.|-)[A-Za-z0-9]+)*\\.[A-Za-z]+$",
+            messages: {
+                regex: "請輸入正確格式"
+            }
+        });
     });
-    $('.valid-min-count').rules("add", {
-        minCount: true
+    $('.valid-min-count').each(function () { 
+        $(this).rules("add", { 
+            minCount: true
+        });
     });
-    $('.valid-note').rules("add", {
-        note: true
+    $('.valid-note').each(function () { 
+        $(this).rules("add", { 
+            note: true
+        });
     });
 });
 
@@ -152,7 +170,7 @@ let postOfficeAccountCheck = function (v) {
 
     let sum = 2*H + 3*I + 4*J + 5*K + 6*L + 7*M + N;
 
-    return sum % 10 === 0;
+    return v.length === 7;
 }
 
 let oldResidentIdCheck = function (value) {

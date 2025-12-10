@@ -5,6 +5,7 @@ import com.tist.annotation.PermissionControl;
 import com.tist.bean.MessageBean;
 import com.tist.bean.QueryContext;
 import com.tist.constant.UrlPattern;
+import com.tist.domain.Department;
 import com.tist.domain.FileAttach;
 import com.tist.domain.ImportApplyCaseSoc;
 import com.tist.domain.ImportLog;
@@ -96,6 +97,17 @@ public class ImportApplyCaseSocController extends BaseController {
         model.addAttribute("page", page);
         model.addAttribute("file", new FileAttach());
         return VIEW_INDEX;
+    }
+
+    @GetMapping({"delete"})
+    @ResponseBody
+    public boolean delete(@ModelAttribute("queryContext") QueryContext queryContext) {
+        queryContext.getConditions().put("type", ImportType.申請資料社.name());
+        Page<ImportLog> page = logService.queryAll(queryContext);
+        for (ImportLog importLog : page.getContent()) {
+            logService.delete(importLog.getId());
+        }
+        return true;
     }
 
     /** 查詢列表 */

@@ -50,8 +50,26 @@
                                     <div class="col-md-12">
                                         <div class="row g-2">
                                             <label for="type" class="col-sm-2 col-form-label required">案件類型</label>
-                                            <div class="col-sm-10">
+                                            <div class="col-sm-5">
                                                 <@tist.radioButtons path="main.type" attributes='disabled' options=caseType />
+                                            </div>
+                                            <div class="col-sm-5">
+                                                <div class="form-check form-check-inline">
+                                                    <input type="radio" name="subType"
+                                                        id="subType_1" value="一般案件"
+                                                        <#if (main.subType)?? && main.subType == '一般案件'>checked="checked"</#if> disabled
+                                                        class="form-check-input"/>
+                                                    <label for="subType_1"
+                                                        class="form-check-label">一般案件</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input type="radio" name="subType"
+                                                        id="subType_2" value="專案案件"
+                                                        <#if (main.subType)?? && main.subType == '專案案件'>checked="checked"</#if> disabled
+                                                        class="form-check-input"/>
+                                                    <label for="subType_2"
+                                                        class="form-check-label">專案案件</label>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -104,11 +122,6 @@
                                             <div class="col-sm-10">
                                                 <@tist.textarea path="main.remark" attributes='disabled' />
                                             </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-12">
-                                        <div class="row g-2">
-                                            <#include "*/include/create-and-modify-info.ftl">
                                         </div>
                                     </div>
                                 </div>
@@ -189,11 +202,6 @@
                                                         attributes='disabled' />
                                                 </div>
                                             </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-12">
-                                        <div class="row g-2">
-                                            <#include "*/include/create-and-modify-info.ftl">
                                         </div>
                                     </div>
                                 </div>
@@ -303,11 +311,6 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-12">
-                                        <div class="row g-2">
-                                            <#include "*/include/create-and-modify-info.ftl">
-                                        </div>
-                                    </div>
                                 </div>
                                 <h3 class="fs-5 bg-eyeCatch p-2 mb-3 text-center" style="--bs-bg-opacity: .5;">
                                     監護人2</h3>
@@ -411,11 +414,6 @@
                                                         attributes='disabled' />
                                                 </div>
                                             </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-12">
-                                        <div class="row g-2">
-                                            <#include "*/include/create-and-modify-info.ftl">
                                         </div>
                                     </div>
                                 </div>
@@ -609,6 +607,7 @@
                                 </div>
                             </div>
                         </div>
+                        <#include "*/include/create-and-modify-info.ftl">
                         <div class="form-button-center mt-3">
                             <@tist.modalSubmitButton formactionUrl=action btnText="送審"
                                 modalTitle="提示訊息" modalMessage="確定送審嗎?" action="update" btnClass="btn btn-info"/>

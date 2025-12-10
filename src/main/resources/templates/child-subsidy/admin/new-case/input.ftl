@@ -212,11 +212,6 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-12">
-                                        <div class="row g-2">
-                                            <#include "*/include/create-and-modify-info.ftl">
-                                        </div>
-                                    </div>
                                 </div>
                                 <h3 class="fs-5 bg-eyeCatch p-2 mb-3 text-center" style="--bs-bg-opacity: .5;">
                                     受補助幼童</h3>
@@ -233,7 +228,7 @@
                                         <div class="row g-2">
                                             <label for="idNumber" class="col-sm-4 col-form-label required">身分證字號</label>
                                             <div class="col-sm-8">
-                                                <@tist.text path="main.idNumber" attributes='required' addClass='valid-tw-id' />
+                                                <@tist.text path="main.idNumber" attributes='required' class='valid-tw-id' />
                                             </div>
                                         </div>
                                     </div>
@@ -308,11 +303,6 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-12">
-                                        <div class="row g-2">
-                                            <#include "*/include/create-and-modify-info.ftl">
-                                        </div>
-                                    </div>
                                 </div>
                             </div>
                             <div class="tab-pane fade" id="nav-02" role="tabpanel" aria-label="" tabindex="0">
@@ -331,7 +321,7 @@
                                         <div class="row g-2">
                                             <label for="idNumber1" class="col-sm-4 col-form-label required">身分證字號</label>
                                             <div class="col-sm-8">
-                                                <@tist.text path="main.idNumber1" attributes='required' addClass='valid-tw-id' />
+                                                <@tist.text path="main.idNumber1" attributes='required' class='valid-tw-id' />
                                             </div>
                                         </div>
                                     </div>
@@ -429,11 +419,6 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-12">
-                                        <div class="row g-2">
-                                            <#include "*/include/create-and-modify-info.ftl">
                                         </div>
                                     </div>
                                 </div>
@@ -554,7 +539,6 @@
                                     </div>
                                     <div class="col-md-12">
                                         <div class="row g-2">
-                                            <#include "*/include/create-and-modify-info.ftl">
                                         </div>
                                     </div>
                                 </div>
@@ -583,7 +567,7 @@
                                         <div class="row g-2">
                                             <label for="postOfficeNumber" class="col-sm-4 col-form-label required">郵局局號</label>
                                             <div class="col-sm-8">
-                                                <@tist.text path="main.postOfficeNumber" attributes='required' addClass='valid-post-office-number' />
+                                                <@tist.text path="main.postOfficeNumber" attributes='required' class='valid-post-office-number' />
                                             </div>
                                         </div>
                                     </div>
@@ -591,7 +575,7 @@
                                         <div class="row g-2">
                                             <label for="postOfficeAccount" class="col-sm-4 col-form-label required">郵局帳號</label>
                                             <div class="col-sm-8">
-                                                <@tist.text path="main.postOfficeAccount" attributes='required' addClass='valid-post-office-account' />
+                                                <@tist.text path="main.postOfficeAccount" attributes='required' class='valid-post-office-account' />
                                             </div>
                                         </div>
                                     </div>
@@ -603,7 +587,7 @@
                                         <div class="row g-2">
                                             <label for="guardian1IdCardFront" class="col-sm-4 col-form-label required">監護人1身分證正面</label>
                                             <div class="col-sm-8">
-                                                <@tist.singleFile path="main.guardian1IdCardFront" />
+                                                <@tist.singleFile path="main.guardian1IdCardFront" attributes='required onchange="validateFileInput(this, [\'pdf\', \'jpg\', \'jpeg\', \'bmp\', \'png\'], 8 * 1024 * 1024)"' />
                                             </div>
                                         </div>
                                     </div>
@@ -611,7 +595,7 @@
                                         <div class="row g-2">
                                             <label for="guardian1IdCardBack" class="col-sm-4 col-form-label required">監護人1身分證反面</label>
                                             <div class="col-sm-8">
-                                                <@tist.singleFile path="main.guardian1IdCardBack" />
+                                                <@tist.singleFile path="main.guardian1IdCardBack" attributes='required onchange="validateFileInput(this, [\'pdf\', \'jpg\', \'jpeg\', \'bmp\', \'png\'], 8 * 1024 * 1024)"' />
                                             </div>
                                         </div>
                                     </div>
@@ -619,7 +603,7 @@
                                         <div class="row g-2">
                                             <label for="guardian2IdCardFront" class="col-sm-4 col-form-label required">監護人2身分證正面</label>
                                             <div class="col-sm-8">
-                                                <@tist.singleFile path="main.guardian2IdCardFront" />
+                                                <@tist.singleFile path="main.guardian2IdCardFront" attributes='onchange="validateFileInput(this, [\'pdf\', \'jpg\', \'jpeg\', \'bmp\', \'png\'], 8 * 1024 * 1024)"' />
                                             </div>
                                         </div>
                                     </div>
@@ -627,7 +611,7 @@
                                         <div class="row g-2">
                                             <label for="guardian2IdCardBack" class="col-sm-4 col-form-label required">監護人2身分證反面</label>
                                             <div class="col-sm-8">
-                                                <@tist.singleFile path="main.guardian2IdCardBack" />
+                                                <@tist.singleFile path="main.guardian2IdCardBack" attributes='onchange="validateFileInput(this, [\'pdf\', \'jpg\', \'jpeg\', \'bmp\', \'png\'], 8 * 1024 * 1024)"' />
                                             </div>
                                         </div>
                                     </div>
@@ -635,7 +619,7 @@
                                         <div class="row g-2">
                                             <label for="passbookCover" class="col-sm-4 col-form-label required">郵局存摺封面</label>
                                             <div class="col-sm-8">
-                                                <@tist.singleFile path="main.passbookCover" />
+                                                <@tist.singleFile path="main.passbookCover" attributes='required onchange="validateFileInput(this, [\'pdf\', \'jpg\', \'jpeg\', \'bmp\', \'png\'], 8 * 1024 * 1024)"' />
                                             </div>
                                         </div>
                                     </div>
@@ -643,7 +627,7 @@
                                         <div class="row g-2">
                                             <label for="householdRegister" class="col-sm-4 col-form-label required">詳細記事戶口名簿</label>
                                             <div class="col-sm-8">
-                                                <@tist.singleFile path="main.householdRegister" />
+                                                <@tist.singleFile path="main.householdRegister" attributes='required onchange="validateFileInput(this, [\'pdf\', \'jpg\', \'jpeg\', \'bmp\', \'png\'], 8 * 1024 * 1024)"' />
                                             </div>
                                         </div>
                                     </div>
@@ -749,6 +733,7 @@
                             </div>
                         </div>
                         
+                        <#include "*/include/create-and-modify-info.ftl">
                         <div class="form-button-center mt-3">
                             <#if (main.id)??>
                                 <@tist.modalSubmitButton formactionUrl=action btnText="編輯"

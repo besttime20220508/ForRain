@@ -3,6 +3,7 @@ package com.tist.service.impl;
 import com.tist.config.TistAdminConfig;
 import com.tist.domain.AbstractEntity_;
 import com.tist.domain.Case;
+import com.tist.domain.CountryCode;
 import com.tist.domain.FileAttach;
 import com.tist.domain.ImportCaseSoc;
 import com.tist.domain.ImportComparison;
@@ -17,6 +18,7 @@ import com.tist.service.ImportComparisonService;
 import com.tist.util.DateUtils;
 import com.tist.util.ImportExcelUtils;
 import com.tist.service.CaseService;
+import com.tist.service.CountryCodeService;
 import com.tist.service.FileAttachService;
 
 import lombok.extern.slf4j.Slf4j;
@@ -63,6 +65,9 @@ public class ImportCaseSocServiceImpl extends AbstractEntityServiceImpl<ImportCa
     @Resource
     private ImportComparisonService importComparisonService;
 
+    @Resource
+    private CountryCodeService codeService;
+
     @Override
     public ImportCaseSoc fetchAndUpdateBy(ImportCaseSoc source) {
         if (source == null) {
@@ -92,17 +97,21 @@ public class ImportCaseSocServiceImpl extends AbstractEntityServiceImpl<ImportCa
         try (InputStream inputStream = file.getFile().getInputStream()) {
             Workbook workbook = new XSSFWorkbook(inputStream);
             Sheet sheet = workbook.getSheetAt(0);
+            List<CountryCode> codeList = codeService.findByParentCode("1001800000");
 
             int rowIndex = 0;
             for (Row row : sheet) {
-                if (rowIndex++ < 1) {
+                if (rowIndex++ < 4) {
                     continue;
                 }
                 if (!ImportExcelUtils.checkRow(row)) {
                     continue;
                 }
+                if (row.getLastCellNum() < 5) {
+                    continue;
+                }
                 ImportCaseSoc data = new ImportCaseSoc();
-                int cellIndex = 0;
+                int cellIndex = 1;
                 data.setYyy(yyy);
                 data.setMonth(month);
                 data.setCityVillage(ImportExcelUtils.getCellStringValue(row, cellIndex++));
@@ -140,6 +149,8 @@ public class ImportCaseSocServiceImpl extends AbstractEntityServiceImpl<ImportCa
                     _data.setBirthday(DateUtils.parseRocDate(data.getBirthday()));
                     _data.setPaymentName(data.getAccountName());
                     _data.setPaymentIdNumber(data.getAccountIdNumber());
+                    _data.setRegistrationCity(codeService.findByCode("1001800000"));
+                    _data.setRegistrationTown(codeList.stream().filter(x -> data.getCityVillage().contains(x.getName())).findFirst().orElse(null));
                     _data.setPostOfficeNumber(data.getPostOfficeNumber());
                     _data.setPostOfficeAccount(data.getPostOfficeAccount());
                     caseService.save(_data);

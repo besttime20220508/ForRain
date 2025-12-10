@@ -85,7 +85,11 @@ public class ImportGuardianEduQueryController extends BaseController {
         if (request.getMethod().equalsIgnoreCase("GET")) {
             queryContext = new QueryContext();
             queryContext.getSorts().put("createTime", "desc");
+            LocalDate last = LocalDate.now().minusMonths(1);
+            queryContext.getConditions().put("yyy", (last.getYear() - 1911) + "");
+            queryContext.getConditions().put("month", MonthType.getMonthTypeByInt(last.getMonthValue() - 1).name());
         }
+        model.addAttribute("queryContext", queryContext);
         Page<ImportGuardianEdu> page = service.queryAll(queryContext);
         model.addAttribute("page", page);
         return VIEW_INDEX;

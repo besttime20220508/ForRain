@@ -39,25 +39,6 @@
                                 基本資料
                             </a>
                         </li>
-                        <li><a class="dropdown-item" href="#"><i class="fa-solid fa-book fa-fw me-1"></i>操作手冊</a>
-                        </li>
-                        <li><a class="dropdown-item" href="#"><i
-                                class="fa-solid fa-circle-question fa-fw me-1"></i>常見問題</a>
-                        </li>
-                        <li><a class="dropdown-item" href="#"><i class="fa-solid fa-scroll fa-fw me-1"></i>公告欄</a>
-                        </li>
-                        <li><a class="dropdown-item" href="#"><i
-                                class="fa-solid fa-screwdriver-wrench fa-fw me-1"></i>線上報修</a>
-                        </li>
-                        <li><a class="dropdown-item" href="#"><i
-                                class="fa-solid fa-envelope fa-fw me-1"></i>Email報修</a>
-                        </li>
-                        <li><a class="dropdown-item" href="#"><i
-                                class="fa-solid fa-lock-keyhole fa-fw me-1"></i>密碼變更</a>
-                        </li>
-                        <li>
-                            <hr class="dropdown-divider">
-                        </li>
                         <li>
                             <a class="dropdown-item" href="#" data-bs-toggle="modal"
                                data-bs-target="#LogoutModal">

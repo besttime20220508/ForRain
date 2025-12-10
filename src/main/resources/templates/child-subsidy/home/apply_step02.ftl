@@ -141,6 +141,7 @@
                             <div class="col-sm-6">
                                 <label for="agent1-nationality" class="form-label required">身分證號</label>
                                 <@tist.text path="newCase.idNumber1" attributes='required' addClass='valid-tw-id' />
+                                <label class="form-label text-danger">${(message)!}</label>
                             </div>
                             <!-- 性別 -->
                             <div class="col-md-6">
@@ -178,6 +179,7 @@
                                     </div>
                                 </div>
                                 <@tist.frontAddress
+                                    onlyHsinchuCity=true
                                     cityPath="newCase.contactCity1.id"
                                     townPath="newCase.contactTown1.id"
                                     villagePath="newCase.contactVillage1.id"
@@ -187,8 +189,8 @@
                             </div>
                             <!-- 稱謂 -->
                             <div class="col-sm-6">
-                                <label for="agent1-relation" class="form-label">稱謂</label>
-                                <@tist.singleSelect path="newCase.title1" attributes='disabled' options={"":"請選擇"}+guardianTitleType />
+                                <label for="agent1-relation" class="form-label required">稱謂</label>
+                                <@tist.singleSelect path="newCase.title1" attributes='required' options={"":"請選擇"}+guardianTitleType />
                             </div>
                             <!-- 聯絡電話 -->
                             <div class="col-sm-6">

@@ -44,7 +44,7 @@
                   </td>
                   <td data-label="功能｜">
                     <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal"
-                      data-bs-target="#viewModal${(item.id)!""}" aria-label="開啟活動資訊互動視窗"><i
+                      data-bs-target="#viewModal${(activity.id)!""}" aria-label="開啟活動資訊互動視窗"><i
                         class="fa-solid fa-eye me-1"></i>檢視</button>
                   </td>
                 </tr>
@@ -109,7 +109,7 @@
               <tr>
                 <th class="bg-paleTheme bg-opacity-25 text-center" scope="row">內容</th>
                 <td>
-                  ${(item.content)!""}
+                  ${(item.contentHtml?no_esc)!""}
                 </td>
               </tr>
               <tr>

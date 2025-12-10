@@ -90,9 +90,8 @@
                 </ol>
                 <h2 class="text-center text-darkTheme">查詢結果</h2>
             </header>
-            <form>
-                <#assign action="/home/revise_step03" />
-                <form id="form1" action="<@spring.url action />" method="post" class="tist-validate" enctype="multipart/form-data">
+            <#assign action="/home/revise_step03" />
+            <form id="form1" action="<@spring.url action />" method="post" class="tist-validate" enctype="multipart/form-data">
                 <input type="hidden" name="${(_csrf.parameterName)!}" value="${(_csrf.token)!}"/>
                 <@spring.formHiddenInput path="main.id" />
                 <article class="row">
@@ -118,7 +117,7 @@
                             <!-- 性別 -->
                             <div class="col-md-6">
                                 <label class="form-label required">性別</label>
-                                <@tist.switchBox path="newCase.gender1" options=gender attributes='disabled' />
+                                <@tist.switchBox path="main.gender1" options=gender attributes='disabled' />
                             </div>
                             <!-- 生日 -->
                             <div class="col-sm-6">
@@ -151,6 +150,7 @@
                                     </div>
                                 </div>
                                 <@tist.frontAddress
+                                    onlyHsinchuCity=true
                                     cityPath="main.contactCity1.id"
                                     townPath="main.contactTown1.id"
                                     villagePath="main.contactVillage1.id"

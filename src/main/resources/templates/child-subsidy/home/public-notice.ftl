@@ -109,7 +109,7 @@
               <tr>
                 <th class="bg-paleYellow bg-opacity-25 text-center" scope="row">內容</th>
                 <td>
-                  ${(item.content)!""}
+                  ${(item.contentHtml?no_esc)!""}
                 </td>
               </tr>
               <tr>

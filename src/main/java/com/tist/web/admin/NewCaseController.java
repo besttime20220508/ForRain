@@ -16,7 +16,10 @@ import com.tist.util.ControllerUtils;
 
 import net.sf.jasperreports.engine.json.expression.member.ObjectKeyExpression;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -36,6 +39,8 @@ import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
+import java.util.stream.Collectors;
 
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
@@ -126,7 +131,25 @@ public class NewCaseController extends BaseController {
             queryContext.getSorts().put("createTime", "desc");
         }
         queryContext.getConditions().put("user.id", user.getId());
-        Page<NewCase> page = service.queryAll(queryContext);
+        String keyword = queryContext.getConditions().containsKey("like-name") ? queryContext.getConditions().get("like-name") : "";
+        queryContext.getConditions().remove("like-name");
+        Map<String, Object> conditions = service.getBaseRepository().convertConditions(queryContext.getConditions());
+        conditions.putAll(queryContext.getRawConditions());
+        List<NewCase> list = service.findAll(conditions);
+        list = list.stream()
+            .filter(x -> 
+                Optional.ofNullable(x.getName()).orElse("").contains(keyword) ||
+                Optional.ofNullable(x.getName1()).orElse("").contains(keyword) ||
+                Optional.ofNullable(x.getName2()).orElse("").contains(keyword) ||
+                Optional.ofNullable(x.getIdNumber()).orElse("").contains(keyword) ||
+                Optional.ofNullable(x.getIdNumber1()).orElse("").contains(keyword) ||
+                Optional.ofNullable(x.getIdNumber2()).orElse("").contains(keyword)).collect(Collectors.toList());
+        int pageSize = queryContext.asPageable().getPageSize();
+        int start = (int) queryContext.asPageable().getOffset();
+        int end = Math.min(start + pageSize, list.size());
+        List<NewCase> subList = start > list.size() ? List.of() : list.subList(start, end);
+        Page<NewCase> page = new PageImpl<>(subList, queryContext.asPageable(), list.size());
+        queryContext.getConditions().put("like-name", keyword);
         model.addAttribute("page", page);
         return VIEW_INDEX;
     }
@@ -137,8 +160,9 @@ public class NewCaseController extends BaseController {
         NewCase main = new NewCase();
         main.setApplyDate(LocalDate.now());
         main.setStatus(NewCaseStatusType.申請);
-        main.setYyy(LocalDate.now().getYear() - 1911);
-        main.setMonth(MonthType.getMonthTypeByInt(LocalDate.now().getMonthValue() - 1));
+        LocalDate last = LocalDate.now().minusMonths(1);
+        main.setYyy(last.getYear() - 1911);
+        main.setMonth(MonthType.getMonthTypeByInt(last.getMonthValue() - 1));
         model.addAttribute("main", main);
         return VIEW_INPUT;
     }
@@ -146,6 +170,13 @@ public class NewCaseController extends BaseController {
     /** 新增儲存 */
     @PostMapping("add")
     public String save(@Validated({ Insert.class }) @ModelAttribute("main") NewCase main, BindingResult result) {
+        LocalDate last = LocalDate.now().minusMonths(1);
+        if (main.getSubType() == CaseSubType.一般案件 && main.getYyy() != (last.getYear() - 1911) && main.getMonth() != MonthType.getMonthTypeByInt(last.getMonthValue() - 1)) {
+            result.rejectValue("yyy", "", "一般案件的方法年月只能是上個月");
+        }
+        if (main.getIdNumber().equals(main.getIdNumber1()) || main.getIdNumber().equals(main.getIdNumber2())) {
+            result.rejectValue("idNumber", "", "幼兒身分證不得與監護人身分證重複");
+        }
         User user = SecurityContext.getUser();
         List<NewCase> list = service.findAll();
         boolean exists = list.stream()
@@ -204,5 +235,26 @@ public class NewCaseController extends BaseController {
         this.service.update(main);
         addOperationLog(OperationMenu.新案管理, OperationAction.編輯, "");
         return "redirect:/admin/new-case/index";
+    }
+
+    @Autowired
+    private JdbcTemplate jdbcTemplate;
+
+    @GetMapping("daleteAll")
+    public String daleteAll() {
+        jdbcTemplate.execute("DELETE FROM public.tist_case_subsidy_record");
+        jdbcTemplate.execute("DELETE FROM public.tist_case_subsidy");
+        jdbcTemplate.execute("DELETE FROM public.tist_case");
+        jdbcTemplate.execute("DELETE FROM public.tist_new_case");
+        jdbcTemplate.execute("DELETE FROM public.tist_import_case_edu");
+        jdbcTemplate.execute("DELETE FROM public.tist_import_case_soc");
+        jdbcTemplate.execute("DELETE FROM public.tist_import_apply_case_soc");
+        jdbcTemplate.execute("DELETE FROM public.tist_import_supplement_case_soc");
+        jdbcTemplate.execute("DELETE FROM public.tist_import_guardian_edu");
+        jdbcTemplate.execute("DELETE FROM public.tist_import_household_registration_edu");
+        jdbcTemplate.execute("DELETE FROM public.tist_import_household_registration_soc");
+        jdbcTemplate.execute("DELETE FROM public.tist_import_log");
+        jdbcTemplate.execute("DELETE FROM public.tist_import_comparison");
+        return "redirect:/admin/index";
     }
 }

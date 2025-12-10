@@ -303,7 +303,7 @@
             <input type="radio" class="btn-check"
                 name="${spring.status.expression}"
                 value="${value}"
-                <#if (spring.status.value)?? && spring.status.value == value>checked="checked"</#if>
+                <#if (spring.status.value)?? && spring.status.value == value>checked="checked"</#if> ${attributes}
                 id="${spring.status.expression}_${seqId}">
             <label class="btn btn-outline-primary" for="${spring.status.expression}_${seqId}">${options[value]}</label>
         </#list>

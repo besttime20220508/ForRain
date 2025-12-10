@@ -1,5 +1,6 @@
 package com.tist.repository;
 
+import com.tist.domain.FileUpload;
 import com.tist.domain.NewCase;
 
 import org.springframework.data.domain.Page;

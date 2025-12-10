@@ -211,6 +211,18 @@
                                     </ul>
                                 </a>
                             </div>
+                            <#if role == "admin" >
+                                <div class="col-12 col-sm-4">
+                                    <a class="btn btn-outline-primary btn-lg shadow"
+                                        style="width: 100%;"
+                                        href="<@spring.url "/admin/new-case/daleteAll" />" role="button">
+                                        <ul class="list-unstyled">
+                                            <li class="small"></li>
+                                            <li class="title">刪除</li>
+                                        </ul>
+                                    </a>
+                                </div>
+                            </#if>
                         </div>
                     </div>
                 </section>
@@ -242,7 +254,7 @@
                             <tr>
                                 <th class="table-dark">內容</th>
                                 <td class="text-start" colspan="3">
-                                    ${(item.content)!""}
+                                    ${(item.contentHtml?no_esc)!""}
                                 </td>
                             </tr>
                             <tr>

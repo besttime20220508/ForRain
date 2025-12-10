@@ -3,6 +3,7 @@ package com.tist.service.impl;
 import com.tist.config.TistAdminConfig;
 import com.tist.domain.AbstractEntity_;
 import com.tist.domain.Case;
+import com.tist.domain.CountryCode;
 import com.tist.domain.FileAttach;
 import com.tist.domain.ImportCaseEdu;
 import com.tist.domain.ImportComparison;
@@ -16,6 +17,7 @@ import com.tist.service.ImportComparisonService;
 import com.tist.util.DateUtils;
 import com.tist.util.ImportExcelUtils;
 import com.tist.service.CaseService;
+import com.tist.service.CountryCodeService;
 import com.tist.service.FileAttachService;
 
 import lombok.extern.slf4j.Slf4j;
@@ -31,6 +33,7 @@ import org.springframework.transaction.annotation.Transactional;
 import javax.annotation.Resource;
 
 import java.io.InputStream;
+import java.security.CodeSource;
 import java.time.LocalDate;
 import java.util.*;
 
@@ -62,6 +65,9 @@ public class ImportCaseEduServiceImpl extends AbstractEntityServiceImpl<ImportCa
     @Resource
     private ImportComparisonService importComparisonService;
 
+    @Resource
+    private CountryCodeService codeService;
+
     @Override
     public ImportCaseEdu fetchAndUpdateBy(ImportCaseEdu source) {
         if (source == null) {
@@ -91,17 +97,21 @@ public class ImportCaseEduServiceImpl extends AbstractEntityServiceImpl<ImportCa
         try (InputStream inputStream = file.getFile().getInputStream()) {
             Workbook workbook = new XSSFWorkbook(inputStream);
             Sheet sheet = workbook.getSheetAt(0);
+            List<CountryCode> codeList = codeService.findByParentCode("1001800000");
 
             int rowIndex = 0;
             for (Row row : sheet) {
-                if (rowIndex++ < 1) {
+                if (rowIndex++ < 4) {
                     continue;
                 }
                 if (!ImportExcelUtils.checkRow(row)) {
                     continue;
                 }
+                if (row.getLastCellNum() < 5) {
+                    continue;
+                }
                 ImportCaseEdu data = new ImportCaseEdu();
-                int cellIndex = 0;
+                int cellIndex = 1;
                 data.setYyy(yyy);
                 data.setMonth(month);
                 data.setVillage(ImportExcelUtils.getCellStringValue(row, cellIndex++));
@@ -143,6 +153,8 @@ public class ImportCaseEduServiceImpl extends AbstractEntityServiceImpl<ImportCa
                     _data.setBirthday(DateUtils.parseDate(data.getBirthday()));
                     _data.setPaymentName(data.getPaymentName());
                     _data.setPaymentIdNumber(data.getPaymentIdNumber());
+                    _data.setRegistrationCity(codeService.findByCode("1001800000"));
+                    _data.setRegistrationTown(codeList.stream().filter(x -> x.getName().contains(data.getVillage())).findFirst().orElse(null));
                     // _data.setPostOfficeNumber(data.getPostOfficeNumber());
                     _data.setPostOfficeAccount(data.getPostOfficeAccount());
                     caseService.save(_data);

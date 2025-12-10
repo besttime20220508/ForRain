@@ -49,10 +49,10 @@
 <#--<script src="<@spring.url "/js/libs/bootstrap-datepicker/2.0/locales/bootstrap-datepicker.zh-TW.js" />"></script>-->
 <#--<script src="<@spring.url "/js/libs/bootstrap-clockpicker/0.0.7/bootstrap-clockpicker.js" />"></script>-->
 <script src="<@spring.url "/js/admin/app.min.js" />"></script>
-<script src="<@spring.url "/js/admin/validate.js" />"></script>
-<script src="<@spring.url "/js/admin/base.js" />"></script>
-<script src="<@spring.url "/js/admin/base-valid.js" />"></script>
-<script src="<@spring.url "/js/admin/page.js" />"></script>
+<script src="<@spring.url "/js/admin/validate.js?v=${.now?string('yyyyMMddHHmmss')}" />"></script>
+<script src="<@spring.url "/js/admin/base.js?v=${.now?string('yyyyMMddHHmmss')}" />"></script>
+<script src="<@spring.url "/js/admin/base-valid.js?v=${.now?string('yyyyMMddHHmmss')}" />"></script>
+<script src="<@spring.url "/js/admin/page.js?v=${.now?string('yyyyMMddHHmmss')}" />"></script>
 <script src="<@spring.url "/js/admin/file-upload.js" />"></script>
 
 <!--[if le IE 9]-->

@@ -9,6 +9,10 @@ import lombok.EqualsAndHashCode;
 import lombok.ToString;
 
 import javax.persistence.*;
+
+import org.owasp.html.PolicyFactory;
+import org.owasp.html.Sanitizers;
+
 import java.time.LocalDate;
 
 @Entity
@@ -45,5 +49,12 @@ public class Activity extends AbstractEntity {
         @ManyToOne(cascade = CascadeType.ALL)
         @JoinColumn(name = "file_id_", foreignKey = @ForeignKey(name = "fk_file_activity_file"))
         private FileAttach file;
+
+        @Transient
+        public String getContentHtml() {
+            PolicyFactory policy = Sanitizers.FORMATTING.and(Sanitizers.BLOCKS);
+            String safe = policy.sanitize(this.getContent());
+            return safe;
+        }
 
 }

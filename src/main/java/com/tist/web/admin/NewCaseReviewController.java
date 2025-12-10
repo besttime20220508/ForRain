@@ -11,6 +11,7 @@ import com.tist.service.CaseService;
 import com.tist.service.CountryCodeService;
 import com.tist.service.NewCaseService;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -29,6 +30,8 @@ import com.tist.domain.enum_package.OperationAction;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
+import java.util.stream.Collectors;
 
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
@@ -117,7 +120,25 @@ public class NewCaseReviewController extends BaseController {
             queryContext = new QueryContext();
             queryContext.getSorts().put("createTime", "desc");
         }
-        Page<NewCase> page = service.queryAll(queryContext);
+        String keyword = queryContext.getConditions().containsKey("like-name") ? queryContext.getConditions().get("like-name") : "";
+        queryContext.getConditions().remove("like-name");
+        Map<String, Object> conditions = service.getBaseRepository().convertConditions(queryContext.getConditions());
+        conditions.putAll(queryContext.getRawConditions());
+        List<NewCase> list = service.findAll(conditions);
+        list = list.stream()
+            .filter(x -> 
+                Optional.ofNullable(x.getName()).orElse("").contains(keyword) ||
+                Optional.ofNullable(x.getName1()).orElse("").contains(keyword) ||
+                Optional.ofNullable(x.getName2()).orElse("").contains(keyword) ||
+                Optional.ofNullable(x.getIdNumber()).orElse("").contains(keyword) ||
+                Optional.ofNullable(x.getIdNumber1()).orElse("").contains(keyword) ||
+                Optional.ofNullable(x.getIdNumber2()).orElse("").contains(keyword)).collect(Collectors.toList());
+        int pageSize = queryContext.asPageable().getPageSize();
+        int start = (int) queryContext.asPageable().getOffset();
+        int end = Math.min(start + pageSize, list.size());
+        List<NewCase> subList = start > list.size() ? List.of() : list.subList(start, end);
+        Page<NewCase> page = new PageImpl<>(subList, queryContext.asPageable(), list.size());
+        queryContext.getConditions().put("like-name", keyword);
         model.addAttribute("page", page);
         return VIEW_INDEX;
     }

@@ -70,6 +70,8 @@
                                             <a href="#" onclick="exportSearchFile('<@spring.url '/admin/import-household-registration-edu/export' />', '請求檔案.txt', '#form1')"class="btn btn-purple" title="請求檔案">
                                                 請求檔案匯出
                                             </a>
+                                            <@tist.modalSubmitButton formactionUrl="/admin/import-household-registration-edu/delete" btnText="刪除"
+                                                modalTitle="提示訊息" modalMessage="確定要刪除嗎?" action="delete" btnClass="btn btn-outline-danger"/>
                                         </div>
                                     </div>
                                 </div>

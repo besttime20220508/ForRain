@@ -23,6 +23,9 @@ spring:
     properties:
       mail:
         smtp:
+          ssl:
+            trust: '*'
+            checkserveridentity: false
           auth: true
           starttls:
             enable: true

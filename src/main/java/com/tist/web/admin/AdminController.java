@@ -18,18 +18,23 @@ import com.tist.domain.enum_package.MonthType;
 import com.tist.domain.enum_package.NewCaseStatusType;
 import com.tist.security.SecurityContext;
 import com.tist.service.AnnouncementService;
+import com.tist.service.CaseService;
 import com.tist.service.CaseSubsidyRecordService;
+import com.tist.service.CaseSubsidyService;
 import com.tist.service.CountryCodeService;
 import com.tist.service.ImportComparisonService;
 import com.tist.service.NewCaseService;
 import com.tist.util.CryptUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import javax.annotation.Resource;
@@ -40,6 +45,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Controller("adminAdminController")
 @RequestMapping({"/admin"})
@@ -58,6 +64,12 @@ public class AdminController {
 
     @Resource
     private NewCaseService newCaseService;
+
+    @Resource
+    private CaseService caseService;
+
+    @Resource
+    private CaseSubsidyService caseSubsidyService;
 
     @Resource
     private CaseSubsidyRecordService caseSubsidyRecordService;
@@ -82,13 +94,14 @@ public class AdminController {
         List<ImportComparison> importComparisonList = importComparisonService.findAll(conditions);
         model.addAttribute("yyy", yyy);
         model.addAttribute("month", month);
+        // List<ImportComparison> _importComparisonList = importComparisonList.stream().sorted().collect(Collectors.toList());
         model.addAttribute("importComparisonList", importComparisonList);
 
         LocalDate today = LocalDate.now();
         conditions = new HashMap<>();
-        conditions.put("type", AnnouncementType.後台公告);
-        conditions.put("after-date", today);
-        conditions.put("before-effectiveEndDate", today);
+        conditions.put("adminType", true);
+        conditions.put("after-effectiveEndDate", today);
+        conditions.put("before-date", today);
         List<Announcement> announcementList = announcementService.findAll(conditions);
         model.addAttribute("announcementList", announcementList);
         

@@ -50,8 +50,26 @@
                                     <div class="col-md-12">
                                         <div class="row g-2">
                                             <label for="type" class="col-sm-2 col-form-label required">案件類型</label>
-                                            <div class="col-sm-10">
+                                            <div class="col-sm-5">
                                                 <@tist.radioButtons path="main.type" attributes='disabled' options=caseType />
+                                            </div>
+                                            <div class="col-sm-5">
+                                                <div class="form-check form-check-inline">
+                                                    <input type="radio" name="subType"
+                                                        id="subType_1" value="一般案件"
+                                                        <#if (main.subType)?? && main.subType == '一般案件'>checked="checked"</#if> disabled
+                                                        class="form-check-input"/>
+                                                    <label for="subType_1"
+                                                        class="form-check-label">一般案件</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input type="radio" name="subType"
+                                                        id="subType_2" value="專案案件"
+                                                        <#if (main.subType)?? && main.subType == '專案案件'>checked="checked"</#if> disabled
+                                                        class="form-check-input"/>
+                                                    <label for="subType_2"
+                                                        class="form-check-label">專案案件</label>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -104,11 +122,6 @@
                                             <div class="col-sm-10">
                                                 <@tist.textarea path="main.remark" attributes='disabled' />
                                             </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-12">
-                                        <div class="row g-2">
-                                            <#include "*/include/create-and-modify-info.ftl">
                                         </div>
                                     </div>
                                 </div>
@@ -189,11 +202,6 @@
                                                         attributes='disabled' />
                                                 </div>
                                             </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-12">
-                                        <div class="row g-2">
-                                            <#include "*/include/create-and-modify-info.ftl">
                                         </div>
                                     </div>
                                 </div>
@@ -303,11 +311,6 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-12">
-                                        <div class="row g-2">
-                                            <#include "*/include/create-and-modify-info.ftl">
-                                        </div>
-                                    </div>
                                 </div>
                                 <h3 class="fs-5 bg-eyeCatch p-2 mb-3 text-center" style="--bs-bg-opacity: .5;">
                                     監護人2</h3>
@@ -413,11 +416,6 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-12">
-                                        <div class="row g-2">
-                                            <#include "*/include/create-and-modify-info.ftl">
-                                        </div>
-                                    </div>
                                 </div>
                             </div>
                             <div class="tab-pane fade" id="nav-03" role="tabpanel" aria-label="" tabindex="0">
@@ -516,33 +514,33 @@
                                 <div class="row g-2">
                                     <div class="col-md-12">
                                         <div class="row g-2">
-                                            <label for="reviewDate" class="col-sm-2 col-form-label required">審核日期</label>
+                                            <label for="reviewDate" class="col-sm-2 col-form-label">審核日期</label>
                                             <div class="col-sm-10">
-                                                <@tist.dateText path="main.reviewDate" attributes='required' />
+                                                <@tist.dateText path="main.reviewDate" attributes='disabled' />
                                             </div>
                                         </div>
                                     </div>
                                     <div class="col-md-12">
                                         <div class="row g-2">
-                                            <label for="reviewType" class="col-sm-2 col-form-label required">申請審核</label>
+                                            <label for="reviewType" class="col-sm-2 col-form-label">申請審核</label>
                                             <div class="col-sm-10">
-                                                <@tist.radioButtons path="main.reviewType" attributes='required' options=reviewType />
+                                                <@tist.radioButtons path="main.reviewType" attributes='disabled' options=reviewType />
                                             </div>
                                         </div>
                                     </div>
                                     <div class="col-md-12">
                                         <div class="row g-2">
-                                            <label for="reviewYyy" class="col-sm-2 col-form-label required">補助(開始)年月</label>
+                                            <label for="reviewYyy" class="col-sm-2 col-form-label">補助(開始)年月</label>
                                             <div class="col-sm-10">
                                                 <div class="row g-2">
                                                     <div class="col-lg-4">
                                                         <div class="input-group" style="align-items: center;">
-                                                            <@tist.text path="main.reviewYyy" attributes='required' />年
+                                                            <@tist.text path="main.reviewYyy" attributes='disabled' />年
                                                         </div>
                                                     </div>
                                                     <div class="col-lg-4">
                                                         <div class="input-group" style="align-items: center;">
-                                                            <@tist.singleSelect path="main.reviewMonth" attributes='required' options={"":"請選擇"}+monthTypeMap />
+                                                            <@tist.singleSelect path="main.reviewMonth" attributes='disabled' options={"":"請選擇"}+monthTypeMap />
                                                         </div>
                                                     </div>
                                                 </div>
@@ -553,7 +551,7 @@
                                         <div class="row g-2">
                                             <label for="reviewRemark" class="col-sm-2 col-form-label">補充說明</label>
                                             <div class="col-sm-10">
-                                                <@tist.textarea path="main.reviewRemark" />
+                                                <@tist.textarea path="main.reviewRemark" attributes='disabled' />
                                             </div>
                                         </div>
                                     </div>
@@ -565,33 +563,33 @@
                                 <div class="row g-2">
                                     <div class="col-md-12">
                                         <div class="row g-2">
-                                            <label for="reviewFinalDate" class="col-sm-2 col-form-label">審核日期</label>
+                                            <label for="reviewFinalDate" class="col-sm-2 col-form-label required">審核日期</label>
                                             <div class="col-sm-10">
-                                                <@tist.dateText path="main.reviewFinalDate" attributes='disabled' />
+                                                <@tist.dateText path="main.reviewFinalDate" attributes='required' />
                                             </div>
                                         </div>
                                     </div>
                                     <div class="col-md-12">
                                         <div class="row g-2">
-                                            <label for="reviewFinalType" class="col-sm-2 col-form-label">申請審核</label>
+                                            <label for="reviewFinalType" class="col-sm-2 col-form-label required">申請審核</label>
                                             <div class="col-sm-10">
-                                                <@tist.radioButtons path="main.reviewFinalType" attributes='disabled' options=reviewType />
+                                                <@tist.radioButtons path="main.reviewFinalType" attributes='required' options=reviewType />
                                             </div>
                                         </div>
                                     </div>
                                     <div class="col-md-12">
                                         <div class="row g-2">
-                                            <label for="reviewFinalYyy" class="col-sm-2 col-form-label">補助(開始)年月</label>
+                                            <label for="reviewFinalYyy" class="col-sm-2 col-form-label required">補助(開始)年月</label>
                                             <div class="col-sm-10">
                                                 <div class="row g-2">
                                                     <div class="col-lg-4">
                                                         <div class="input-group" style="align-items: center;">
-                                                            <@tist.text path="main.reviewFinalYyy" attributes='disabled' />年
+                                                            <@tist.text path="main.reviewFinalYyy" attributes='required' />年
                                                         </div>
                                                     </div>
                                                     <div class="col-lg-4">
                                                         <div class="input-group" style="align-items: center;">
-                                                            <@tist.singleSelect path="main.reviewFinalMonth" attributes='disabled' options={"":"請選擇"}+monthTypeMap />
+                                                            <@tist.singleSelect path="main.reviewFinalMonth" attributes='required' options={"":"請選擇"}+monthTypeMap />
                                                         </div>
                                                     </div>
                                                 </div>
@@ -602,13 +600,14 @@
                                         <div class="row g-2">
                                             <label for="reviewFinalRemark" class="col-sm-2 col-form-label">補充說明</label>
                                             <div class="col-sm-10">
-                                                <@tist.textarea path="main.reviewFinalRemark" attributes='disabled' />
+                                                <@tist.textarea path="main.reviewFinalRemark" attributes='required' />
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
+                        <#include "*/include/create-and-modify-info.ftl">
                         <div class="form-button-center mt-3">
                             <@tist.modalSubmitButton formactionUrl=action btnText="送審"
                             modalTitle="提示訊息" modalMessage="確定送審嗎?" action="update" btnClass="btn btn-info"/>

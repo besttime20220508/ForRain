@@ -94,8 +94,9 @@ public class CaseSubsidyLockSocController extends BaseController {
             HttpServletRequest request) {
         addOperationLog(OperationMenu.鎖帳及產出媒體檔, OperationAction.查詢, "", !queryContext.getConditions().isEmpty());
         User user = SecurityContext.getUser();
-        int yyy = (LocalDate.now().getYear() - 1911);
-        MonthType month = MonthType.getMonthTypeByInt(LocalDate.now().getMonthValue() - 1);
+        LocalDate last = LocalDate.now().minusMonths(1);
+        int yyy = (last.getYear() - 1911);
+        MonthType month = MonthType.getMonthTypeByInt(last.getMonthValue() - 1);
         if (request.getMethod().equalsIgnoreCase("GET")) {
             queryContext = new QueryContext();
             queryContext.getConditions().put("lockedDate", "null");

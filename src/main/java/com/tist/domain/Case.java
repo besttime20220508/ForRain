@@ -61,6 +61,10 @@ public class Case extends AbstractEntity {
     @Enumerated(EnumType.STRING)
     private MonthType month;
 
+    /** 註銷(申覆)日期 */
+    @Column(name = "cancel_date_")
+    private LocalDate cancelDate;
+
     /** 專案註銷 */
     @Column(name = "is_cancel_")
     private Boolean isCancel;

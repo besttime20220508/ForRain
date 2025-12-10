@@ -42,12 +42,12 @@
                 <input type="hidden" name="${(_csrf.parameterName)!}" value="${(_csrf.token)!}"/>
                 <ul class="nav nav-pills" id="pills-tab" role="tablist">
                     <li class="nav-item" role="presentation">
-                    <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#pills-tab01" type="button"
-                        role="tab" title="展開帳號登入">帳號登入</button>
+                    <a class="nav-link active" data-bs-toggle="pill" data-bs-target="#pills-tab01" type="button" href="<@spring.url "/admin/login" />"
+                        role="tab" title="展開帳號登入">帳號登入</a>
                     </li>
                     <li class="nav-item" role="presentation">
-                    <button class="nav-link" data-bs-toggle="pill" data-bs-target="#pills-tab02" type="button" role="tab"
-                        title="展開自然人憑證登入">自然人憑證登入</button>
+                    <a class="nav-link" data-bs-toggle="pill" data-bs-target="#pills-tab02" type="button" role="tab" href="<@spring.url "/home/pincode-login/pin-login" />"
+                        title="展開自然人憑證登入">自然人憑證登入</a>
                     </li>
                 </ul>
                 <div class="tab-content" id="pills-tabContent">
@@ -144,7 +144,7 @@
                         </div>
                         </div>
                         <div class="col-12">
-                        <img src="img/qr-code-img.png" alt="qr-code" class="img-fluid mx-auto" style="width: 200px;">
+                        <img src="<@spring.url "/images/qr-code-img.png" />" alt="qr-code" class="img-fluid mx-auto" style="width: 200px;">
                         </div>
                         <div class="col-12">
                         <button type="button" class="btn btn-theme btn-lg w-100" role="button">登入<i

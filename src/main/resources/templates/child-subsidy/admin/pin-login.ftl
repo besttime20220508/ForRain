@@ -6,7 +6,7 @@
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>登入頁-育兒津貼加碼補助平台｜新竹市政府社會局</title>
+    <title>登入頁-育兒津貼加碼補助平台｜新竹市政府</title>
     <link rel="shortcut icon" href="<@spring.url "/images/favicon.ico" />"/>
     <link rel="bookmark" href="<@spring.url "/images/favicon.ico" />"/>
     <meta name="_csrf_parameter" content="${(_csrf.parameterName)!}"/>
@@ -23,69 +23,134 @@
     <![endif]-->
     <script src="<@spring.url "/js/admin/login.js"/>"></script>
     <script src="<@spring.url "/js/protection/csrf.js" />"></script>
-    <script src="<@spring.url "/js/home/natural_sign.js"/>"></script>
-    <script src="<@spring.url "/js/home/pin.js"/>"></script>
     <link rel="stylesheet" href="<@spring.url "/css/admin/all.css" />">
     <script>
         var com = com || {};
         com.tist = com.tist || {};
         com.tist.BASE_URL = "<@spring.url "" />";
     </script>
-    <style>
-        .nav.nav-pills.nav-justified .nav-link {
-            font-size: 18px;
-        }
-    </style>
 </head>
 <body class="login">
 <div class="login-flex">
     <div class="login-left">
-        <img src="<@spring.url "/images/logo-l.png" />" alt="LOGO" class="img-fluid logo-l">
-        <h1 class="d-none">育兒津貼加碼補助平台</h1>
+        <h1><img src="<@spring.url "/images/logo.svg" />" alt="LOGO" class="img-fluid logo-l">育兒津貼加碼補助平台</h1>
+        <img src="<@spring.url "/images/mascot02.png" />" alt="LOGO" class="img-fluid img-mascot">
     </div>
     <div class="login-right">
         <div class="login-form">
-            <form name="form1" role="form" action="<@spring.url "/pincode-admin/login/process" />" method="post">
+            <form role="form" action="<@spring.url "/admin/login/process" />" method="post">
                 <input type="hidden" name="${(_csrf.parameterName)!}" value="${(_csrf.token)!}"/>
-                <h2 class="h2 text-center">平台登入</h2>
-                <nav class="nav nav-pills nav-justified">
-                    <a class="nav-item nav-link" id="nav-home-tab"
-                       href="<@spring.url "/admin/login" />">帳號登入</a>
-                    <a class="nav-item nav-link active" id="nav-profile-tab"
-                       href="<@spring.url "/home/pincode-login/pin-login" />">自然人憑證登入</a>
-                    <a class="nav-item nav-link" id="nav-profile-tab"
-                       href="<@spring.url "/home/pincode-login/nhi-login" />">健保卡登入</a>
-                </nav>
-                <label class="col-form-label" style="color: red">僅供公務員帳號登入使用</label>
-                <div class="row g-3">
-                    <div class="col-12">
-                        <input type="hidden" name="sernum" id="sernum">
-                        <input type="hidden" name="oidCode" id="oidCode">
-                        <label class="col-form-label" for="pinCode">PIN碼</label>
-                        <div class="input-group input-group-lg">
-                            <input type="password" name="pinCode" value=""
-                                   class="form-control" id="pinCode"
-                                   placeholder="請輸入PIN碼" autocomplete="off">
+                <ul class="nav nav-pills" id="pills-tab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                    <a class="nav-link" data-bs-toggle="pill" data-bs-target="#pills-tab01" type="button" href="<@spring.url "/admin/login" />"
+                        role="tab" title="展開帳號登入">帳號登入</a>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                    <a class="nav-link active" data-bs-toggle="pill" data-bs-target="#pills-tab02" type="button" role="tab" href="<@spring.url "/home/pincode-login/pin-login" />"
+                        title="展開自然人憑證登入">自然人憑證登入</a>
+                    </li>
+                </ul>
+                <div class="tab-content" id="pills-tabContent">
+                    <div class="tab-pane fade" id="pills-tab01" role="tabpanel">
+                    <span class="d-none">帳號登入</span>
+                    <div class="row g-3">
+                        <div class="col-12">
+                        <label class="col-form-label d-none" for="accountNumber">平台帳號</label>
+                        <div class="input-group">
+                            <input type="text" name="username" class="form-control" id="accountNumber" placeholder="請輸入帳號">
+                        </div>
+                        </div>
+                        <div class="col-12">
+                        <label class="col-form-label d-none" for="password-login">平台密碼</label>
+                        <div class="input-group">
+                            <input type="password" name="password" class="form-control" id="password-login" placeholder="請輸入密碼">
+                            <input type="checkbox" class="btn-check" id="btn-check-login">
+                            <label class="btn btn-light" for="btn-check-login"><span class="icon"></span></label>
+                        </div>
+                        </div>
+                        <div class="col-12">
+                        <label class="col-form-label d-none" for="captcha">驗證碼</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" name="kaptcha" id="captcha" placeholder="請輸入驗證碼">
+                            <span class="input-group-text p-0">
+                                <img id="kaptcha" class="img-fluid img-captcha-height" src="<@spring.url "/images/kaptcha.jpg"/>"
+                                     alt="驗證碼圖示">
+                            </span>
+                            <button class="btn btn-theme" onclick="refreshKaptcha()" type="button" title="重整驗證碼圖示"><i
+                                class="fa-solid fa-rotate fa-fw"></i></button>
+                        </div>
+                        </div>
+
+                        <div id="message" class="text-danger">${(Session.SPRING_SECURITY_LAST_EXCEPTION)!}</div>
+                        <div class="col-12">
+                        <button type="submit" class="btn btn-theme btn-lg w-100" role="button"
+                            id="juanLogin">登入<i
+                            class="fa-solid fa-arrow-right-to-bracket fa-fw ms-1"></i></button>
+                        </div>
+                        <#--  <div class="col-12">
+                        <a href="#" type="button" class="btn btn-secondary btn-lg w-100" role="button"><i
+                            class="fa-solid fa-user-plus fa-fw me-1"></i>註冊</a>
+                        </div>  -->
+
+                        <div class="col-12 d-flex justify-content-end">
+                        <ul class="list-inline">
+                            <#--  <li class="list-inline-item"><a href="#" title="連結至"><i
+                            class="fa-solid fa-download fa-fw"></i>連結專區</a></li>  -->
+                            <li class="list-inline-item"><a href="<@spring.url "/security/forgot-password" />" title="連結至"><i
+                            class="fa-solid fa-question fa-fw"></i>忘記密碼</a></li>
+                        </ul>
                         </div>
                     </div>
-                    <h5 class="text-danger" id="pinLoginLabel"></h5>
-                    <div class="col-12">
-                        <button type="button" id="juanLogin" class="btn btn-dark btn-lg w-100"
-                                onclick="pinLoginCheckData()">登入
-                            <i class="fa-solid fa-arrow-right-to-bracket fa-fw ms-1"></i>
-                        </button>
                     </div>
-                    <div class="col-12">
-                        <a href="<@spring.url "/home/item" />" class="btn btn-info btn-lg w-100" target="_blank">自然人憑證/健保卡
-                            下載/檢測
-                            <i class="fa-solid fa-arrow-right-to-bracket fa-fw ms-1"></i>
-                        </a>
-                        <ul class="list-unstyled" style="text-align: right;">
-                            <li><a href="<@spring.url "/home/pincode-login/bind-card/index" />"
-                                   type="button"
-                                   role="button" style="color: red">首次綁定</a>
-                            </li>
-                        </ul>
+                    <div class="tab-pane fade show active" id="pills-tab02" role="tabpanel">
+                    <span class="d-none">自然人憑證登入</span>
+                    <div class="text-center">*請使用讀卡機插入自然人憑證卡</div>
+                    <div class="row g-3">
+                        <div class="col-12">
+                        <label class="col-form-label" for="IDcardNumberCDC">讀卡機及卡片</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="IDcardNumberCDC" value="系統自動帶入" disabled>
+                        </div>
+                        </div>
+                        <div class="col-12">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="" id="firstTimeLogin">
+                            <label class="form-check-label" for="firstTimeLogin">
+                            憑證第一次登入
+                            </label>
+                        </div>
+                        </div>
+                        <div class="col-12">
+                        <label class="col-form-label d-none" for="healthIDcardNumber">PIN Code</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="healthIDcardNumber" placeholder="請輸入PIN Code">
+                        </div>
+                        <div class="form-text"><i class="fa-solid fa-triangle-exclamation me-1"></i>6~8碼</div>
+                        </div>
+                        <div id="formCDC" style="display: none">
+                        <div class="col-12 mb-3">
+                            <label class="col-form-label d-none" for="accountNumberCDC">自然人憑證帳號</label>
+                            <div class="input-group">
+                            <input type="text" class="form-control" id="accountNumberCDC" placeholder="請輸入帳號">
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <label class="col-form-label d-none" for="passwordLoginCDC">自然人憑證密碼</label>
+                            <div class="input-group">
+                            <input type="password" class="form-control" id="passwordLoginCDC" placeholder="請輸入密碼">
+                            <input type="checkbox" class="btn-check" id="btn-check-cdc-login">
+                            <label class="btn btn-light" for="btn-check-cdc-login"><span class="icon"></span></label>
+                            </div>
+                        </div>
+                        </div>
+                        <div class="col-12">
+                        <img src="<@spring.url "/images/qr-code-img.png" />" alt="qr-code" class="img-fluid mx-auto" style="width: 200px;">
+                        </div>
+                        <div class="col-12">
+                        <button type="button" class="btn btn-theme btn-lg w-100" role="button">登入<i
+                            class="fa-solid fa-arrow-right-to-bracket fa-fw ms-1"></i></button>
+                        </div>
+                    </div>
                     </div>
 
                 </div>

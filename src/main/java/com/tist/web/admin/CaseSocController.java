@@ -1,6 +1,7 @@
 package com.tist.web.admin;
 
 import com.tist.annotation.EncodableResource;
+import com.tist.annotation.PermissionControl;
 import com.tist.bean.QueryContext;
 import com.tist.bean.validation.group.Insert;
 import com.tist.bean.validation.group.Update;
@@ -14,6 +15,7 @@ import com.tist.service.CaseService;
 import com.tist.service.CaseSubsidyRecordService;
 import com.tist.util.ControllerUtils;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -29,9 +31,12 @@ import com.tist.domain.enum_package.NewCaseStatusType;
 import com.tist.domain.enum_package.CaseStatusType;
 import com.tist.domain.enum_package.OperationAction;
 
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
+import java.util.stream.Collectors;
 
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
@@ -121,7 +126,29 @@ public class CaseSocController extends BaseController {
             queryContext.getSorts().put("createTime", "desc");
         }
         queryContext.getConditions().put("status", CaseStatusType.第一階段.name());
-        Page<Case> page = service.queryAll(queryContext);
+        
+        String isCancel = queryContext.getConditions().containsKey("isCancel") ? queryContext.getConditions().get("isCancel") : "false";
+        String keyword = queryContext.getConditions().containsKey("like-name") ? queryContext.getConditions().get("like-name") : "";
+        queryContext.getConditions().remove("like-name");
+        queryContext.getConditions().put("isCancel", isCancel);
+        Map<String, Object> conditions = service.getBaseRepository().convertConditions(queryContext.getConditions());
+        conditions.putAll(queryContext.getRawConditions());
+        List<Case> list = service.findAll(conditions);
+        list = list.stream()
+            .filter(x -> 
+                Optional.ofNullable(x.getName()).orElse("").contains(keyword) ||
+                Optional.ofNullable(x.getName1()).orElse("").contains(keyword) ||
+                Optional.ofNullable(x.getName2()).orElse("").contains(keyword) ||
+                Optional.ofNullable(x.getIdNumber()).orElse("").contains(keyword) ||
+                Optional.ofNullable(x.getIdNumber1()).orElse("").contains(keyword) ||
+                Optional.ofNullable(x.getIdNumber2()).orElse("").contains(keyword)).collect(Collectors.toList());
+        int pageSize = queryContext.asPageable().getPageSize();
+        int start = (int) queryContext.asPageable().getOffset();
+        int end = Math.min(start + pageSize, list.size());
+        List<Case> subList = start > list.size() ? List.of() : list.subList(start, end);
+        Page<Case> page = new PageImpl<>(subList, queryContext.asPageable(), list.size());
+
+        queryContext.getConditions().put("like-name", keyword);
         model.addAttribute("page", page);
         return VIEW_INDEX;
     }
@@ -131,6 +158,7 @@ public class CaseSocController extends BaseController {
     public String edit(@PathVariable("id") String id, Model model) {
         Case main = this.service.findOne(id);
         Map<String, Object> maps = new HashMap<>();
+        maps.put("caseData.id", main.getId());
         List<CaseSubsidyRecord> list = caseSubsidyRecordService.findAll(maps);
         model.addAttribute("list", list);
         model.addAttribute("main", main);
@@ -146,6 +174,9 @@ public class CaseSocController extends BaseController {
             return VIEW_INPUT;
         }
         Case _main = this.service.findOne(main.getId());
+        if (_main.getCancelRemark() == null) {
+            _main.setCancelRemark("");
+        }
         _main.setCancelRemark(main.getCancelRemark());
         _main.setRemark(main.getRemark());
         this.service.update(_main);
@@ -153,18 +184,43 @@ public class CaseSocController extends BaseController {
         return "redirect:/admin/case-soc/index";
     }
 
-    // @PostMapping("cancel")
-    // public String cancel(@Validated({ Update.class }) @ModelAttribute("main") Case main,
-    //         BindingResult result) {
-    //     if (result.hasErrors()) {
-    //         addOperationLog(OperationMenu.案件管理, OperationAction.註銷, "");
-    //         return VIEW_INPUT;
-    //     }
-    //     Case _main = this.service.findOne(main.getId());
-    //     _main.setStatus(NewCaseStatusType.補件);
-    //     _main.setReviewRemark(main.getReviewRemark());
-    //     this.service.update(_main);
-    //     addOperationLog(OperationMenu.案件初審, OperationAction.補件, "");
-    //     return "redirect:/admin/new-case-review/index";
-    // }
+    @PostMapping("cancel")
+    @ResponseBody
+    @PermissionControl
+    public boolean cancel(@Validated({ Update.class }) @ModelAttribute("main") Case main,
+            BindingResult result) {
+        boolean hasNotErrors = true;
+        if (result.hasErrors()) {
+            hasNotErrors = false;
+        } else {
+            Case _main = this.service.findOne(main.getId());
+            _main.setIsCancel(true);
+            if (_main.getCancelRemark() == null) {
+                _main.setCancelRemark("");
+            }
+            _main.setCancelRemark(_main.getCancelRemark() + "\r\n" + (LocalDate.now().getYear() - 1911) + "年" + (LocalDate.now().getMonthValue()) + "月" + (LocalDate.now().getDayOfMonth()) + "日，" + main.getCancelRemark());
+            this.service.update(_main);
+        }
+        return hasNotErrors;
+    }
+
+    @PostMapping("reapply")
+    @ResponseBody
+    @PermissionControl
+    public boolean reapply(@Validated({ Update.class }) @ModelAttribute("main") Case main,
+            BindingResult result) {
+        boolean hasNotErrors = true;
+        if (result.hasErrors()) {
+            hasNotErrors = false;
+        } else {
+            Case _main = this.service.findOne(main.getId());
+            _main.setIsCancel(false);
+            if (_main.getCancelRemark() == null) {
+                _main.setCancelRemark("");
+            }
+            _main.setCancelRemark(_main.getCancelRemark() + "\r\n" + (LocalDate.now().getYear() - 1911) + "年" + (LocalDate.now().getMonthValue()) + "月" + (LocalDate.now().getDayOfMonth()) + "日，" + main.getCancelRemark());
+            this.service.update(_main);
+        }
+        return hasNotErrors;
+    }
 }

@@ -51,7 +51,7 @@
   </main>
   <footer class="footer" id="footer">
     <#include "*/page/footer.ftl">
-  </footer>s
+  </footer>
   <a class="scroll-to-top btn" href="#top" title="至頂">
     <i class="fa-solid fa-angle-up fa-fw"></i><span class="sr-only">至頂</span>
   </a>

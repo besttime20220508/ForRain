@@ -44,10 +44,11 @@ rel="stylesheet"/>
 <#--<script src="<@spring.url "/js/libs/bootstrap-clockpicker/0.0.7/bootstrap-clockpicker.js" />"></script>-->
 <script src="<@spring.url "/js/admin/app.min.js" />"></script>
 <script src="<@spring.url "/js/admin/validate.js" />"></script>
-<script src="<@spring.url "/js/home/base.js" />"></script>
-<script src="<@spring.url "/js/home/base-valid.js" />"></script>
-<script src="<@spring.url "/js/home/page.js" />"></script>
-<script src="<@spring.url "/js/home/file-upload.js" />"></script>
+<script src="<@spring.url "/js/home/base.js?v=${.now?string('yyyyMMddHHmmss')}" />"></script>
+<script src="<@spring.url "/js/home/base-valid.js?v=${.now?string('yyyyMMddHHmmss')}" />"></script>
+<script src="<@spring.url "/js/home/page.js?v=${.now?string('yyyyMMddHHmmss')}" />"></script>
+<script src="<@spring.url "/js/home/file-upload.js?v=${.now?string('yyyyMMddHHmmss')}
+" />"></script>
 <script src="<@spring.url "/js/libs/jquery.signaturepad/flashcanvas.js" />"></script>
 <script type="text/javascript" src="<@spring.url "/js/libs/jquery.signaturepad/jquery.signaturepad.js" />"></script>
 <script type="text/javascript" src="<@spring.url "/js/libs/jquery.signaturepad/json2.min.js" />"></script>

@@ -32,12 +32,12 @@
                                 <td>
                                     <div class="d-flex align-items-center">
                                         <label class="me-3">
-                                            <input type="radio" name="type" value="民眾公告"
-                                                <#if (main.type == "民眾公告")>checked</#if> /> 民眾公告
+                                            <input type="checkbox" name="homeType" value="true"
+                                                <#if main.homeType?? && main.homeType>checked</#if> /> 民眾公告
                                         </label>
                                         <label>
-                                            <input type="radio" name="type" value="後台公告"
-                                                <#if (main.type == "後台公告")>checked</#if> /> 後台公告
+                                            <input type="checkbox" name="adminType" value="true"
+                                                <#if main.adminType?? && main.adminType>checked</#if> /> 後台公告
                                         </label>
                                     </div>
                                 </td>

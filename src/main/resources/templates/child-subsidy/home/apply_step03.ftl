@@ -195,6 +195,7 @@
                   <div class="input-group">
                     <@tist.text path="newCase.idNumber" attributes='required' addClass='valid-tw-id' />
                   </div>
+                  <label class="form-label text-danger">${(message)!}</label>
                 </div>
                 <!-- 性別 -->
                 <div class="col-md-6">
@@ -240,6 +241,7 @@
                     </div>
                   </div>
                   <@tist.frontAddress
+                      onlyHsinchuCity=true
                       cityPath="newCase.contactCity.id"
                       townPath="newCase.contactTown.id"
                       villagePath="newCase.contactVillage.id"

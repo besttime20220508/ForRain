@@ -40,6 +40,7 @@ import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
@@ -79,7 +80,7 @@ public class ImportComparisonEduController extends BaseController {
         MonthType month = MonthType.getMonthTypeByInt(last.getMonthValue() - 1);
         if (request.getMethod().equalsIgnoreCase("POST")) {
             Map<String, Object> map1 = new HashMap<>();
-            map1.put("type", CaseType.中央案件);
+            // map1.put("type", CaseType.中央案件);
             map1.put("status", CaseStatusType.第二階段);
             List<Case> _list = caseService.findAll(map1);
             
@@ -90,7 +91,10 @@ public class ImportComparisonEduController extends BaseController {
                 conditions1.put("idNumber", _data.getIdNumber());
                 List<CaseSubsidy> _list1 = caseSubsidyService.findAll(conditions1);
                 if (_data.getNonHsinchu()) {
-                    _data.setCancelRemark(_data.getCancelRemark() + "\r\n幼兒已遷出新竹市戶籍地。");
+                    if (_data.getCancelRemark() == null) {
+                        _data.setCancelRemark("");
+                    }
+                    _data.setCancelRemark(_data.getCancelRemark() + "\r\n" + (LocalDate.now().getYear() - 1911) + "年" + (LocalDate.now().getMonthValue()) + "月" + (LocalDate.now().getDayOfMonth()) + "日比對紀錄，幼兒已遷出新竹市戶籍地。");
                     _data.setIsCancel(true);
                     if (_list1.size() == 0) {
                         CaseSubsidy _data1 = caseSubsidyService.copyFromCase(_data);
@@ -104,7 +108,10 @@ public class ImportComparisonEduController extends BaseController {
                         caseSubsidyService.update(_data1);
                     }
                 } else if (_data.getNonHsinchu1() && _data.getNonHsinchu2()) {
-                    _data.setCancelRemark(_data.getCancelRemark() + "\r\n幼兒之監護人已遷出新竹市戶籍地。");
+                    if (_data.getCancelRemark() == null) {
+                        _data.setCancelRemark("");
+                    }
+                    _data.setCancelRemark(_data.getCancelRemark() + "\r\n" + (LocalDate.now().getYear() - 1911) + "年" + (LocalDate.now().getMonthValue()) + "月" + (LocalDate.now().getDayOfMonth()) + "日比對紀錄，幼兒之監護人已遷出新竹市戶籍地");
                     _data.setIsCancel(true);
                     if (_list1.size() == 0) {
                         CaseSubsidy _data1 = caseSubsidyService.copyFromCase(_data);
@@ -149,6 +156,7 @@ public class ImportComparisonEduController extends BaseController {
         map.put("yyy", yyy);
         map.put("month", month);
         List<ImportComparison> list = service.findAll(map);
+        //list = list.stream().sorted().collect(Collectors.toList());
 
         model.addAttribute("list", list);
         return VIEW_INDEX;

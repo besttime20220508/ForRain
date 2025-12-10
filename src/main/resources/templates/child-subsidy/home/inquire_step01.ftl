@@ -45,12 +45,13 @@
             </div>
             <!-- 識別碼 -->
             <div class="row gx-2">
-              <label for="accountNumber" class="col-12 col-form-label"><span class="text-red">*</span>識別碼</label>
+              <label for="kaptcha" class="col-12 col-form-label"><span class="text-red">*</span>識別碼</label>
               <div class="col-12 col-sm-5">
-                <input type="text" class="form-control form-control-lg" id="accountNumber" name="accountNumber"
+                <input type="text" class="form-control form-control-lg" name="kaptcha" required
                   placeholder="請輸入識別碼"
-                  value="${accountNumber!}"
+                  value="${kaptcha!}"
                   aria-label="識別碼">
+                <div id="message" class="text-danger">${(message)!}</div>
               </div>
               <div class="col">
                 <span class="input-group-text p-0">

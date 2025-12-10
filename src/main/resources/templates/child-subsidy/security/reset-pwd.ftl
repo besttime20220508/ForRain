@@ -37,8 +37,8 @@
 <body class="login">
 <div class="login-flex">
     <div class="login-left">
-        <img src="<@spring.url "/images/logo-l.png" />" alt="LOGO" class="img-fluid logo-l">
-        <h1 class="d-none">育兒津貼加碼補助平台</h1>
+        <h1><img src="<@spring.url "/images/logo.svg" />" alt="LOGO" class="img-fluid logo-l">育兒津貼加碼補助平台</h1>
+        <img src="<@spring.url "/images/mascot02.png" />" alt="LOGO" class="img-fluid img-mascot">
     </div>
     <div class="login-right">
         <div class="login-form">
@@ -76,6 +76,16 @@
                             </a>
                         </div>
                     </div>
+                    <label class="col-sm-3"></label>
+                    <div class="col-sm-9"></div>
+                    <label class="col-sm-3"></label>
+                    <div class="col-sm-9"></div>
+                    <label class="col-sm-3"></label>
+                    <div class="col-sm-9"></div>
+                    <label class="col-sm-3"></label>
+                    <div class="col-sm-9"></div>
+                    <label class="col-sm-3"></label>
+                    <div class="col-sm-9"></div>
                     <#if invalidInput??>
                         <label class="col-sm-3"></label>
                         <div class="col-sm-9"><strong class="text-danger">${invalidInput}</strong></div>

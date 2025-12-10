@@ -38,6 +38,9 @@
                             <div class="text-center mb-3 text-red">
                                 以下 * 欄位必須提供
                             </div>
+                            <div class="text-center mb-3 text-red">
+                                檔案限制每個上傳檔案大小限制8MB以下，可接受檔案類型：pdf、jpg、jpeg、bmp、png，檔名名稱不能有半形符號【.】
+                            </div>
                             <div class="row gx-1 gy-3 gx-lg-3 gy-lg-4">
                                 <!-- 身分證 正反面 -->
                                 <div class="col-12">
@@ -45,10 +48,10 @@
                                         代理人(受託人)身分證正反面
                                     </label>
                                     <div class="input-group input-group-lg mb-2">
-                                        <@tist.singleFile path="main.guardian1IdCardFront" attributes='class="form-control"' title="正面" />
+                                        <@tist.singleFile path="main.guardian1IdCardFront" attributes='class="form-control" onchange="validateFileInput(this, [\'pdf\', \'jpg\', \'jpeg\', \'bmp\', \'png\'], 8 * 1024 * 1024)"' title="正面" />
                                     </div>
                                     <div class="input-group input-group-lg mb-2">
-                                        <@tist.singleFile path="main.guardian1IdCardBack" attributes='class="form-control"' title="反面" />
+                                        <@tist.singleFile path="main.guardian1IdCardBack" attributes='class="form-control" onchange="validateFileInput(this, [\'pdf\', \'jpg\', \'jpeg\', \'bmp\', \'png\'], 8 * 1024 * 1024)"' title="反面" />
                                     </div>
                                 </div>
                                 <!-- 存摺封面 -->
@@ -57,7 +60,7 @@
                                         領款存摺封面 <small>(有局帳號頁面)</small>
                                     </label>
                                     <div class="input-group input-group-lg mb-2">
-                                        <@tist.singleFile path="main.passbookCover" attributes='class="form-control"' title="" />
+                                        <@tist.singleFile path="main.passbookCover" attributes='class="form-control" onchange="validateFileInput(this, [\'pdf\', \'jpg\', \'jpeg\', \'bmp\', \'png\'], 8 * 1024 * 1024)"' title="" />
                                     </div>
                                 </div>
                                 <!-- 戶口名簿 -->
@@ -66,7 +69,16 @@
                                         戶口名簿 <small>(應記載全戶人口及詳細記事)</small>
                                     </label>
                                     <div class="input-group input-group-lg mb-2">
-                                        <@tist.singleFile path="main.householdRegister" attributes='class="form-control"' title="" />
+                                        <@tist.singleFile path="main.householdRegister" attributes='class="form-control" onchange="validateFileInput(this, [\'pdf\', \'jpg\', \'jpeg\', \'bmp\', \'png\'], 8 * 1024 * 1024)"' title="" />
+                                    </div>
+                                </div>
+                                <!-- 補件說明 -->
+                                <div class="col-12">
+                                    <label class="form-label h5" for="reviewRemark">
+                                        補件說明
+                                    </label>
+                                    <div class="input-group input-group-lg mb-2">
+                                        <@tist.textarea path="main.reviewRemark" attributes='disabled' />
                                     </div>
                                 </div>
                             </div>

@@ -113,6 +113,17 @@ public class ImportHouseholdRegistrationSocController extends BaseController {
         return VIEW_INDEX;
     }
 
+    @GetMapping({"delete"})
+    @ResponseBody
+    public boolean delete(@ModelAttribute("queryContext") QueryContext queryContext) {
+        queryContext.getConditions().put("type", ImportType.戶政資料匯出匯入社.name());
+        Page<ImportLog> page = logService.queryAll(queryContext);
+        for (ImportLog importLog : page.getContent()) {
+            logService.delete(importLog.getId());
+        }
+        return true;
+    }
+
     /** 查詢列表 */
     @RequestMapping({ "query" })
     public String query(@ModelAttribute("queryContext") QueryContext queryContext, Model model,
@@ -245,9 +256,14 @@ public class ImportHouseholdRegistrationSocController extends BaseController {
         headers.setContentDispositionFormData("attachment", "idnumbers.txt");
         headers.setContentLength(bytes.length);
 
-        LocalDate last = LocalDate.now().minusMonths(1);
-        int yyy = (last.getYear() - 1911);
-        MonthType month = MonthType.getMonthTypeByInt(last.getMonthValue() - 1);
+        Integer yyy = Optional.ofNullable(queryContext.getConditions().get("yyy"))
+                .filter(s -> !s.trim().isEmpty())
+                .map(Integer::parseInt)
+                .orElse(0);
+        MonthType month = Optional.ofNullable(queryContext.getConditions().get("month"))
+                .filter(s -> !s.trim().isEmpty())
+                .map(MonthType::valueOf)
+                .orElse(MonthType.一月);
         
         importComparisonService.initData(yyy, month);
         Map<String, Object> conditions = new HashMap<>();

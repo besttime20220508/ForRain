@@ -98,6 +98,18 @@ public class ImportGuardianEduController extends BaseController {
         return VIEW_INDEX;
     }
 
+    @GetMapping({"delete"})
+    @ResponseBody
+    public boolean delete(@ModelAttribute("queryContext") QueryContext queryContext) {
+        queryContext.getConditions().put("type", ImportType.監護人清單匯入教.name());
+        Page<ImportLog> page = logService.queryAll(queryContext);
+        for (ImportLog importLog : page.getContent()) {
+            logService.delete(importLog.getId());
+        }
+        return true;
+    }
+
+
     /** 查詢列表 */
     @RequestMapping({ "query" })
     public String query(@ModelAttribute("queryContext") QueryContext queryContext, Model model,

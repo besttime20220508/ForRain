@@ -85,14 +85,17 @@ public class ImportSupplementCaseSocServiceImpl extends AbstractEntityServiceImp
 
             int rowIndex = 0;
             for (Row row : sheet) {
-                if (rowIndex++ < 1) {
+                if (rowIndex++ < 4) {
                     continue;
                 }
                 if (!ImportExcelUtils.checkRow(row)) {
                     continue;
                 }
+                if (row.getLastCellNum() < 5) {
+                    continue;
+                }
                 ImportSupplementCaseSoc data = new ImportSupplementCaseSoc();
-                int cellIndex = 0;
+                int cellIndex = 1;
                 data.setYyy(yyy);
                 data.setMonth(month);
                 data.setVillage(ImportExcelUtils.getCellStringValue(row, cellIndex++));

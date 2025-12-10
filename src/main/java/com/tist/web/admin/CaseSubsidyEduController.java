@@ -88,8 +88,6 @@ public class CaseSubsidyEduController extends BaseController {
         LocalDate last = LocalDate.now().minusMonths(1);
         int yyy = (last.getYear() - 1911);
         MonthType month = MonthType.getMonthTypeByInt(last.getMonthValue() - 1);
-        int subsidyYyy = (LocalDate.now().getYear() - 1911);
-        MonthType subsidyMonth = MonthType.getMonthTypeByInt(LocalDate.now().getMonthValue() - 1);
         if (request.getMethod().equalsIgnoreCase("GET")) {
             queryContext = new QueryContext();
             queryContext.getConditions().put("subsidyStatus", CaseSubsidyType.未發放.name());
@@ -102,8 +100,8 @@ public class CaseSubsidyEduController extends BaseController {
         Page<CaseSubsidy> page = service.queryAll(queryContext);
         model.addAttribute("page", page);
         CaseSubsidy main = new CaseSubsidy();
-        main.setSubsidyYyy(subsidyYyy);
-        main.setSubsidyMonth(subsidyMonth);
+        main.setSubsidyYyy(yyy);
+        main.setSubsidyMonth(month);
         model.addAttribute("main", main);
         model.addAttribute("queryContext", queryContext);
         return VIEW_INDEX;
@@ -124,8 +122,8 @@ public class CaseSubsidyEduController extends BaseController {
         }
         if (all) {
             Map<String, Object> conditions1 = new HashMap<>();
-            conditions1.put("yyy", last.getYear() - 1911);
-            conditions1.put("month", MonthType.getMonthTypeByInt(last.getMonthValue() - 1));
+            conditions1.put("yyy", yyy);
+            conditions1.put("month", month);
             List<CaseSubsidy> _list = service.findAll(conditions1);
             for (CaseSubsidy data : _list) {
                 if (data.getSubsidyStatus() == CaseSubsidyType.未發放) {
@@ -151,10 +149,10 @@ public class CaseSubsidyEduController extends BaseController {
             }
         }
 
-        importComparisonService.initData(last.getYear() - 1911, MonthType.getMonthTypeByInt(last.getMonthValue() - 1));
+        importComparisonService.initData(yyy, month);
         Map<String, Object> conditions = new HashMap<>();
-        conditions.put("yyy", last.getYear() - 1911);
-        conditions.put("month", MonthType.getMonthTypeByInt(last.getMonthValue() - 1));
+        conditions.put("yyy", yyy);
+        conditions.put("month", month);
         conditions.put("type", ImportUnitType.教育處);
         List<ImportComparison> importComparisonList = importComparisonService.findAll(conditions);
         for (ImportComparison importComparison : importComparisonList) {

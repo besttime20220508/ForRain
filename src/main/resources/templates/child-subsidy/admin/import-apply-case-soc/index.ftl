@@ -67,7 +67,6 @@
                                         </div>
                                         <div class="inquire-footer">
                                             <button type="submit" class="btn btn-primary">匯入</button>
-                                            <a href="<@spring.url "/admin/import-apply-case-soc/template" />" type="button" role="button" class="btn btn-secondary">匯入範例</a>
                                         </div>
                                     </div>
                                 </div>

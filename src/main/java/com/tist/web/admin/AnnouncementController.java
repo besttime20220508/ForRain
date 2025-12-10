@@ -55,15 +55,6 @@ public class AnnouncementController extends BaseController {
         return yyyMap;
     }
 
-    /** 公告類型 */
-    @ModelAttribute("announcementTypeMap")
-    public Map<String, String> getAnnouncementTypeMap() {
-        Map<String, String> map = new LinkedHashMap<>();
-        map.put(AnnouncementType.民眾公告.name(), "民眾公告");
-        map.put(AnnouncementType.後台公告.name(), "後台公告");
-        return map;
-    }
-
     /** 首頁列表 */
     @RequestMapping({ UrlPattern.EMPTY, UrlPattern.INDEX })
     public String index(@ModelAttribute("queryContext") QueryContext queryContext, Model model,

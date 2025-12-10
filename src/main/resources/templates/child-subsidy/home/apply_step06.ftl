@@ -95,12 +95,12 @@
                             <hr>
                             <!-- 識別碼 -->
                             <div class="row gx-2">
-                                <label for="accountNumber" class="col-12 col-form-label">
+                                <label for="kaptcha" class="col-12 col-form-label">
                                     <span class="text-red">*</span>識別碼
                                 </label>
                                 <div class="col-12 col-sm-5">
-                                    <input type="text" class="form-control form-control-lg"
-                                        id="accountNumber"
+                                    <input type="text" class="form-control form-control-lg" required
+                                        name="kaptcha"
                                         placeholder="請輸入識別碼"
                                         aria-label="共計八碼，首碼英文字母，其餘為數字。">
                                 </div>
